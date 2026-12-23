@@ -1,0 +1,881 @@
+<div style="font-size: 16px; font-weight: bold; color: #2d104f; padding-top: 5px">General Academic</div><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta name="generator" content="WebSmart" />
+<title>Ouachita Baptist University</title>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-ui-1.7.2.custom.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/mel.main.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/ui-lightness/jquery-ui-1.7.2.custom.css" media="screen, tv, projection" />
+
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery.cluetip.min.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/jquery.cluetip.css" media="screen, tv, projection" />
+<style type="text/css">
+@import url("/css/2010_Portal3.css");
+</style>
+
+<style>
+	input.smallcheck { height: 11px; width: 11px; }
+</style>
+
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/screen.css" media="screen, tv, projection" />
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/print.css" media="print" />
+<script type="text/javascript" src="/websmart/v6.6/javascript/esdiapi009.js"></script>
+
+<script type="text/javascript">
+
+sfHover = function() {
+	var sfEls = document.getElementById("nav").getElementsByTagName("LI");
+	for (var i=0; i<sfEls.length; i++) {
+		sfEls[i].onmouseover=function() {
+			this.className+=" sfhover";
+		}
+		sfEls[i].onmouseout=function() {
+			this.className=this.className.replace(new RegExp(" sfhover\\b"), "");
+		}
+	}
+}
+xl_AttachEvent(window, "load", WindowInit); 
+
+$('a.title').cluetip({splitTitle: '|'});
+$(document).ready(function() {
+  $('a.tips').cluetip();
+  
+  $('.houdini').cluetip({
+	splitTitle: '|', // use the invoking element's title attribute to populate the clueTip...
+					 // ...and split the contents into separate divs where there is a "|"
+	showTitle: false // hide the clueTip's heading
+  });
+});
+
+	function WindowInit()
+	{
+		xl_FocusFirstElement();
+	}
+	function changevalue(indexint) 
+	{
+		document.forms[0].ischanged[indexint].value = "Y";
+	}
+</script>
+<script type="text/javascript">
+	$(document).ready( function()
+	{
+		//focus the first input on page load
+		$('input[disabled=false]:first').focus();
+		
+		// Toggle the line's'ischanged' flag on change of any field
+		$('.addfield').change(changevalue);
+
+		// Bind event to the Back button
+		$('#backbutton').click(goback);
+		function goback()
+		{
+			window.location.replace("?page=$ww_page");
+			return false;
+		}
+	});	
+	
+	function changevalue()
+	{
+		$(this).parents('#addrow').find('#ischanged').val("Y");
+	}
+
+</script>
+
+<style>
+@page { size 8.5in 11in; margin: 2cm }
+div.page { page-break-after: always }
+input[disabled] {
+	border: 1px solid #999;
+	background-color: #ddd;
+	color: #fff;
+}	
+</style>
+
+<base target="_self" />
+</head>
+<body>
+<div id="page"> 
+
+<div id="container">  
+	<style>
+		form {
+			margin-block-end: 0;
+		}
+		#contents table.mainlist tr.hoverhighlight.altcol1:hover, #contents table.mainlist tr.hoverhighlight.altcol2:hover {
+			background-color: rebeccapurple;
+			color: white;
+		}
+		#contents table.mainlist tr.hoverhighlight.altcol1:hover > *, #contents table.mainlist tr.hoverhighlight.altcol2:hover > * {
+			color: white;
+		}
+		.absolute {
+			position: absolute;
+		}
+		.bg-blue {
+			background-color: blue;
+		}
+		.bg-blueviolet {
+			background-color: blueviolet;
+		}
+		.bg-darkseagreen {
+			background-color: darkseagreen;
+		}
+        .bg-graphite {
+            background-color: #404041;
+        }
+        .bg-gray {
+            background-color: gray;
+        }
+        .bg-green {
+            background-color: green;
+        }
+        .bg-lightgray {
+            background-color: lightgray;
+        }
+        .bg-light-gold {
+            background-color: #FFE18B;
+        }
+        .bg-light-graphite {
+            background-color: #79797A;
+        }
+        .bg-light-purple {
+            background-color: #977EB7;
+        }
+        .bg-primary-purple {
+            background-color: #532987;
+        }
+		.bg-purple-400 {
+			background-color: rgb(192, 132, 252);
+		}
+		.bg-purple-500 {
+			background-color: rgb(168, 85, 247);
+		}
+		.bg-purple-600 {
+			background-color: rgb(147, 51, 234);
+		}
+		.bg-purple-700 {
+			background-color: rgb(126, 34, 206);
+		}
+		.bg-red {
+			background-color: red;
+		}
+        .bg-secondary-gold {
+            background-color: #FFC417;
+        }
+		.bg-white {
+			background-color: white;
+		}
+		.bg-yellow {
+			background-color: yellow;
+		}
+		.block {
+			display: block;
+		}
+		.border {
+			border: 1px solid black;
+		}
+		.border-0 {
+			border: 0;
+		}
+		.border-collapse {
+			border-collapse: collapse;
+		}
+		.border-none {
+			border: none;
+		}
+		.border-graphite {
+			border-color: #404041;
+		}
+		.border-light-gold {
+			border-color: #FFE18B;
+		}
+		.border-light-graphite {
+			border-color: #79797A;
+		}
+		.border-light-purple {
+			border-color: #977EB7;
+		}
+		.border-primary-purple {
+			border-color: #532987;
+		}
+		.border-secondary-gold {
+			border-color: #FFC417;
+		}
+		.border-top {
+			border-top: 1px solid black;
+		}
+		.border-white {
+			border-color: #FFFFFF;
+		}
+		.break-words {
+			word-wrap: break-word;
+		}
+		.content-center {
+			align-content: center;
+		}
+		.content-end {
+			align-content: flex-end;
+		}
+		.content-start {
+			align-content: flex-start;
+		}
+		.cursor-pointer {
+			cursor: pointer;
+		}
+		.fixed {
+			position: fixed;
+		}
+		.flex {
+			display: flex;
+		}
+		.flex-col {
+			flex-direction: column;
+		}
+		.flex-grow {
+			flex-grow: 1;
+		}
+		.flex-row {
+			flex-direction: row;
+		}
+		.font-bold {
+			font-weight: bold;
+		}
+		.font-lg {
+			font-size: large;
+		}
+		.font-md {
+			font-size: medium;
+		}
+		.gap-1 {
+			gap: 0.25rem;
+		}
+		.gap-2 {
+			gap: 0.5rem;
+		}
+		.gap-3 {
+			gap: 0.75rem;
+		}
+		.gap-4 {
+			gap: 1rem;
+		}
+		.gap-6 {
+			gap: 1.5rem;
+		}
+		.gap-8 {
+			gap: 2rem;
+		}
+		.gap-12 {
+			gap: 3rem;
+		}
+		.gap-16 {
+			gap: 4rem;
+		}
+		.grid {
+			display: grid;
+		}
+		.grid-cols-2 {
+			grid-template-columns: repeat(2, 1fr);
+		}
+        .h-72 {
+            height: 18rem;
+        }
+        .h-full {
+            height: 100%;
+        }
+		.h-max {
+			height: max-content;
+		}
+		.hoverhighlight:hover {
+			background-color: rebeccapurple;
+			color: white;
+		}
+		/* Portal stylesheets color cells and links directly with higher-specificity rules,
+		   so hovered children need an explicit override to actually turn white */
+		.hoverhighlight:hover, .hoverhighlight:hover > *, .hoverhighlight:hover a {
+			color: white !important;
+		}
+		.italic {
+			font-style: italic;
+		}
+		.items-baseline {
+			align-items: baseline;
+		}
+		.items-center {
+			align-items: center;
+		}
+		.items-start {
+			align-items: flex-start;
+		}
+		.items-end {
+			align-items: flex-end;
+		}
+		.justify-around {
+			justify-content: space-around;
+		}
+		.justify-between {
+			justify-content: space-between;
+		}
+		.justify-center {
+			justify-content: center;
+		}
+		.justify-end {
+			justify-content: flex-end;
+		}
+		.justify-evenly {
+			justify-content: space-evenly;
+		}
+		.justify-items-end {
+			justify-items: flex-end;
+		}
+		.justify-self-center {
+			justify-self: center;
+		}
+		.justify-start {
+			justify-content: flex-start;
+		}
+		.m-auto {
+			margin: auto;
+		}
+		.m-0 {
+			margin: 0;
+		}
+		.m-1 {
+			margin: 0.25rem;
+		}
+		.m-2 {
+			margin: 0.5rem;
+		}
+		.m-4 {
+			margin: 1rem;
+		}
+		.m-8 {
+			margin: 2rem;
+		}
+		.mb-2 {
+			margin-bottom: 0.5rem;
+		}
+		.mb-4 {
+			margin-bottom: 1rem;
+		}
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+		.mbe-0 {
+			margin-block-end: 0;
+		}
+		.ml-1 {
+			margin-left: 0.25rem;
+		}
+		.ml-2 {
+			margin-left: 0.5rem;
+		}
+		.ml-4 {
+			margin-left: 1rem;
+		}
+        .ml-8 {
+            margin-left: 2rem;
+        }
+		.mr-2 {
+			margin-right: 0.5rem;
+		}
+		.mr-4 {
+			margin-right: 1rem;
+		}
+		.mt-1 {
+			margin-top: 0.25rem;
+		}
+		.mt-2 {
+			margin-top: 0.5rem;
+		}
+		.mt-4 {
+			margin-top: 1rem;
+		}
+        .mt-8 {
+            margin-top: 2rem;
+        }
+        .nav-button {
+            background-color: #532987;
+            border: 1px solid #532987;
+            color: #fff;
+            cursor: pointer;
+            display: inline-block;
+            padding: 2px 8px;
+            text-decoration: none;
+        }
+        .nav-button:hover {
+            background-color: #977EB7;
+        }
+		.no-underline {
+			text-decoration: none;
+		}
+		.outline-none {
+			outline: none;
+		}
+		.p-0 {
+			padding: 0;
+		}
+		.p-1 {
+			padding: 0.25rem;
+		}
+		.p-2 {
+			padding: 0.5rem;
+		}
+		.p-3 {
+			padding: 0.75rem;
+		}
+		.p-4 {
+			padding: 1rem;
+		}
+		.p-6 {
+			padding: 1.5rem;
+		}
+		.p-8 {
+			padding: 2rem;
+		}
+		.p-12 {
+			padding: 3rem;
+		}
+		.p-16 {
+			padding: 4rem;
+		}
+		.pb-1 {
+			padding-bottom: 0.25rem;
+		}
+		.pb-2 {
+			padding-bottom: 0.5rem;
+		}
+		.pb-4 {
+			padding-bottom: 1rem;
+		}
+		.pb-8 {
+			padding-bottom: 2rem;
+		}
+		.pb-12 {
+			padding-bottom: 3rem;
+		}
+		.pb-16 {
+			padding-bottom: 4rem;
+		}
+		.pl-1 {
+			padding-left: 0.25rem;
+		}
+		.pl-2 {
+			padding-left: 0.5rem;
+		}
+		.pl-4 {
+			padding-left: 1rem;
+		}
+		.pl-8 {
+			padding-left: 2rem;
+		}
+		.pr-1 {
+			padding-right: 0.25rem;
+		}
+		.pr-2 {
+			padding-right: 0.5rem;
+		}
+		.pr-4 {
+			padding-right: 1rem;
+		}
+		.pr-8 {
+			padding-right: 2rem;
+		}
+		.pr-12 {
+			padding-right: 3rem;
+		}
+		.pr-16 {
+			padding-right: 4rem;
+		}
+		.pt-1 {
+			padding-top: 0.25rem;
+		}
+		.pt-2 {
+			padding-top: 0.5rem;
+		}
+		.pt-4 {
+			padding-top: 1rem;
+		}
+		.pt-8 {
+			padding-top: 2rem;
+		}
+		.pt-12 {
+			padding-top: 3rem;
+		}
+		.pt-16 {
+			padding-top: 4rem;
+		}
+		.px-1 {
+			padding-left: 0.25rem;
+			padding-right: 0.25rem;
+		}
+		.px-2 {
+			padding-left: 0.5rem;
+			padding-right: 0.5rem;
+		}
+		.px-4 {
+			padding-left: 1rem;
+			padding-right: 1rem;
+		}
+		.py-1 {
+			padding-top: 0.25rem;
+			padding-bottom: 0.25rem;
+		}
+		.py-2 {
+			padding-top: 0.5rem;
+			padding-bottom: 0.5rem;
+		}
+		.py-4 {
+			padding-top: 1rem;
+			padding-bottom: 1rem;
+		}
+        .relative {
+            position: relative;
+        }
+		.rounded-full {
+			border-radius: 24px;
+		}
+		.rounded-lg {
+			border-radius: 8px;
+		}
+		.rounded-md {
+			border-radius: 4px;
+		}
+		.self-center {
+			align-self: center;
+		}
+		.self-end {
+			align-self: flex-end;
+		}
+		.self-start {
+			align-self: flex-start;
+		}
+		.shadow {
+			box-shadow: 3px 8px 8px 0 rgba(50,50,50,.4), 3px 8px 8px -2px rgba(50,50,50,.4);
+		}
+		.sticky {
+			position: sticky;
+		}
+		.table-fixed {
+			table-layout: fixed;
+		}
+		.text-2xl {
+			font-size: 1.5rem;
+		}
+		.text-3xl {
+			font-size: 1.875rem;
+		}
+		.text-4xl {
+			font-size: 2.25rem;
+		}
+		.text-base {
+			font-size: 1rem;
+		}
+		.text-black {
+			color: black;
+		}
+		.text-blue {
+			color: blue;
+		}
+		.text-center {
+			text-align: center;
+		}
+        .text-graphite {
+            color: #404041;
+        }
+        .text-gray {
+            color: gray;
+        }
+		.text-left {
+			text-align: left;
+		}
+		.text-lg {
+			font-size: 1.125rem;
+		}
+		.text-md {
+			font-size: 1rem;
+		}
+		.text-light-gold {
+			color: #FFE18B;
+		}
+		.text-light-graphite {
+			color: #79797A;
+		}
+		.text-light-purple {
+			color: #977EB7;
+		}
+		.text-primary-purple {
+			color: #532987;
+		}
+		.text-red {
+			color: red;
+		}
+		.text-right {
+			text-align: right;
+		}
+		.text-secondary-gold {
+			color: #FFC417;
+		}
+		.text-sm {
+			font-size: 0.875rem;
+		}
+		.text-white {
+			color: white;
+		}
+		.text-xl {
+			font-size: 1.25rem;
+		}
+		.text-xs {
+			font-size: 0.75rem;
+		}
+        .underline {
+            text-decoration: underline;
+        }
+		.w-auto {
+			width: auto;
+		}
+		.w-full {
+			width: 100%;
+		}
+		.w-max {
+			width: max-content;
+		}
+		.w-max-16 {
+			max-width: 4em;
+		}
+		.w-min {
+			width: min-content;
+		}
+		.whitespace-nowrap {
+			white-space: nowrap;
+		}
+	</style><div id="pagetitle" style="display: none;"> General Academic Information </div>
+
+<div class='flex justify-end'>
+    <img src='/icons2/circle-question.svg' class='cursor-pointer' style='width:24px; height:24px;'
+        onclick="document.getElementById('helpModal').style.display='flex';"
+        onmouseover="this.style.filter='brightness(0) saturate(100%) invert(15%) sepia(50%) saturate(5000%) hue-rotate(265deg)';"
+        onmouseout="this.style.filter='';">
+</div>
+
+<div id="contents">
+  <table id="displaytable" align="center">
+     <tr>
+       <td colspan="2">
+		<hr width="100%" noshade size="1" align="center">
+		  <table>
+			<tr>
+				<td><b>Name:</b></td>
+				<td>Student Alex Jordan &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+
+				<td><b>Preferred Name:</b></td>
+				<td>Alex                 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+
+				<td><b>Id Number:</b></td>
+				<td>99001 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+
+				<td><b>Class:</b></td>
+				<td>Sophomore &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+
+				<td>                </td>
+			</tr>
+		  </table>
+		<hr width="100%" noshade size="1" align="center">
+	  </td>
+	</tr>
+
+    <tr><td>1st Degree:</td><td>BACHELOR OF SCIENCE      </td></tr>
+    <tr><td>2nd Degree:</td><td></td></tr>
+    <tr><td colspan="2"><hr width="100%"></td></tr>
+
+    <tr><td>1st Major:</td><td>COMPUTER SCIENCE    </td></tr>
+    <tr><td>2nd Major:</td><td></td></tr>
+    <tr><td>3rd Major:</td><td></td></tr>
+    <tr><td colspan="2"><hr width="100%"></td></tr>
+
+    <tr><td>1st Minor:</td><td></td></tr>
+    <tr><td>2nd Minor:</td><td></td></tr>
+    <tr><td colspan="2"><hr width="100%"></td></tr>
+
+    <tr><td>Cumulative Attempts:</td><td>51.0</td></tr>
+    <tr><td>Cumulative Credits:</td><td>56.0</td></tr>
+    <tr><td>Cumulative Quality Points:</td><td>204.0</td></tr>
+    <tr><td>Cumulative GPA:</td><td>4.000</td></tr>
+    <tr><td colspan="2"><hr width="100%"></td></tr>
+
+    <tr><td>Classification:</td><td>Sophomore</td></tr>
+    <tr><td>Advisor:</td><td>Jeff Matocha        </td></tr>
+  </table>
+
+</div>
+<br><br>
+		        <table id="displaytable" align="center">
+		         <tr>
+		           <th><h2>Art Series Status</h2></th>
+		         </tr>
+		         <tr>
+		           <td>
+		     <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta name="generator" content="WebSmart" />
+<title>Ouachita Baptist University</title>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-ui-1.7.2.custom.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/mel.main.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/ui-lightness/jquery-ui-1.7.2.custom.css" media="screen, tv, projection" />
+
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery.cluetip.min.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/jquery.cluetip.css" media="screen, tv, projection" />
+<style type="text/css">
+@import url("/css/2010_Portal3.css");
+</style>
+
+<style>
+	input.smallcheck { height: 11px; width: 11px; }
+</style>
+
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/screen.css" media="screen, tv, projection" />
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/print.css" media="print" />
+<script type="text/javascript" src="/websmart/v6.6/javascript/esdiapi009.js"></script>
+
+<script type="text/javascript">
+
+sfHover = function() {
+	var sfEls = document.getElementById("nav").getElementsByTagName("LI");
+	for (var i=0; i<sfEls.length; i++) {
+		sfEls[i].onmouseover=function() {
+			this.className+=" sfhover";
+		}
+		sfEls[i].onmouseout=function() {
+			this.className=this.className.replace(new RegExp(" sfhover\\b"), "");
+		}
+	}
+}
+xl_AttachEvent(window, "load", WindowInit); 
+
+$('a.title').cluetip({splitTitle: '|'});
+$(document).ready(function() {
+  $('a.tips').cluetip();
+  
+  $('.houdini').cluetip({
+	splitTitle: '|', // use the invoking element's title attribute to populate the clueTip...
+					 // ...and split the contents into separate divs where there is a "|"
+	showTitle: false // hide the clueTip's heading
+  });
+});
+
+	function WindowInit()
+	{
+		xl_FocusFirstElement();
+	}
+	function changevalue(indexint) 
+	{
+		document.forms[0].ischanged[indexint].value = "Y";
+	}
+</script>
+<script type="text/javascript">
+	$(document).ready( function()
+	{
+		//focus the first input on page load
+		$('input[disabled=false]:first').focus();
+		
+		// Toggle the line's'ischanged' flag on change of any field
+		$('.addfield').change(changevalue);
+
+		// Bind event to the Back button
+		$('#backbutton').click(goback);
+		function goback()
+		{
+			window.location.replace("?page=$ww_page");
+			return false;
+		}
+	});	
+	
+	function changevalue()
+	{
+		$(this).parents('#addrow').find('#ischanged').val("Y");
+	}
+
+</script>
+
+<style>
+@page { size 8.5in 11in; margin: 2cm }
+div.page { page-break-after: always }
+input[disabled] {
+	border: 1px solid #999;
+	background-color: #ddd;
+	color: #fff;
+}	
+</style>
+
+<base target="_self" />
+</head>
+<body>
+<div id="page"> 
+
+<div id="container">  
+<div id="pagetitle" style="display: none;"> Swipetrack Status for each Student </div>
+			<div id="contents">
+			  <table>
+  				<tr>
+    			  <td> 
+		 <br><br>
+		    <table border="1">
+		      <tr>
+		        <th colspan="5"><h2>Alex Student has attended 4 out of 12 events</h2></th>
+		      <tr>
+		        <th><h2>Academic Year</h2></th>
+		        <th><h2>Music</h2></th>
+		        <th><h2>Art</h2></th>
+		        <th><h2>Theater</h2></th>
+		        <th><h2>Survey</h2></th>
+		      </tr>
+		 <tr>
+				   <td align="center" valign="middle"><b><h2>2025-26</h2></b></td><td align="center"><img src="/info/Swipe/images/checkedBox.png" width="20" height="20" border=0></td><td align="center"><img src="/info/Swipe/images/checkedBox.png" width="20" height="20" border=0></td><td align="center"><img src="/info/Swipe/images/checkedBox.png" width="20" height="20" border=0></td><td align="center"><img src="/info/Swipe/images/checkedBox.png" width="20" height="20" border=0></td></tr>
+				 <tr>
+				   <td align="center" valign="middle"><b><h2>2026-27</h2></b></td><td align="center"><img src="/info/Swipe/images/checkedBox.png" width="20" height="20" border=0></td><td align="center"><img src="/info/Swipe/images/emptyBox.png" width="20" height="20" border=0></td><td align="center"><img src="/info/Swipe/images/emptyBox.png" width="20" height="20" border=0></td><td align="center"></td></tr>
+				 </table>
+    	    <br>
+    		<a href="https://obu.edu/academics/arts-engagement/faq.php" target="_blank">Arts Engagement Information</a>
+           <br><br>
+</td>
+</tr>
+</table>
+</div>
+
+</body>
+</html>
+</td>
+				</tr>
+				  </table>    <br><br>
+    <table id='displaytable' align='center'>
+        <tr><th colspan='2'><h2>Honors Events</h2></th></tr>
+        <tr><td colspan='2' class='text-center'>Fall 2026</td></tr>
+        <tr>
+            <td colspan='2' class='text-center'>
+                <span style='color:green;'>3 of 3</span> events attended
+            </td>
+        </tr>
+        <tr>
+            <td class='text-left underline pr-16 pt-2'><b>Event</b></td>
+            <td class='text-left underline pt-2'><b>Date</b></td>
+        </tr>
+            <tr><td class='text-left pr-16'>Honors Meeting</td><td class='text-left'>09/01/2026</td></tr>    <tr><td class='text-left pr-16'>Honors Fiesta</td><td class='text-left'>10/15/2026</td></tr>    <tr><td class='text-left pr-16'>Honors Colloquium #2</td><td class='text-left'>10/26/2026</td></tr>
+    </table>    <div id='helpModal' onclick="if(event.target===this)this.style.display='none';" class='fixed w-full h-full justify-center items-start'
+        style="display:none; top:0; left:0; background:rgba(0,0,0,0.4); z-index:1000;">
+        <div class='border' style="background:#fff; padding:20px; max-width:550px; width:90%; position:relative; margin-top:4rem;">
+            <img src='/icons2/circle-cancel.svg' class='absolute cursor-pointer' style='top:5px; right:10px; width:16px; height:16px;'
+                onclick="document.getElementById('helpModal').style.display='none';"
+                onmouseover="this.style.filter='brightness(0) saturate(100%) invert(15%) sepia(50%) saturate(5000%) hue-rotate(265deg)';"
+                onmouseout="this.style.filter='';">
+            <p><b>General Academic Information</b></p>
+            <p>Shows the active student's degrees, majors, minors, cumulative credits and GPA, classification, and advisor.</p>
+            <p><b>Art Series Status</b> shows the student's Art Series attendance by academic year, when applicable.</p>
+            <p><b>Honors Events</b> appears only for Honors students. It lists the Honors events the student attended this semester with the date of each. Honors students must attend 3 events per semester.</p>
+        </div>
+    </div>

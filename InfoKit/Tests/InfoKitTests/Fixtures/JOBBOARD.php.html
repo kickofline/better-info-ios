@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body><div style="font-size: 16px; font-weight: bold; color: #2d104f; padding-top: 5px">Job Board for Job Searches</div>
+
+
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="generator" content="WebSmart">
+<title>Ouachita Baptist University</title>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-ui-1.7.2.custom.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/mel.main.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/ui-lightness/jquery-ui-1.7.2.custom.css" media="screen, tv, projection">
+
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery.cluetip.min.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/jquery.cluetip.css" media="screen, tv, projection">
+<style type="text/css">
+@import url("/css/2010_Portal3.css");
+</style>
+
+<style>
+	input.smallcheck { height: 11px; width: 11px; }
+</style>
+
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/screen.css" media="screen, tv, projection">
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/print.css" media="print">
+<script type="text/javascript" src="/websmart/v6.6/javascript/esdiapi009.js"></script>
+
+<script type="text/javascript">
+
+sfHover = function() {
+	var sfEls = document.getElementById("nav").getElementsByTagName("LI");
+	for (var i=0; i<sfEls.length; i++) {
+		sfEls[i].onmouseover=function() {
+			this.className+=" sfhover";
+		}
+		sfEls[i].onmouseout=function() {
+			this.className=this.className.replace(new RegExp(" sfhover\\b"), "");
+		}
+	}
+}
+xl_AttachEvent(window, "load", WindowInit); 
+
+$('a.title').cluetip({splitTitle: '|'});
+$(document).ready(function() {
+  $('a.tips').cluetip();
+  
+  $('.houdini').cluetip({
+	splitTitle: '|', // use the invoking element's title attribute to populate the clueTip...
+					 // ...and split the contents into separate divs where there is a "|"
+	showTitle: false // hide the clueTip's heading
+  });
+});
+
+	function WindowInit()
+	{
+		xl_FocusFirstElement();
+	}
+	function changevalue(indexint) 
+	{
+		document.forms[0].ischanged[indexint].value = "Y";
+	}
+</script>
+<script type="text/javascript">
+	$(document).ready( function()
+	{
+		//focus the first input on page load
+		$('input[disabled=false]:first').focus();
+		
+		// Toggle the line's'ischanged' flag on change of any field
+		$('.addfield').change(changevalue);
+
+		// Bind event to the Back button
+		$('#backbutton').click(goback);
+		function goback()
+		{
+			window.location.replace("?page=$ww_page");
+			return false;
+		}
+	});	
+	
+	function changevalue()
+	{
+		$(this).parents('#addrow').find('#ischanged').val("Y");
+	}
+
+</script>
+
+<style>
+@page { size 8.5in 11in; margin: 2cm }
+div.page { page-break-after: always }
+input[disabled] {
+	border: 1px solid #999;
+	background-color: #ddd;
+	color: #fff;
+}	
+</style>
+
+<base target="_self">
+
+
+<div id="page"> 
+
+<div id="container">  
+<div id="pagetitle" style="display: none;"> Job Board for open employment </div>
+
+
+<div id="contents">
+  
+  <!-- Table containing filter inputs -->
+  <form id="filterform" action="jobboard.php" method="post">
+    <input id="task" type="hidden" name="task" value="filter">
+    <table id="filtertable" class="keys">
+      <tbody><tr>
+        <td>Job Title<br><input id="JBTITLE_filt" type="text" size="10" name="JBTITLE_filt" value=""></td>
+        <td>Employer<br><input id="JBEMPL_filt" type="text" size="10" name="JBEMPL_filt" value=""></td>
+        <td>City<br><input id="JBCITY_filt" type="text" size="10" name="JBCITY_filt" value=""></td>
+        <td>State<br><input id="JBSTATE_filt" type="text" size="5" name="JBSTATE_filt" value=""></td>
+
+        <td>Job Type<br><select name="JBTYPE_filt"><option value="">  </option><option value="F"> Full-Time </option><option value="P"> Part-Time </option><option value="I"> Internship </option><option value="O"> On-Campus Work Study </option></select></td>
+        <td>Class Pref<br><select name="JBCLASS_filt"><option value="">  </option><option value="1"> Freshman </option><option value="2"> Sophomore </option><option value="3"> Junior </option><option value="4"> Senior </option><option value="5"> Alum/Graduate </option></select></td>
+        <td>Alum<br><select name="JBALUM_filt"><option value="">  </option><option value="Y"> Yes </option><option value="N"> No </option></select></td>
+        <td>Contact Name<br><input id="JBCNAME_filt" type="text" size="10" name="JBCNAME_filt" value=""></td>
+        <td>Major Qualification<br><select name="JBMAJOR_filt" onchange="submit();"><option value="">    </option><option value="A"> Any Major </option><option value="B"> Business </option><option value="C"> Communications &amp; Design </option><option value="D"> Community/Social Services &amp; Non-Profit </option><option value="E"> Education </option><option value="F"> Engineering, Technology &amp; Math </option><option value="G"> Government, Policy &amp; Law </option><option value="P"> Performing Arts </option><option value="R"> Religious </option><option value="S"> Science &amp; Healthcare </option></select></td>
+
+        <td>&nbsp;<br><input id="filterbutton" type="submit" value="Filter"></td>
+      </tr>
+    </tbody></table>
+  </form>
+  <!-- End table containing filter inputs -->
+  <h2>67 records included in this view  </h2>
+  <div id="listtopcontrol">
+    <a id="prevlinktop" class="prevlink nondisp">Previous 50</a>
+  
+    <a id="nextlinktop" class="nextlink nondisp">Next 50</a>
+  </div> 
+  <table id="listtable" class="mainlist">
+    <tbody><tr>
+      <th>Action</th>
+      <th><a href="jobboard.php?ordby=JBENDDATE&amp;rnd=54324">End Date</a></th>
+      <th><a href="jobboard.php?ordby=JBTITLE&amp;rnd=54324">Job Title</a></th>
+      <th><a href="jobboard.php?ordby=JBEMPL&amp;rnd=54324">Employer</a></th>
+      <th><a href="jobboard.php?ordby=JBTYPE&amp;rnd=54324">Job Type</a></th>
+      <th><a href="jobboard.php?ordby=JBCLASS&amp;rnd=54324">Pref Class</a></th>
+      <th><a href="jobboard.php?ordby=JBALUM&amp;rnd=54324">Alum Conn</a></th>
+      <th><a href="jobboard.php?ordby=JBWEB&amp;rnd=54324">Website</a></th>
+      <th><a href="jobboard.php?ordby=JBCNAME&amp;rnd=54324">Contact Name</a></th>
+      <th><a href="jobboard.php?ordby=JBCEMAIL&amp;rnd=54324">Contact Email</a></th>
+
+    </tr>
+    
+<tr class="altcol1">
+  <td class="actions">
+    <a href="jobboard.php?task=disp&amp;rrn=963&amp;rnd=54324"><img src="/icons2/view.gif" alt="Display" title="Display"></a>
+  
+    
+  </td>
+  <td>02/28/2027</td>
+  <td>Academic Success Center Student Worker</td>
+  <td>Ouachita Baptist University</td>
+  <td>On-Campus Work Study</td>
+  <td>1,2,3,4</td>
+  <td>Yes</td>
+  <td></td>
+  <td>Kristi Seals</td>
+  <td>jobs@example.org</td>
+  
+</tr>
+
+<tr class="altcol2">
+  <td class="actions">
+    <a href="jobboard.php?task=disp&amp;rrn=910&amp;rnd=54324"><img src="/icons2/view.gif" alt="Display" title="Display"></a>
+  
+    
+  </td>
+  <td>03/20/2027</td>
+  <td>Assistant News Director</td>
+  <td>TEGNA</td>
+  <td>Full-Time</td>
+  <td>5</td>
+  <td>No</td>
+  <td>https://www.tegna.com/explore-career</td>
+  <td>Kimberly Franklin</td>
+  <td>jobs@example.org</td>
+  
+</tr>
+
+<tr class="altcol1">
+  <td class="actions">
+    <a href="jobboard.php?task=disp&amp;rrn=894&amp;rnd=54324"><img src="/icons2/view.gif" alt="Display" title="Display"></a>
+  
+    
+  </td>
+  <td>02/03/2027</td>
+  <td>Associate Pastor of Music and Worship</td>
+  <td>Bovina Baptist Church</td>
+  <td>Full-Time</td>
+  <td>5</td>
+  <td>Yes</td>
+  <td></td>
+  <td>Brenda Warnock&nbsp;</td>
+  <td>jobs@example.org.</td>
+  
+</tr>
+
+<tr class="altcol2">
+  <td class="actions">
+    <a href="jobboard.php?task=disp&amp;rrn=895&amp;rnd=54324"><img src="/icons2/view.gif" alt="Display" title="Display"></a>
+  
+    
+  </td>
+  <td>02/03/2027</td>
+  <td>Associate Pastor of Music and Worship</td>
+  <td>Bovina Baptist Church</td>
+  <td>Full-Time</td>
+  <td>5</td>
+  <td>No</td>
+  <td></td>
+  <td>Brenda Warnock</td>
+  <td>jobs@example.org</td>
+  
+</tr>
+
+<tr class="altcol1">
+  <td class="actions">
+    <a href="jobboard.php?task=disp&amp;rrn=937&amp;rnd=54324"><img src="/icons2/view.gif" alt="Display" title="Display"></a>
+  
+    
+  </td>
+  <td>04/24/2027</td>
+  <td>Associate Pastor of Youth and Worship</td>
+  <td>Emmanuel Baptist Church</td>
+  <td>Full-Time</td>
+  <td>5</td>
+  <td>No</td>
+  <td>www.emmanuelmora.com</td>
+  <td>Jason Lancaster</td>
+  <td>jobs@example.org</td>
+  
+</tr>
+
+<tr class="altcol2">
+  <td class="actions">
+    <a href="jobboard.php?task=disp&amp;rrn=951&amp;rnd=54324"><img src="/icons2/view.gif" alt="Display" title="Display"></a>
+  
+    
+  </td>
+  <td>06/14/2027</td>
+  <td>Associate Pastor-Teacher</td>
+  <td>Cypress Valley Bible Church</td>
+  <td>Full-Time</td>
+  <td>5</td>
+  <td>No</td>
+  <td>https://zurl.to/7YJH?source=CareerSite</td>
+  <td>Jason Lancaster</td>
+  <td>jobs@example.org</td>
+  
+</tr>
+
+<tr class="altcol1">
+  <td class="actions">
+    <a href="jobboard.php?task=disp&amp;rrn=926&amp;rnd=54324"><img src="/icons2/view.gif" alt="Display" title="Display"></a>
+  
+    
+  </td>
+  <td>07/04/2027</td>
+  <td>Big Cat Conservation Internship</td>
+  <td>Turpentine Creek Wildlife Refuge</td>
+  <td>Internship</td>
+  <td>1,2,3,4,5</td>
+  <td>Yes</td>
+  <td>https://www.turpentinecreek.org/</td>
+  <td>Jason Lavarnway</td>
+  <td>jobs@example.org</td>
+  
+</tr>
+
+<tr class="altcol2">
+  <td class="actions">
+    <a href="jobboard.php?task=disp&amp;rrn=970&amp;rnd=54324"><img src="/icons2/view.gif" alt="Display" title="Display"></a>
+  
+    
+  </td>
+  <td>02/28/2027</td>
+  <td>Biology Lab Student Worker</td>
+  <td>Ouachita Baptist University</td>
+  <td>On-Campus Work Study</td>
+  <td>1,2,3,4</td>
+  <td>Yes</td>
+  <td></td>
+  <td>Ruth C Plymale</td>
+  <td>jobs@example.org</td>
+  
+</tr>
+
+<tr class="altcol1">
+  <td class="actions">
+    <a href="jobboard.php?task=disp&amp;rrn=953&amp;rnd=54324"><img src="/icons2/view.gif" alt="Display" title="Display"></a>
+  
+    
+  </td>
+  <td>04/14/2027</td>
+  <td>Children's Minister</td>
+  <td>First Baptist Church Tulsa</td>
+  <td>Full-Time</td>
+  <td></td>
+  <td>Yes</td>
+  <td></td>
+  <td>Deron Spoo</td>
+  <td>jobs@example.org</td>
+  
+</tr>
+
+<tr class="altcol2">
+  <td class="actions">
+    <a href="jobboard.php?task=disp&amp;rrn=928&amp;rnd=54324"><img src="/icons2/view.gif" alt="Display" title="Display"></a>
+  
+    
+  </td>
+  <td>04/30/2027</td>
+  <td>Church Music Leader</td>
+  <td>Poyen Missionary Baptist Church</td>
+  <td>Internship</td>
+  <td>1,2,3,4,5</td>
+  <td>No</td>
+  <td></td>
+  <td>Landon Roark</td>
+  <td>jobs@example.org</td>
+  
+</tr>
+
+<tr class="altcol1">
+  <td class="actions">
+    <a href="jobboard.php?task=disp&amp;rrn=907&amp;rnd=54324"><img src="/icons2/view.gif" alt="Display" title="Display"></a>
+  
+    
+  </td>
+  <td>01/01/2027</td>
+  <td>Commercial Project Specialist (Entry Level)</td>
+  <td>Mantis Piping</td>
+  <td>Full-Time</td>
+  <td>5</td>
+  <td>No</td>
+  <td>https://www.groupmantis.com/</td>
+  <td>Kira Stevens</td>
+  <td>jobs@example.org</td>
+  
+</tr>
+
+<tr class="altcol2">
+  <td class="actions">
+    <a href="jobboard.php?task=disp&amp;rrn=962&amp;rnd=54324"><img src="/icons2/view.gif" alt="Display" title="Display"></a>
+  
+    
+  </td>
+  <td>02/04/2028</td>
+  <td>Community Volunteer Ambassador</td>
+  <td>NPS - Little Rock Central High School NHS</td>
+  <td>Full-Time</td>
+  <td>5</td>
+  <td>No</td>
+  <td>https://form.jotform.com/StewardsIPP/cva-member-ap</td>
+  <td>Heather Adams</td>
+  <td>jobs@example.org</td>
+  
+</tr>
+
+<tr class="altcol1">
+  <td class="actions">
+    <a href="jobboard.php?task=disp&amp;rrn=881&amp;rnd=54324"><img src="/icons2/view.gif" alt="Display" title="Display"></a>
+  
+    
+  </td>
+  <td>01/18/2027</td>
+  <td>Computer Technician</td>
+  <td>CADC</td>
+  <td>Full-Time</td>
+  <td>1,2,3,4,5</td>
+  <td>No</td>
+  <td>cadc.com</td>
+  <td></td>
+  <td></td>
+  
+</tr>
+
+<tr class="altcol2">
+  <td class="actions">
+    <a href="jobboard.php?task=disp&amp;rrn=882&amp;rnd=54324"><img src="/icons2/view.gif" alt="Display" title="Display"></a>
+  
+    
+  </td>
+  <td>12/18/2026</td>
+  <td>Computer Technician</td>
+  <td>CADC</td>
+  <td>Full-Time</td>
+  <td>1,2,3,4,5</td>
+  <td>No</td>
+  <td>cadc.com</td>
+  <td></td>
+  <td></td>
+  
+</tr>
+
+<tr class="altcol1">
+  <td class="actions">
+    <a href="jobboard.php?task=disp&amp;rrn=903&amp;rnd=54324"><img src="/icons2/view.gif" alt="Display" title="Display"></a>
+  
+    
+  </td>
+  <td>03/28/2027</td>
+  <td>Content Creator</td>
+  <td>Nexstar</td>
+  <td>Full-Time</td>
+  <td>1,2,3,4,5</td>
+  <td>No</td>
+  <td>https://nexstar.wd5.myworkdayjobs.com/nexstar</td>
+  <td>Megan Jenkins</td>
+  <td>jobs@example.org</td>
+  
+</tr>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</tbody></table>
+<div id="listbottomcontrol">
+  <a id="prevlinkbot" class="prevlink nondisp">Previous 50</a>
+  
+  <a id="nextlinkbot" class="nextlink nondisp">Next 50</a>
+</div>
+</div>
+
+<script type="text/javascript">
+
+	// write the PREV link if necessary
+	if (0 > 0) 
+	{
+		jQuery(".prevlink").removeClass("nondisp");
+		jQuery(".prevlink").attr("href", "jobboard.php?page=0&rnd=54324");
+	}
+	
+	// write the NEXT link if necessary
+	if (50 == 50) 
+	{
+		jQuery(".nextlink").removeClass("nondisp");
+		jQuery(".nextlink").attr("href", "jobboard.php?page=2&rnd=54324");
+	}	
+</script>
+<style type="text/css">
+.mainlist
+  td, th {
+            padding-left: .20cm;
+            padding-right: .20cm;
+            white-space: nowrap;
+}
+
+.r { text-align: right; }
+.c { text-align: center; }
+
+input:read-only { background-color:#F0F0F0; }
+
+</style>
+
+
+
+</div></div></body></html>

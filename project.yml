@@ -1,0 +1,54 @@
+name: BetterINFO
+options:
+  bundleIdPrefix: com.drewdettmer
+  deploymentTarget: { iOS: "26.0" }
+  developmentLanguage: en
+  defaultSourceDirectoryType: syncedFolder
+configs: { Debug: debug, Release: release }
+packages:
+  InfoKit: { path: InfoKit }
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    SUPPORTS_MACCATALYST: NO
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+targets:
+  BetterINFO:
+    type: application
+    platform: iOS
+    sources: [{ path: App, type: syncedFolder }]
+    dependencies: [{ package: InfoKit }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.drewdettmer.betterinfo
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_FILE: Config/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_USER_SCRIPT_SANDBOXING: YES
+      configs:
+        Debug: { CODE_SIGN_IDENTITY: "-", CODE_SIGN_STYLE: Manual }
+  BetterINFOTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [{ path: AppTests, type: syncedFolder }]
+    dependencies: [{ target: BetterINFO }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES } }
+  BetterINFOUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [{ path: UITests, type: syncedFolder }]
+    dependencies: [{ target: BetterINFO }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, SWIFT_VERSION: "5.0", SWIFT_DEFAULT_ACTOR_ISOLATION: nonisolated } }
+schemes:
+  Walkthrough:
+    build: { targets: { BetterINFO: all, BetterINFOUITests: [test] } }
+    test: { targets: [BetterINFOUITests] }
+  BetterINFO:
+    build: { targets: { BetterINFO: all, BetterINFOTests: [test] } }
+    test: { targets: [BetterINFOTests] }

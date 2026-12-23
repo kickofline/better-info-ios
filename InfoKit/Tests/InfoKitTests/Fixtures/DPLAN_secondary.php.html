@@ -1,0 +1,1592 @@
+<div style="font-size: 16px; font-weight: bold; color: #2d104f; padding-top: 5px">Degree Plan</div><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta name="generator" content="WebSmart" />
+<title>Ouachita Baptist University</title>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-ui-1.7.2.custom.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/mel.main.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/ui-lightness/jquery-ui-1.7.2.custom.css" media="screen, tv, projection" />
+
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery.cluetip.min.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/jquery.cluetip.css" media="screen, tv, projection" />
+<style type="text/css">
+@import url("/css/2010_Portal3.css");
+</style>
+
+<style>
+	input.smallcheck { height: 11px; width: 11px; }
+</style>
+
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/screen.css" media="screen, tv, projection" />
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/print.css" media="print" />
+<script type="text/javascript" src="/websmart/v6.6/javascript/esdiapi009.js"></script>
+
+<script type="text/javascript">
+
+sfHover = function() {
+	var sfEls = document.getElementById("nav").getElementsByTagName("LI");
+	for (var i=0; i<sfEls.length; i++) {
+		sfEls[i].onmouseover=function() {
+			this.className+=" sfhover";
+		}
+		sfEls[i].onmouseout=function() {
+			this.className=this.className.replace(new RegExp(" sfhover\\b"), "");
+		}
+	}
+}
+xl_AttachEvent(window, "load", WindowInit); 
+
+$('a.title').cluetip({splitTitle: '|'});
+$(document).ready(function() {
+  $('a.tips').cluetip();
+  
+  $('.houdini').cluetip({
+	splitTitle: '|', // use the invoking element's title attribute to populate the clueTip...
+					 // ...and split the contents into separate divs where there is a "|"
+	showTitle: false // hide the clueTip's heading
+  });
+});
+
+	function WindowInit()
+	{
+		xl_FocusFirstElement();
+	}
+	function changevalue(indexint) 
+	{
+		document.forms[0].ischanged[indexint].value = "Y";
+	}
+</script>
+<script type="text/javascript">
+	$(document).ready( function()
+	{
+		//focus the first input on page load
+		$('input[disabled=false]:first').focus();
+		
+		// Toggle the line's'ischanged' flag on change of any field
+		$('.addfield').change(changevalue);
+
+		// Bind event to the Back button
+		$('#backbutton').click(goback);
+		function goback()
+		{
+			window.location.replace("?page=$ww_page");
+			return false;
+		}
+	});	
+	
+	function changevalue()
+	{
+		$(this).parents('#addrow').find('#ischanged').val("Y");
+	}
+
+</script>
+
+<style>
+@page { size 8.5in 11in; margin: 2cm }
+div.page { page-break-after: always }
+input[disabled] {
+	border: 1px solid #999;
+	background-color: #ddd;
+	color: #fff;
+}	
+</style>
+
+<base target="_self" />
+</head>
+<body>
+<div id="page"> 
+
+<div id="container">  
+    <div id="contents">
+    <h2><center>Declared Degree Plan</center></h2>
+    
+    <table>
+        <tr><td width="50%">99001 Alex Student</td><td><b>Planned Graduation:&nbsp; </b>Spring 2029</td></tr>
+        <tr><td>&nbsp;</td><td nowrap><b>Approval Grid: </b>NSCI Check - Sophomore Level Approval<br><b> Next Level:</b> Ruth Plymale Dean</td></tr>
+        </table><br><table style="width:100%;">
+        <tr><td width="60%"><b>Degree:&nbsp; </b>BACHELOR OF ARTS</td><td nowrap>
+            <div class='flex justify-end items-center gap-2'>
+                <a href="javascript:window.print()" class='flex items-center'><img src="/icons2/print.png"></a>
+                <img src='/icons2/circle-question.svg' class='cursor-pointer' style='width:24px; height:24px;'
+                    onclick="document.getElementById('helpModal').style.display='flex';"
+                    onmouseover="this.style.filter='brightness(0) saturate(100%) invert(15%) sepia(50%) saturate(5000%) hue-rotate(265deg)';"
+                    onmouseout="this.style.filter='';">
+            </div>
+        </td></tr>
+        <tr><td colspan="2" nowrap><b>Major:&nbsp; </b>CYBERSECURITY (Cybersecurity (CYBR)) &nbsp;&nbsp;  &nbsp;&nbsp; </td></tr>
+        <tr><td nowrap> &nbsp;&nbsp;  </td><td>&nbsp;<b>Date Degree Declared:&nbsp; </b>10/19/2026</td></tr>
+        <tr><td><b>Catalog Year:&nbsp; </b>2026-27</td><td>*Declared Degrees cannot be deleted.*<br><b>Advisor:</b>&nbsp; Jeff Matocha</td></tr>
+        <tr><td><b>Version: </b>1</td><td><b>Arkansas Resident:</b>&nbsp; Yes</td></tr>
+    </table>
+    <br>
+        	<style>
+		form {
+			margin-block-end: 0;
+		}
+		#contents table.mainlist tr.hoverhighlight.altcol1:hover, #contents table.mainlist tr.hoverhighlight.altcol2:hover {
+			background-color: rebeccapurple;
+			color: white;
+		}
+		#contents table.mainlist tr.hoverhighlight.altcol1:hover > *, #contents table.mainlist tr.hoverhighlight.altcol2:hover > * {
+			color: white;
+		}
+		.absolute {
+			position: absolute;
+		}
+		.bg-blue {
+			background-color: blue;
+		}
+		.bg-blueviolet {
+			background-color: blueviolet;
+		}
+		.bg-darkseagreen {
+			background-color: darkseagreen;
+		}
+        .bg-graphite {
+            background-color: #404041;
+        }
+        .bg-gray {
+            background-color: gray;
+        }
+        .bg-green {
+            background-color: green;
+        }
+        .bg-lightgray {
+            background-color: lightgray;
+        }
+        .bg-light-gold {
+            background-color: #FFE18B;
+        }
+        .bg-light-graphite {
+            background-color: #79797A;
+        }
+        .bg-light-purple {
+            background-color: #977EB7;
+        }
+        .bg-primary-purple {
+            background-color: #532987;
+        }
+		.bg-purple-400 {
+			background-color: rgb(192, 132, 252);
+		}
+		.bg-purple-500 {
+			background-color: rgb(168, 85, 247);
+		}
+		.bg-purple-600 {
+			background-color: rgb(147, 51, 234);
+		}
+		.bg-purple-700 {
+			background-color: rgb(126, 34, 206);
+		}
+		.bg-red {
+			background-color: red;
+		}
+        .bg-secondary-gold {
+            background-color: #FFC417;
+        }
+		.bg-white {
+			background-color: white;
+		}
+		.bg-yellow {
+			background-color: yellow;
+		}
+		.block {
+			display: block;
+		}
+		.border {
+			border: 1px solid black;
+		}
+		.border-0 {
+			border: 0;
+		}
+		.border-collapse {
+			border-collapse: collapse;
+		}
+		.border-none {
+			border: none;
+		}
+		.border-graphite {
+			border-color: #404041;
+		}
+		.border-light-gold {
+			border-color: #FFE18B;
+		}
+		.border-light-graphite {
+			border-color: #79797A;
+		}
+		.border-light-purple {
+			border-color: #977EB7;
+		}
+		.border-primary-purple {
+			border-color: #532987;
+		}
+		.border-secondary-gold {
+			border-color: #FFC417;
+		}
+		.border-top {
+			border-top: 1px solid black;
+		}
+		.border-white {
+			border-color: #FFFFFF;
+		}
+		.break-words {
+			word-wrap: break-word;
+		}
+		.content-center {
+			align-content: center;
+		}
+		.content-end {
+			align-content: flex-end;
+		}
+		.content-start {
+			align-content: flex-start;
+		}
+		.cursor-pointer {
+			cursor: pointer;
+		}
+		.fixed {
+			position: fixed;
+		}
+		.flex {
+			display: flex;
+		}
+		.flex-col {
+			flex-direction: column;
+		}
+		.flex-grow {
+			flex-grow: 1;
+		}
+		.flex-row {
+			flex-direction: row;
+		}
+		.font-bold {
+			font-weight: bold;
+		}
+		.font-lg {
+			font-size: large;
+		}
+		.font-md {
+			font-size: medium;
+		}
+		.gap-1 {
+			gap: 0.25rem;
+		}
+		.gap-2 {
+			gap: 0.5rem;
+		}
+		.gap-3 {
+			gap: 0.75rem;
+		}
+		.gap-4 {
+			gap: 1rem;
+		}
+		.gap-6 {
+			gap: 1.5rem;
+		}
+		.gap-8 {
+			gap: 2rem;
+		}
+		.gap-12 {
+			gap: 3rem;
+		}
+		.gap-16 {
+			gap: 4rem;
+		}
+		.grid {
+			display: grid;
+		}
+		.grid-cols-2 {
+			grid-template-columns: repeat(2, 1fr);
+		}
+        .h-72 {
+            height: 18rem;
+        }
+        .h-full {
+            height: 100%;
+        }
+		.h-max {
+			height: max-content;
+		}
+		.hoverhighlight:hover {
+			background-color: rebeccapurple;
+			color: white;
+		}
+		/* Portal stylesheets color cells and links directly with higher-specificity rules,
+		   so hovered children need an explicit override to actually turn white */
+		.hoverhighlight:hover, .hoverhighlight:hover > *, .hoverhighlight:hover a {
+			color: white !important;
+		}
+		.italic {
+			font-style: italic;
+		}
+		.items-baseline {
+			align-items: baseline;
+		}
+		.items-center {
+			align-items: center;
+		}
+		.items-start {
+			align-items: flex-start;
+		}
+		.items-end {
+			align-items: flex-end;
+		}
+		.justify-around {
+			justify-content: space-around;
+		}
+		.justify-between {
+			justify-content: space-between;
+		}
+		.justify-center {
+			justify-content: center;
+		}
+		.justify-end {
+			justify-content: flex-end;
+		}
+		.justify-evenly {
+			justify-content: space-evenly;
+		}
+		.justify-items-end {
+			justify-items: flex-end;
+		}
+		.justify-self-center {
+			justify-self: center;
+		}
+		.justify-start {
+			justify-content: flex-start;
+		}
+		.m-auto {
+			margin: auto;
+		}
+		.m-0 {
+			margin: 0;
+		}
+		.m-1 {
+			margin: 0.25rem;
+		}
+		.m-2 {
+			margin: 0.5rem;
+		}
+		.m-4 {
+			margin: 1rem;
+		}
+		.m-8 {
+			margin: 2rem;
+		}
+		.mb-2 {
+			margin-bottom: 0.5rem;
+		}
+		.mb-4 {
+			margin-bottom: 1rem;
+		}
+        .mb-8 {
+            margin-bottom: 2rem;
+        }
+		.mbe-0 {
+			margin-block-end: 0;
+		}
+		.ml-1 {
+			margin-left: 0.25rem;
+		}
+		.ml-2 {
+			margin-left: 0.5rem;
+		}
+		.ml-4 {
+			margin-left: 1rem;
+		}
+        .ml-8 {
+            margin-left: 2rem;
+        }
+		.mr-2 {
+			margin-right: 0.5rem;
+		}
+		.mr-4 {
+			margin-right: 1rem;
+		}
+		.mt-1 {
+			margin-top: 0.25rem;
+		}
+		.mt-2 {
+			margin-top: 0.5rem;
+		}
+		.mt-4 {
+			margin-top: 1rem;
+		}
+        .mt-8 {
+            margin-top: 2rem;
+        }
+        .nav-button {
+            background-color: #532987;
+            border: 1px solid #532987;
+            color: #fff;
+            cursor: pointer;
+            display: inline-block;
+            padding: 2px 8px;
+            text-decoration: none;
+        }
+        .nav-button:hover {
+            background-color: #977EB7;
+        }
+		.no-underline {
+			text-decoration: none;
+		}
+		.outline-none {
+			outline: none;
+		}
+		.p-0 {
+			padding: 0;
+		}
+		.p-1 {
+			padding: 0.25rem;
+		}
+		.p-2 {
+			padding: 0.5rem;
+		}
+		.p-3 {
+			padding: 0.75rem;
+		}
+		.p-4 {
+			padding: 1rem;
+		}
+		.p-6 {
+			padding: 1.5rem;
+		}
+		.p-8 {
+			padding: 2rem;
+		}
+		.p-12 {
+			padding: 3rem;
+		}
+		.p-16 {
+			padding: 4rem;
+		}
+		.pb-1 {
+			padding-bottom: 0.25rem;
+		}
+		.pb-2 {
+			padding-bottom: 0.5rem;
+		}
+		.pb-4 {
+			padding-bottom: 1rem;
+		}
+		.pb-8 {
+			padding-bottom: 2rem;
+		}
+		.pb-12 {
+			padding-bottom: 3rem;
+		}
+		.pb-16 {
+			padding-bottom: 4rem;
+		}
+		.pl-1 {
+			padding-left: 0.25rem;
+		}
+		.pl-2 {
+			padding-left: 0.5rem;
+		}
+		.pl-4 {
+			padding-left: 1rem;
+		}
+		.pl-8 {
+			padding-left: 2rem;
+		}
+		.pr-1 {
+			padding-right: 0.25rem;
+		}
+		.pr-2 {
+			padding-right: 0.5rem;
+		}
+		.pr-4 {
+			padding-right: 1rem;
+		}
+		.pr-8 {
+			padding-right: 2rem;
+		}
+		.pr-12 {
+			padding-right: 3rem;
+		}
+		.pr-16 {
+			padding-right: 4rem;
+		}
+		.pt-1 {
+			padding-top: 0.25rem;
+		}
+		.pt-2 {
+			padding-top: 0.5rem;
+		}
+		.pt-4 {
+			padding-top: 1rem;
+		}
+		.pt-8 {
+			padding-top: 2rem;
+		}
+		.pt-12 {
+			padding-top: 3rem;
+		}
+		.pt-16 {
+			padding-top: 4rem;
+		}
+		.px-1 {
+			padding-left: 0.25rem;
+			padding-right: 0.25rem;
+		}
+		.px-2 {
+			padding-left: 0.5rem;
+			padding-right: 0.5rem;
+		}
+		.px-4 {
+			padding-left: 1rem;
+			padding-right: 1rem;
+		}
+		.py-1 {
+			padding-top: 0.25rem;
+			padding-bottom: 0.25rem;
+		}
+		.py-2 {
+			padding-top: 0.5rem;
+			padding-bottom: 0.5rem;
+		}
+		.py-4 {
+			padding-top: 1rem;
+			padding-bottom: 1rem;
+		}
+        .relative {
+            position: relative;
+        }
+		.rounded-full {
+			border-radius: 24px;
+		}
+		.rounded-lg {
+			border-radius: 8px;
+		}
+		.rounded-md {
+			border-radius: 4px;
+		}
+		.self-center {
+			align-self: center;
+		}
+		.self-end {
+			align-self: flex-end;
+		}
+		.self-start {
+			align-self: flex-start;
+		}
+		.shadow {
+			box-shadow: 3px 8px 8px 0 rgba(50,50,50,.4), 3px 8px 8px -2px rgba(50,50,50,.4);
+		}
+		.sticky {
+			position: sticky;
+		}
+		.table-fixed {
+			table-layout: fixed;
+		}
+		.text-2xl {
+			font-size: 1.5rem;
+		}
+		.text-3xl {
+			font-size: 1.875rem;
+		}
+		.text-4xl {
+			font-size: 2.25rem;
+		}
+		.text-base {
+			font-size: 1rem;
+		}
+		.text-black {
+			color: black;
+		}
+		.text-blue {
+			color: blue;
+		}
+		.text-center {
+			text-align: center;
+		}
+        .text-graphite {
+            color: #404041;
+        }
+        .text-gray {
+            color: gray;
+        }
+		.text-left {
+			text-align: left;
+		}
+		.text-lg {
+			font-size: 1.125rem;
+		}
+		.text-md {
+			font-size: 1rem;
+		}
+		.text-light-gold {
+			color: #FFE18B;
+		}
+		.text-light-graphite {
+			color: #79797A;
+		}
+		.text-light-purple {
+			color: #977EB7;
+		}
+		.text-primary-purple {
+			color: #532987;
+		}
+		.text-red {
+			color: red;
+		}
+		.text-right {
+			text-align: right;
+		}
+		.text-secondary-gold {
+			color: #FFC417;
+		}
+		.text-sm {
+			font-size: 0.875rem;
+		}
+		.text-white {
+			color: white;
+		}
+		.text-xl {
+			font-size: 1.25rem;
+		}
+		.text-xs {
+			font-size: 0.75rem;
+		}
+        .underline {
+            text-decoration: underline;
+        }
+		.w-auto {
+			width: auto;
+		}
+		.w-full {
+			width: 100%;
+		}
+		.w-max {
+			width: max-content;
+		}
+		.w-max-16 {
+			max-width: 4em;
+		}
+		.w-min {
+			width: min-content;
+		}
+		.whitespace-nowrap {
+			white-space: nowrap;
+		}
+	</style>
+    <div id="helpModal" onclick="if(event.target===this)this.style.display='none';" class='fixed w-full h-full justify-center items-start'
+        style="display:none; top:0; left:0; background:rgba(0,0,0,0.4); z-index:1000;">
+        <div class='border text-xs' style="background:#fff; padding:20px; max-width:550px; width:90%; position:relative; margin-top:4rem;">
+            <img src='/icons2/circle-cancel.svg' class='absolute cursor-pointer' style='top:5px; right:10px; width:16px; height:16px;'
+                onclick="document.getElementById('helpModal').style.display='none';"
+                onmouseover="this.style.filter='brightness(0) saturate(100%) invert(15%) sepia(50%) saturate(5000%) hue-rotate(265deg)';"
+                onmouseout="this.style.filter='';">
+            <p><b>Degree Plan</b></p>
+                <p>This page shows your degree plan: your degree, majors, minors, catalog year, and every course required, with the planned semester and grade for each.</p>
+    <p>Set the planned semester for each course with Edit Planned Semesters. When your plan is ready, use Submit to Advisor to send it for review. You will get an email at each approval step.</p>
+    <p>After the final faculty approval, sign the plan with the I Accept button at the top of the page.</p>
+    <p>List Plans shows all of your plans, Print Plan opens a printable copy, and GPA Totals shows GPA detail.</p>
+        </div>
+    </div>
+    <table>
+        <tr align="center">
+            <td>
+                <form action="DPLIST.php" METHOD="POST">
+                    <input type="submit" value="List Plans">
+                </form>
+            </td>
+            <td>
+                <form action="" METHOD="POST">
+                    <input type="submit" name="task" value="GPA Totals">
+                    <input type="hidden" name="SMTRCK" value=20261012145524099001>
+                    <input type="hidden" Name="fromprog" value="/info/p3/DPLAN.php?SMTRCK=20261012145524099001">
+                </form>
+            </td>
+            <td>
+                <form action="DPLANPNT.php" METHOD="POST" target="_blank">
+                    <input type="submit" value="Print Plan">
+                    <input type="hidden" name="SMTRCK" value=20261012145524099001>
+                    <input type="hidden" Name="fromprog" value="/info/p3/DPLAN.php?SMTRCK=20261012145524099001">
+                </form>
+            </td>
+            <td>
+                <form action="DPLANCLASS.php" method="POST" target="_blank">
+                    <input type="submit" value="Print Semesters">
+                    <input type="hidden" name="idno" value=99001>
+                    <input type="hidden" Name="degr" value=1>
+                    <input type="hidden" Name="degt" value=2>
+                    <input type="hidden" Name="dseq" value=1>
+                </form>
+            </td>
+            <td>
+                <form action="DPLAN.php" METHOD="POST">
+                    <input type="submit" name="task" value="Edit Planned Semesters">
+                    <input type="hidden" name="SMTRCK" value=20261012145524099001>
+                    <input type="hidden" name="idno" value=99001>
+                    <input type="hidden" Name="degr" value=1>
+                    <input type="hidden" Name="degt" value=2>
+                    <input type="hidden" Name="dseq" value=1>
+                </form>
+            </td>
+            <td>
+                <form action="DPLAN.php" METHOD="POST">                    <input type="hidden" name="SMTRCK" value="20261012145524099001">
+                </form>
+            </td>
+            <td>
+                <form action="DPLAN.php" METHOD="POST">
+<input type="submit" name="task" value="Copy this Plan">                    <input type="hidden" name="SMTRCK" value="20261012145524099001">
+                </form>
+            </td>
+        </tr>    </table>    <table class="mainlist">
+        <tr>
+        <th>Action</th>
+        <th>Sec</th>
+        <th>Dept</th>
+        <th>Course</th>
+        <th>Description</th>
+        <th>Hours</th>
+        <th>Grade</th>
+        <th>Credit</th>
+        <th>JR/SR</th>
+        <th>Plan/Complete Sem</th>
+        <th>Course Level</th>
+        </tr>
+    <tr class="altcol1">
+    <td>    </td>
+    <td colspan="10">
+        <b><u>COMMON CORE                   </u></b>
+    </td>
+    </tr>
+    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>10</td>
+    <td>CORE</td>
+    <td>1902.0</td>
+    <td>HON OBU CONNCTN</td>
+    <td align="right">2.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2025    </td>
+    <td>Freshman</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>20</td>
+    <td>CORE</td>
+    <td>1923.0</td>
+    <td>HON CONT WORLD </td>
+    <td align="right">3.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2025    </td>
+    <td>Freshman</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>30</td>
+    <td>CORE</td>
+    <td>1043.0</td>
+    <td>COMP I         </td>
+    <td align="right">3.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">T </td>
+    <td align="center"> </td>
+    <td>Fall 2024    </td>
+    <td>Freshman</td>
+    </tr><tr class="altcol2">
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>ENG </td>
+            <td>1113.0</td>
+            <td colspan="7"><b>Transfer - </b>NATIONAL PARK COLLEGE, AR     </td></tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>40</td>
+    <td>CORE</td>
+    <td>1933.0</td>
+    <td>HON BIBL:SURVEY</td>
+    <td align="right">3.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2025    </td>
+    <td>Freshman</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>50</td>
+    <td>CORE</td>
+    <td>1943.0</td>
+    <td>HON BIBL:INTERP</td>
+    <td align="right">3.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2026    </td>
+    <td>Freshman</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>70</td>
+    <td>CORE</td>
+    <td>2233.0</td>
+    <td>WORLD LITERATUR</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2027    </td>
+    <td>Sophomore</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>75</td>
+    <td>CORE</td>
+    <td>2243.0</td>
+    <td>WORLD CIV TO 15</td>
+    <td align="right">3.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">T </td>
+    <td align="center"> </td>
+    <td>Fall 2022    </td>
+    <td>Sophomore</td>
+    </tr><tr class="altcol2">
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>HIST</td>
+            <td>2253.0</td>
+            <td colspan="7"><b>Transfer - </b>NATIONAL PARK COLLEGE, AR     </td></tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>80</td>
+    <td>CORE</td>
+    <td>2334.0</td>
+    <td>SCIENTIFIC INQR</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>    </td>
+    <td>Sophomore</td>
+    </tr><tr class="altcol1"><td>&nbsp;</td>
+		  	  <td colspan="2">Not Required</td>
+		  	  <td colspan="9" align="center">Satisfied by PHYS 2054                                      </td></tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>90</td>
+    <td>CORE</td>
+    <td>3023.0</td>
+    <td>SCIENTIFIC CON</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2028    </td>
+    <td>Junior</td>
+    </tr>    <tr class="altcol1">
+    <td>    </td>
+    <td colspan="10">
+        <b><u>FLEXIBLE CORE                 </u></b>
+    </td>
+    </tr>
+    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>110</td>
+    <td>MATH</td>
+    <td>1003.0</td>
+    <td>COLLEGE ALGEBRA</td>
+    <td align="right">3.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">T </td>
+    <td align="center"> </td>
+    <td>Fall 2024    </td>
+    <td>Freshman</td>
+    </tr><tr class="altcol2">
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>MATH</td>
+            <td>1123.0</td>
+            <td colspan="7"><b>Transfer - </b>NATIONAL PARK COLLEGE, AR     </td></tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>120</td>
+    <td>FINN</td>
+    <td>2003.0</td>
+    <td>PERSONAL FINANC</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2028    </td>
+    <td>Sophomore</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>130</td>
+    <td>FINA</td>
+    <td>3113.0</td>
+    <td>FINE ART:ART</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2028    </td>
+    <td>Junior</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>140</td>
+    <td>HIST</td>
+    <td>2003.0</td>
+    <td>US HIST TO 1865</td>
+    <td align="right">3.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">T </td>
+    <td align="center"> </td>
+    <td>Fall 2023    </td>
+    <td>Sophomore</td>
+    </tr><tr class="altcol1">
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>HIST</td>
+            <td>2223.0</td>
+            <td colspan="7"><b>Transfer - </b>NATIONAL PARK COLLEGE, AR     </td></tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>150</td>
+    <td>ASL </td>
+    <td>1013.0</td>
+    <td>AMER SGN LANG 1</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2026    </td>
+    <td>Freshman</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>150</td>
+    <td>ASL </td>
+    <td>1023.0</td>
+    <td>AMER SGN LANG 2</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2027    </td>
+    <td>Freshman</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>160</td>
+    <td>KIN </td>
+    <td>1002.0</td>
+    <td>WELLNESS</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>    </td>
+    <td>Freshman</td>
+    </tr><tr class="altcol2"><td>&nbsp;</td>
+		  	  <td colspan="2">Not Required</td>
+		  	  <td colspan="9" align="center">Satisfied by KIN 2013                                       </td></tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>170</td>
+    <td>KIN </td>
+    <td>2013.0</td>
+    <td>OUTDR LEISR PUR</td>
+    <td align="right">3.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2025    </td>
+    <td>Sophomore</td>
+    </tr>    <tr class="altcol2">
+    <td>    </td>
+    <td colspan="10">
+        <b><u>EXPERIENTIAL CORE             </u></b>
+    </td>
+    </tr>
+    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>210</td>
+    <td>FINA</td>
+    <td>4011.0</td>
+    <td>ARTS ENGMNT SER</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2029    </td>
+    <td>Senior</td>
+    </tr>    <tr class="altcol2">
+    <td>    </td>
+    <td colspan="10">
+        <b><u>MAJOR(s)                      </u></b>
+    </td>
+    </tr>
+    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>10</td>
+    <td><b>CYBR</b></td>
+    <td><b>1003.0</b></td>
+    <td><b>INTR CYBERSCRTY</b></td>
+    <td align="right">3.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2025    </td>
+    <td>Freshman</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>20</td>
+    <td><b>CYBR</b></td>
+    <td><b>2013.0</b></td>
+    <td><b>INTERNET TECHS </b></td>
+    <td align="right">3.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2026    </td>
+    <td>Sophomore</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>30</td>
+    <td><b>CYBR</b></td>
+    <td><b>3013.0</b></td>
+    <td><b>SYSTM ADMN&SCTY</b></td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center">Y</td>
+    <td>Fall 2026    </td>
+    <td>Junior</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>40</td>
+    <td><b>CYBR</b></td>
+    <td><b>4803.0</b></td>
+    <td><b>CYBR INTERNSHIP</b></td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center">Y</td>
+    <td>Fall 2028    </td>
+    <td>Senior</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>70</td>
+    <td><b>CSCI</b></td>
+    <td><b>4123.0</b></td>
+    <td><b>COMPUTER ETHICS</b></td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center">Y</td>
+    <td>Fall 2027    </td>
+    <td>Senior</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>110</td>
+    <td>CSCI</td>
+    <td>4043.0</td>
+    <td>ALGRTHM DSGN&AN</td>
+    <td align="right">3.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2026    </td>
+    <td>Senior</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>110</td>
+    <td><b>CYBR</b></td>
+    <td><b>3023.0</b></td>
+    <td><b>FORNSCS&LGL ISS</b></td>
+    <td align="right">3.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2026    </td>
+    <td>Junior</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>110</td>
+    <td><b>CYBR</b></td>
+    <td><b>4023.0</b></td>
+    <td><b>NETWORK SECURTY</b></td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2026    </td>
+    <td>Senior</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>120</td>
+    <td>CYBR</td>
+    <td>4993.0</td>
+    <td>SPEC TOPCS CYBR</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2027    </td>
+    <td>Senior</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>130</td>
+    <td>CYBR</td>
+    <td>4903.0</td>
+    <td>CYBR PROJECT</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2028    </td>
+    <td>Senior</td>
+    </tr>    <tr class="altcol1">
+    <td>    </td>
+    <td colspan="10">
+        <b><u>ADDITIONAL AREA REQUIREMENTS  </u></b>
+    </td>
+    </tr>
+    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>50</td>
+    <td><b>CSCI</b></td>
+    <td><b>1044.0</b></td>
+    <td><b>PROGRAMMING I  </b></td>
+    <td align="right">4.0&nbsp;</td>
+    <td align="center">CR</td>
+    <td align="center">C </td>
+    <td align="center"> </td>
+    <td>Summer 2025    </td>
+    <td>Freshman</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>60</td>
+    <td><b>CSCI</b></td>
+    <td><b>1053.0</b></td>
+    <td><b>PROGRAMMING II</b></td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>    </td>
+    <td>Freshman</td>
+    </tr><tr class="altcol1"><td>&nbsp;</td>
+		  	  <td colspan="2">Not Required</td>
+		  	  <td colspan="9" align="center">Satisfied by CSCI 3093 Computer Organization per Matocha.   </td></tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>61</td>
+    <td>CSCI</td>
+    <td>3093.0</td>
+    <td>COMPUTER ORG</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2028    </td>
+    <td>Junior</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>145</td>
+    <td><b>MATH</b></td>
+    <td><b>1103.0</b></td>
+    <td><b>CRYPTOLOGY</b></td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2026    </td>
+    <td>Freshman</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>150</td>
+    <td><b>CJUS</b></td>
+    <td><b>1003.0</b></td>
+    <td><b>INTR CRMNL JUST</b></td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2028    </td>
+    <td>Freshman</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>155</td>
+    <td><b>ENGL</b></td>
+    <td><b>3013.0</b></td>
+    <td><b>TECH&PROF WRITG</b></td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center">Y</td>
+    <td>    </td>
+    <td>Junior</td>
+    </tr><tr class="altcol1"><td>&nbsp;</td>
+		  	  <td colspan="2">Not Required</td>
+		  	  <td colspan="9" align="center">satisfied by CORE 2053 COMP II                              </td></tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>156</td>
+    <td>CORE</td>
+    <td>2053.0</td>
+    <td>COMP II        </td>
+    <td align="right">3.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">T </td>
+    <td align="center"> </td>
+    <td>Spring 2025    </td>
+    <td>Freshman</td>
+    </tr><tr class="altcol2">
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>ENG </td>
+            <td>1123.0</td>
+            <td colspan="7"><b>Transfer - </b>NATIONAL PARK COLLEGE, AR     </td></tr>    <tr class="altcol1">
+    <td>    </td>
+    <td colspan="10">
+        <b><u>CARL GOODSON HONORS PROGRAM   </u></b>
+    </td>
+    </tr>
+    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>140</td>
+    <td>HNRS</td>
+    <td>2131.0</td>
+    <td>CYBER & AI     </td>
+    <td align="right">1.0&nbsp;</td>
+    <td align="center">S </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2026    </td>
+    <td>Sophomore</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>180</td>
+    <td>HNRS</td>
+    <td>2991.0</td>
+    <td>HONORS SEMINAR</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2027    </td>
+    <td>Sophomore</td>
+    </tr><tr class="altcol1"><td>&nbsp;</td>
+		  	  <td colspan="2"> </td>
+		  	  <td colspan="9" align="center">scuba when offered                                          </td></tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>185</td>
+    <td>HNRS</td>
+    <td>2991.0</td>
+    <td>HONORS SEMINAR</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2029    </td>
+    <td>Sophomore</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>190</td>
+    <td>HNRS</td>
+    <td>3001.0</td>
+    <td>HON DIR STD</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2028    </td>
+    <td>Junior</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>200</td>
+    <td>HNRS</td>
+    <td>4983.0</td>
+    <td>HONORS THESIS</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2028    </td>
+    <td>Senior</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>210</td>
+    <td>HNRS</td>
+    <td>4981.0</td>
+    <td>HON THESIS</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2029    </td>
+    <td>Senior</td>
+    </tr>    <tr class="altcol2">
+    <td>    </td>
+    <td colspan="10">
+        <b><u>ELECTIVES                     </u></b>
+    </td>
+    </tr>
+    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>110</td>
+    <td>    </td>
+    <td>.0</td>
+    <td>US HIST SN 1865</td>
+    <td align="right">3.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">T </td>
+    <td align="center"> </td>
+    <td>Spring 2024    </td>
+    <td>Sophomore</td>
+    </tr><tr class="altcol1">
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+            <td>HIST</td>
+            <td>2223.0</td>
+            <td colspan="7"><b>Transfer - </b>NATIONAL PARK COLLEGE, AR     </td></tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>110</td>
+    <td>CSCI</td>
+    <td>2103.0</td>
+    <td>DATA STRUCTURES</td>
+    <td align="right">3.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2025    </td>
+    <td>Sophomore</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>110</td>
+    <td>CSCI</td>
+    <td>3103.0</td>
+    <td>VIDEO GAME DEVT</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2026    </td>
+    <td>Junior</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>150</td>
+    <td>MATH</td>
+    <td>2014.0</td>
+    <td>CALCULUS 1     </td>
+    <td align="right">4.0&nbsp;</td>
+    <td align="center">A </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2026    </td>
+    <td>Sophomore</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>160</td>
+    <td>MATH</td>
+    <td>3093.0</td>
+    <td>LINEAR ALGEBRA</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2026    </td>
+    <td>Junior</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>170</td>
+    <td>CSCI</td>
+    <td>2113.0</td>
+    <td>INTRNET DEVLPMT</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2027    </td>
+    <td>Sophomore</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>180</td>
+    <td>PHYS</td>
+    <td>2054.0</td>
+    <td>UNIV PHYSICS I</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2027    </td>
+    <td>Sophomore</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>190</td>
+    <td>CSCI</td>
+    <td>3113.0</td>
+    <td>ARTIFICL INTEL</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2027    </td>
+    <td>Junior</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>200</td>
+    <td>CSCI</td>
+    <td>4303.0</td>
+    <td>CAPSTONE INTERN</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2027    </td>
+    <td>Senior</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>210</td>
+    <td>MATH</td>
+    <td>2073.0</td>
+    <td>DISCRETE MATH</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Fall 2027    </td>
+    <td>Sophomore</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>220</td>
+    <td>BSTH</td>
+    <td>1003.0</td>
+    <td>SPIRITUAL FORM</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2028    </td>
+    <td>Freshman</td>
+    </tr><tr class="altcol1"><td>&nbsp;</td>
+		  	  <td colspan="2"> </td>
+		  	  <td colspan="9" align="center">pass/fail?                                                  </td></tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>230</td>
+    <td>CSCI</td>
+    <td>3123.0</td>
+    <td>MOBILE APP DEVT</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2028    </td>
+    <td>Junior</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>240</td>
+    <td>CSCI</td>
+    <td>3053.0</td>
+    <td>COMP NETWORKS</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2029    </td>
+    <td>Junior</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>250</td>
+    <td>CSCI</td>
+    <td>4023.0</td>
+    <td>PROG LANGUAGES</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2029    </td>
+    <td>Senior</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>260</td>
+    <td>CSCI</td>
+    <td>4601.0</td>
+    <td>SENIOR CAPSTONE</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2029    </td>
+    <td>Senior</td>
+    </tr>    <tr class="altcol2">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>270</td>
+    <td>MATH</td>
+    <td>3053.0</td>
+    <td>ABSTRACT ALG I</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2029    </td>
+    <td>Junior</td>
+    </tr>    <tr class="altcol1">
+    <td><table class="actions"><tr>
+            <td>        </tr></table></td>
+    <td>280</td>
+    <td>COMM</td>
+    <td>2013.0</td>
+    <td>INTRO/PHOTOGRPH</td>
+    <td align="right">&nbsp;</td>
+    <td align="center">  </td>
+    <td align="center">  </td>
+    <td align="center"> </td>
+    <td>Spring 2027    </td>
+    <td>Sophomore</td>
+    </tr></table><a name="Approval">&nbsp;</a><br><br>I accept full responsibility for the contents of this degree check.<br>I understand that this is not a contract between the University and me.<br>This is an instrument to help me meet catalog requirements.<br><br></div></div></body> </html>

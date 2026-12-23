@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body><div style="font-size: 16px; font-weight: bold; color: #2d104f; padding-top: 5px">Semester Calendar</div>
+
+
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="generator" content="WebSmart">
+<title>Ouachita Baptist University</title>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-ui-1.7.2.custom.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/mel.main.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/ui-lightness/jquery-ui-1.7.2.custom.css" media="screen, tv, projection">
+
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery.cluetip.min.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/jquery.cluetip.css" media="screen, tv, projection">
+<style type="text/css">
+@import url("/css/2010_Portal3.css");
+</style>
+
+<style>
+	input.smallcheck { height: 11px; width: 11px; }
+</style>
+
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/screen.css" media="screen, tv, projection">
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/print.css" media="print">
+<script type="text/javascript" src="/websmart/v6.6/javascript/esdiapi009.js"></script>
+
+<script type="text/javascript">
+
+sfHover = function() {
+	var sfEls = document.getElementById("nav").getElementsByTagName("LI");
+	for (var i=0; i<sfEls.length; i++) {
+ sfEls[i].onmouseover=function() {
+ this.className+=" sfhover";
+ }
+ sfEls[i].onmouseout=function() {
+ this.className=this.className.replace(new RegExp(" sfhover\\b"), "");
+ }
+	}
+}
+xl_AttachEvent(window, "load", WindowInit); 
+
+$('a.title').cluetip({splitTitle: '|'});
+$(document).ready(function() {
+ $('a.tips').cluetip();
+ 
+ $('.houdini').cluetip({
+	splitTitle: '|', // use the invoking element's title attribute to populate the clueTip...
+ // ...and split the contents into separate divs where there is a "|"
+	showTitle: false // hide the clueTip's heading
+ });
+});
+
+	function WindowInit()
+	{
+ xl_FocusFirstElement();
+	}
+	function changevalue(indexint) 
+	{
+ document.forms[0].ischanged[indexint].value = "Y";
+	}
+</script>
+<script type="text/javascript">
+	$(document).ready( function()
+	{
+ //focus the first input on page load
+ $('input[disabled=false]:first').focus();
+ 
+ // Toggle the line's'ischanged' flag on change of any field
+ $('.addfield').change(changevalue);
+
+ // Bind event to the Back button
+ $('#backbutton').click(goback);
+ function goback()
+ {
+ window.location.replace("?page=$ww_page");
+ return false;
+ }
+	});	
+	
+	function changevalue()
+	{
+ $(this).parents('#addrow').find('#ischanged').val("Y");
+	}
+
+</script>
+
+<style>
+@page { size 8.5in 11in; margin: 2cm }
+div.page { page-break-after: always }
+input[disabled] {
+	border: 1px solid #999;
+	background-color: #ddd;
+	color: #fff;
+}	
+</style>
+
+<base target="_self">
+
+
+<div id="page"> 
+
+<div id="container"> 
+<style type="text/css">
+
+
+table, td
+{
+	height: 15px;
+	text-align:center;
+	vertical-align:middle;
+}
+
+.Course
+{
+	text-align:center;
+	vertical-align:middle;
+	background-color:#CCCCCC;
+}
+.Faculty
+{
+	text-align:center;
+	vertical-align:middle;
+}
+.Student
+{
+	text-align:center;
+	vertical-align:middle;
+}
+
+#contents { width: 750px; }
+
+@media print {
+ select,
+ a[href="javascript:window.print()"] {
+ display: none;
+ }
+}
+
+</style>
+
+<div id="pagetitle" style="display: none;"> Portal Calendar </div>
+
+
+<div id="contents">
+
+
+ <table width="100%">
+	<tbody><tr>
+ <form></form>
+ <input type="hidden" name="oldSemester" value="126">
+ <input type="hidden" name="oldID" value="99001">
+ <td align="left" width="25%"><select name="FacultyID" onchange="submit();"><option value="99001" selected="">Student, Alex</option><option value="99002">Morgan, Taylor</option></select></td>
+ <td nowrap=""><h4>&nbsp;&nbsp; <br> Fall 2026</h4></td>
+ <td><select name="sem" onchange="submit();"><option value=""> Select Semester </option><option value="227"> Spring 2027 </option><option value="727"> Winter 2027 </option><option value="126" selected=""> Fall 2026 </option><option value="426"> Summer 2026 </option><option value="226"> Spring 2026 </option><option value="726"> Winter 2026 </option></select></td>
+ <td></td>
+ <td align="right" width="15%"><a href="javascript:window.print()"><img src="/icons2/print.png"></a>
+ &nbsp;<img src="/icons2/circle-question.svg" class="cursor-pointer" style="width:24px; height:24px; vertical-align:middle;" onclick="document.getElementById('helpModal').style.display='flex';" onmouseover="this.style.filter='brightness(0) saturate(100%) invert(15%) sepia(50%) saturate(5000%) hue-rotate(265deg)';" onmouseout="this.style.filter='';"></td>
+ 
+	</tr>
+	<tr>
+ <td colspan="4">
+
+ <h2> ID: 99001 &nbsp;&nbsp; Alex Student </h2>
+ <h3> Sophomore Major taking 18.0 Hours Fall 2026
+ <br>
+ E-mail: <a href="mailto:stu99001@obu.edu">stu99001@obu.edu</a> &nbsp;
+ OBU Box: 9999 &nbsp;
+ Phone: +1 555-010-0101
+ <br>
+ Sample Hall &nbsp; Room: 204
+ </h3>
+ 
+ </td>
+	</tr>
+ </tbody></table>
+
+
+
+	<table width="98%" border="1">
+ <tbody><tr>
+ <td width="5%"><center> Hour </center></td>
+ <td width="13.5%"><center> Sunday </center></td>
+ <td width="13.5%"><center> Monday </center></td>
+ <td width="13.5%"><center> Tuesday </center></td>
+ <td width="13.5%"><center> Wednesday </center></td>
+ <td width="13.5%"><center> Thursday </center></td>
+ <td width="13.5%"><center> Friday </center></td>
+ <td width="13.5%"><center> Saturday </center></td>
+ </tr>
+	
+ <tr>
+ <td>7:00</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=1&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=1&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=1&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=1&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=1&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=1&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=1&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>7:30</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=2&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=2&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=2&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=2&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=2&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=2&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=2&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>8:00</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=3&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=3&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=3&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=3&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=3&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=3&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=3&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>8:30</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=4&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=4&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td rowspan="3" class="Course"> MATH 3093.0<br>LINEAR ALGEBRA<br>Room #: JSC341</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=4&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td rowspan="3" class="Course"> MATH 3093.0<br>LINEAR ALGEBRA<br>Room #: JSC341</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=4&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=4&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>9:00</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=5&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td rowspan="2" class="Course"> MATH 1103.0<br>CRYPTOLOGY<br>Room #: JSC342</td>
+ <td rowspan="2" class="Course"> MATH 1103.0<br>CRYPTOLOGY<br>Room #: JSC342</td>
+ <td rowspan="2" class="Course"> MATH 1103.0<br>CRYPTOLOGY<br>Room #: JSC342</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=5&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>9:30</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=6&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=6&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>10:00</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=7&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td rowspan="2" class="Course"> CYBR 4023.0<br>NETWORK SECURTY<br>Room #: JSC343</td>
+ <td rowspan="2" class="Course"> CHAP 1000.0<br>CHAPEL<br>Room #: JPAC</td>
+ <td rowspan="2" class="Course"> CYBR 4023.0<br>NETWORK SECURTY<br>Room #: JSC343</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=7&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td rowspan="2" class="Course"> CYBR 4023.0<br>NETWORK SECURTY<br>Room #: JSC343</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=7&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>10:30</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=8&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=8&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=8&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>11:00</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=9&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td rowspan="2" class="Course"> CYBR 3013.0<br>SYSTM ADMN&amp;SCTY<br>Room #: JSC343</td>
+ <td rowspan="3" class="Course"> ASL 1013.0<br>AMER SGN LANG 1<br>Room #: LH330</td>
+ <td rowspan="2" class="Course"> CYBR 3013.0<br>SYSTM ADMN&amp;SCTY<br>Room #: JSC343</td>
+ <td rowspan="3" class="Course"> ASL 1013.0<br>AMER SGN LANG 1<br>Room #: LH330</td>
+ <td rowspan="2" class="Course"> CYBR 3013.0<br>SYSTM ADMN&amp;SCTY<br>Room #: JSC343</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=9&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>11:30</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=10&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=10&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>12:00</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=11&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=11&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=11&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=11&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=11&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>12:30</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=12&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=12&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=12&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=12&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=12&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=12&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=12&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>1:00</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=13&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=13&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=13&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=13&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=13&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=13&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=13&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>1:30</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=14&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=14&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=14&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=14&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=14&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=14&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=14&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>2:00</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=15&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=15&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td rowspan="3" class="Course"> CSCI 3103.0<br>VIDEO GAME DEVT<br>Room #: JSC342</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=15&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td rowspan="3" class="Course"> CSCI 3103.0<br>VIDEO GAME DEVT<br>Room #: JSC342</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=15&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=15&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>2:30</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=16&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=16&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=16&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=16&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=16&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>3:00</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=17&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=17&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=17&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=17&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=17&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>3:30</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=18&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=18&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=18&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=18&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=18&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=18&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=18&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>4:00</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=19&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=19&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=19&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=19&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=19&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=19&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=19&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>4:30</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=20&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=20&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=20&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=20&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=20&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=20&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=20&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>5:00</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=21&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=21&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=21&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=21&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=21&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=21&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=21&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>5:30</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=22&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=22&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=22&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=22&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=22&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=22&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=22&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>6:00</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=23&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=23&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=23&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=23&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=23&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=23&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=23&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>6:30</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=24&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=24&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=24&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=24&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=24&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=24&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=24&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>7:00</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=25&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=25&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=25&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=25&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=25&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=25&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=25&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>7:30</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=26&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=26&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=26&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=4&amp;fStart=26&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=5&amp;fStart=26&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=6&amp;fStart=26&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=7&amp;fStart=26&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ 
+ </tr>
+ <tr>
+ <td>8:00</td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=1&amp;fStart=27&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=2&amp;fStart=27&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=126&amp;oldID=99001&amp;FacultyID=&amp;TLLOCAT=&amp;rrn=&amp;fromfile=P3CALALENDAR&amp;Line=218">
+ ___<br> </a>
+ </td>
+ <td bgcolor="">
+ <a href="P3Calendar.php?task=EditCell&amp;fID=99001&amp;fDay=3&amp;fStart=27&amp;fLength=1&amp;fDesc=___&amp;semcode=126&amp;oldSemester=

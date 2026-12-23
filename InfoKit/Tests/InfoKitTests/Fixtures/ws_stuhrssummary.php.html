@@ -1,0 +1,207 @@
+<div style="font-size: 16px; font-weight: bold; color: #2d104f; padding-top: 5px">Work Study Student Hours</div><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta name="generator" content="WebSmart" />
+<title>Ouachita Baptist University</title>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-ui-1.7.2.custom.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/mel.main.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/ui-lightness/jquery-ui-1.7.2.custom.css" media="screen, tv, projection" />
+
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery.cluetip.min.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/jquery.cluetip.css" media="screen, tv, projection" />
+<style type="text/css">
+@import url("/css/2010_Portal3.css");
+</style>
+
+<style>
+	input.smallcheck { height: 11px; width: 11px; }
+</style>
+
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/screen.css" media="screen, tv, projection" />
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/print.css" media="print" />
+<script type="text/javascript" src="/websmart/v6.6/javascript/esdiapi009.js"></script>
+
+<script type="text/javascript">
+
+sfHover = function() {
+	var sfEls = document.getElementById("nav").getElementsByTagName("LI");
+	for (var i=0; i<sfEls.length; i++) {
+		sfEls[i].onmouseover=function() {
+			this.className+=" sfhover";
+		}
+		sfEls[i].onmouseout=function() {
+			this.className=this.className.replace(new RegExp(" sfhover\\b"), "");
+		}
+	}
+}
+xl_AttachEvent(window, "load", WindowInit); 
+
+$('a.title').cluetip({splitTitle: '|'});
+$(document).ready(function() {
+  $('a.tips').cluetip();
+  
+  $('.houdini').cluetip({
+	splitTitle: '|', // use the invoking element's title attribute to populate the clueTip...
+					 // ...and split the contents into separate divs where there is a "|"
+	showTitle: false // hide the clueTip's heading
+  });
+});
+
+	function WindowInit()
+	{
+		xl_FocusFirstElement();
+	}
+	function changevalue(indexint) 
+	{
+		document.forms[0].ischanged[indexint].value = "Y";
+	}
+</script>
+<script type="text/javascript">
+	$(document).ready( function()
+	{
+		//focus the first input on page load
+		$('input[disabled=false]:first').focus();
+		
+		// Toggle the line's'ischanged' flag on change of any field
+		$('.addfield').change(changevalue);
+
+		// Bind event to the Back button
+		$('#backbutton').click(goback);
+		function goback()
+		{
+			window.location.replace("?page=$ww_page");
+			return false;
+		}
+	});	
+	
+	function changevalue()
+	{
+		$(this).parents('#addrow').find('#ischanged').val("Y");
+	}
+
+</script>
+
+<style>
+@page { size 8.5in 11in; margin: 2cm }
+div.page { page-break-after: always }
+input[disabled] {
+	border: 1px solid #999;
+	background-color: #ddd;
+	color: #fff;
+}	
+</style>
+
+<base target="_self" />
+</head>
+<body>
+<div id="page"> 
+
+<div id="container">  
+<div id="pagetitle" style="display: none;"> WorkStudy - Student Hours Summary </div>
+
+
+<div id="contents">
+
+  <table>
+    <tr>
+      <td>
+        <form action="ws_stuhours.php" target="_self">
+          <input type="hidden" name="xID" value="99001">
+          <input type="hidden" name="WSDept" value="">
+          <input type="submit" value="Back">
+        </form>
+      </td>
+    </tr>
+    <tr>
+      <td>
+       	<h2>Alex Student Workstudy Time <br> for Dr. Jordan Faculty in MATH & COMPUTER SCI </h2>
+	  </td>
+	  <td align="right" valign="bottom"><a href="javascript:window.print()"><img src="/icons2/print.png"></a></td>
+    </tr>
+   	<tr>
+	  <td colspan="2">
+	    <h3>
+		<table align="left" border="0">
+		  <tr>
+			<td align="right">Hours Paid:</td>
+			<td align="right">39.42</td>
+			<td align="right">Available Hours to Earn:</td> 
+			<td align="right">51.49</td>
+
+		  </tr>
+		  <tr>
+			<td align="right"> Amount Paid: </td>
+			<td align="right">&nbsp;&nbsp;$ 433.62</td>
+			<td align="right">&nbsp;&nbsp;&nbsp;Available Amount to Earn: </td>
+			<td align="right">&nbsp;&nbsp;$ 566.38</td>
+		  </tr>
+		  <tr>
+			<td align="right">Unpaid Hours:</td> 
+			<td align="right">15.27</td>
+			<td align="right">Hours Left to Work:</td> 
+			<td align="right">36.22</td>
+		  </tr>
+		  
+		</table>
+		</h3>
+	  </td>
+	  <td></td>
+	</tr>
+
+	<tr>
+	  <td colspan="4">
+ 
+	    <div id="listtopcontrol">
+	      <a id="prevlinktop" class="prevlink nondisp">Previous 50</a>
+	      <a id="nextlinktop" class="nextlink nondisp">Next 50</a>
+	    </div> 
+	    <table id="listtable" class="mainlist" width="100%">
+	      <tr>
+	        <th>Date Paid</th>
+	        <th>Hours</th>
+	      </tr>
+      <tr class="altcol1">
+    <td align="center">10/22/2026</td>
+    <td align="right">28.14 &nbsp;&nbsp;</td>
+  </tr>
+  <tr class="altcol2">
+    <td align="center">09/25/2026</td>
+    <td align="right">11.28 &nbsp;&nbsp;</td>
+  </tr>
+  <tr class="altcol1">
+    <td align="center">Unpaid Hours</td>
+    <td align="right">15.27 &nbsp;&nbsp;</td>
+  </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+<div id="listbottomcontrol">
+  <a id="prevlinkbot" class="prevlink nondisp">Previous 50</a>
+  
+  <a id="nextlinkbot" class="nextlink nondisp">Next 50</a>
+</div>
+</div>
+
+<script type="text/javascript">
+
+	// write the PREV link if necessary
+	if (0 > 0) 
+	{
+		jQuery(".prevlink").removeClass("nondisp");
+		jQuery(".prevlink").attr("href", "WS_stuhrssummary.php?page=0&rnd=90837");
+	}
+	
+	// write the NEXT link if necessary
+	if (3 == 50) 
+	{
+		jQuery(".nextlink").removeClass("nondisp");
+		jQuery(".nextlink").attr("href", "WS_stuhrssummary.php?page=2&rnd=90837");
+	}	
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body><div style="font-size: 16px; font-weight: bold; color: #2d104f; padding-top: 5px">Class Schedule</div>
+
+
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="generator" content="WebSmart">
+<title>Ouachita Baptist University</title>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-ui-1.7.2.custom.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/mel.main.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/ui-lightness/jquery-ui-1.7.2.custom.css" media="screen, tv, projection">
+
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery.cluetip.min.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/jquery.cluetip.css" media="screen, tv, projection">
+<style type="text/css">
+@import url("/css/2010_Portal3.css");
+</style>
+
+<style>
+	input.smallcheck { height: 11px; width: 11px; }
+</style>
+
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/screen.css" media="screen, tv, projection">
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/print.css" media="print">
+<script type="text/javascript" src="/websmart/v6.6/javascript/esdiapi009.js"></script>
+
+<script type="text/javascript">
+
+sfHover = function() {
+	var sfEls = document.getElementById("nav").getElementsByTagName("LI");
+	for (var i=0; i<sfEls.length; i++) {
+		sfEls[i].onmouseover=function() {
+			this.className+=" sfhover";
+		}
+		sfEls[i].onmouseout=function() {
+			this.className=this.className.replace(new RegExp(" sfhover\\b"), "");
+		}
+	}
+}
+xl_AttachEvent(window, "load", WindowInit); 
+
+$('a.title').cluetip({splitTitle: '|'});
+$(document).ready(function() {
+  $('a.tips').cluetip();
+  
+  $('.houdini').cluetip({
+	splitTitle: '|', // use the invoking element's title attribute to populate the clueTip...
+					 // ...and split the contents into separate divs where there is a "|"
+	showTitle: false // hide the clueTip's heading
+  });
+});
+
+	function WindowInit()
+	{
+		xl_FocusFirstElement();
+	}
+	function changevalue(indexint) 
+	{
+		document.forms[0].ischanged[indexint].value = "Y";
+	}
+</script>
+<script type="text/javascript">
+	$(document).ready( function()
+	{
+		//focus the first input on page load
+		$('input[disabled=false]:first').focus();
+		
+		// Toggle the line's'ischanged' flag on change of any field
+		$('.addfield').change(changevalue);
+
+		// Bind event to the Back button
+		$('#backbutton').click(goback);
+		function goback()
+		{
+			window.location.replace("?page=$ww_page");
+			return false;
+		}
+	});	
+	
+	function changevalue()
+	{
+		$(this).parents('#addrow').find('#ischanged').val("Y");
+	}
+
+</script>
+
+<style>
+@page { size 8.5in 11in; margin: 2cm }
+div.page { page-break-after: always }
+input[disabled] {
+	border: 1px solid #999;
+	background-color: #ddd;
+	color: #fff;
+}	
+</style>
+
+<base target="_self">
+
+
+<div id="page"> 
+
+<div id="container">  
+	<style>/* utility styles omitted in compact fixture */</style><style>    a.addlink {
+        background-image: url(../images/add.gif);
+        background-repeat: no-repeat;
+        flex-shrink: 0;
+        height: 15px;
+        margin-left: 2rem;
+        margin-right: 5px;
+        padding-left: 20px;
+        white-space: nowrap;
+    }
+    #listtopcontrol {
+        margin-bottom: 2px;
+    }
+    #listtopcontrol .pagination,
+    #listbottomcontrol .pagination {
+        flex-shrink: 0;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
+    .cs-enroll-count {
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }    .cf-panel {
+        background-color: #faf8fc;
+        border: 1px solid #e5e5e5;
+        border-top: 3px solid #532987;
+        display: flex;
+        flex-direction: column;
+        font-family: sans-serif;
+        gap: 10px;
+        margin: 4px 0 8px;
+        padding: 8px 10px;
+    }
+    .cf-head {
+        align-items: flex-start;
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;
+    }
+    .cf-row {
+        align-items: flex-start;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+    }
+    .cf-search {
+        border-top: 1px solid #e5e5e5;
+        padding-top: 10px;
+    }
+    .cf-field {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+    .cf-label {
+        color: #404041;
+        font-weight: bold;
+    }
+    .cf-field input[type='text'],
+    .cf-field select {
+        background-color: #fff;
+        border: 1px solid #79797A;
+        border-radius: 0;
+        box-sizing: border-box;
+        font-family: sans-serif;
+        font-size: inherit;
+        height: 24px;
+        padding: 2px 4px;
+    }
+    .cf-field input[type='text']:focus,
+    .cf-field select:focus {
+        border-color: #532987;
+        outline: 1px solid #532987;
+    }
+    .cf-hint {
+        color: #79797A;
+        max-width: 14rem;
+    }
+    .cf-tools {
+        align-items: center;
+        display: flex;
+        flex-shrink: 0;
+        gap: 10px;
+    }
+    .cf-foot {
+        align-items: center;
+        border-top: 1px solid #e5e5e5;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 1rem;
+        justify-content: space-between;
+        padding-top: 8px;
+    }
+    .cf-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 1.5rem;
+    }
+    .cf-links a {
+        color: #532987;
+    }
+    .cf-actions {
+        align-items: center;
+        display: flex;
+        gap: 1rem;
+    }
+    .cf-check {
+        align-items: center;
+        display: flex;
+        gap: 4px;
+    }    .cs-list {
+        display: grid;
+        grid-template-columns: auto auto auto auto minmax(10rem, 2fr) auto auto auto auto minmax(4rem, 1fr) auto auto auto minmax(8rem, 1.5fr);
+        margin: 8px 0;
+        width: 100%;
+    }
+    .cs-row {
+        align-items: center;
+        border-bottom: 1px solid #e5e5e5;
+        display: grid;
+        grid-column: 1 / -1;
+        grid-template-columns: subgrid;
+    }
+    .cs-row > div {
+        padding: 4px 6px;
+    }
+    .cs-row.cs-stripe {
+        background-color: #faf8fc;
+    }
+    .cs-row:hover {
+        background-color: #f0ebf7;
+    }
+    .cs-head {
+        background-color: #fff;
+        border-bottom: 2px solid #532987;
+        font-weight: bold;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+    .cs-head:hover {
+        background-color: #fff;
+    }
+    .cs-head a {
+        color: #532987;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    .cs-head a:hover {
+        text-decoration: underline;
+    }
+    .cs-actions {
+        align-items: center;
+        display: flex;
+        gap: 4px;
+    }
+    .cs-actions form {
+        margin: 0;
+    }
+    .cs-num {
+        text-align: right;
+    }
+    .cs-nowrap {
+        white-space: nowrap;
+    }
+    .cs-title {
+        font-weight: bold;
+    }
+    .cs-seats {
+        align-items: center;
+        display: flex;
+        gap: 6px;
+        justify-content: flex-end;
+    }
+    .cs-seat-count {
+        min-width: 1.5rem;
+        text-align: right;
+    }
+    .cs-bar {
+        background-color: #e5e5e5;
+        display: inline-block;
+        height: 5px;
+        width: 40px;
+    }
+    .cs-bar > span {
+        background-color: #977EB7;
+        display: block;
+        height: 100%;
+    }
+    .cs-bar.cs-full > span {
+        background-color: #B22222;
+    }
+    .cs-school {
+        align-items: baseline;
+        background-color: #532987;
+        color: #fff;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 2rem;
+        grid-column: 1 / -1;
+        justify-content: space-between;
+        margin-top: 16px;
+        padding: 6px 8px;
+    }
+    .cs-school-name {
+        font-weight: bold;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+    }
+    .cs-school-staff {
+        color: #FFE18B;
+    }
+    .cs-dept {
+        background-color: #f0ebf7;
+        border-left: 4px solid #977EB7;
+        color: #404041;
+        font-weight: bold;
+        grid-column: 1 / -1;
+        margin-top: 6px;
+        padding: 4px 8px;
+    }
+    .cs-core {
+        background-color: #532987;
+        color: #fff;
+        font-weight: bold;
+        grid-column: 1 / -1;
+        margin-top: 16px;
+        padding: 6px 8px;
+    }
+    .cs-note {
+        background-color: #fffaeb;
+        border-left: 3px solid #FFC417;
+        color: #404041;
+        font-style: italic;
+        grid-column: 5 / -1;
+        margin: 0 0 2px;
+        padding: 2px 8px;
+        white-space: pre-wrap;
+    }    .cm-overlay {
+        align-items: flex-start;
+        background: rgba(0, 0, 0, 0.4);
+        display: flex;
+        height: 100%;
+        justify-content: center;
+        left: 0;
+        overflow-y: auto;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 900;
+    }
+    .cm-box {
+        background: #fff;
+        border: 1px solid #532987;
+        border-top: 4px solid #532987;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        box-sizing: border-box;
+        font-family: sans-serif;
+        margin: 1rem 0;
+        max-height: calc(100vh - 2rem);
+        max-width: 880px;
+        overflow-y: auto;
+        padding: 14px 20px 18px;
+        position: relative;
+        width: 94%;
+    }
+    .cm-close {
+        cursor: pointer;
+        height: 16px;
+        position: absolute;
+        right: 8px;
+        top: 6px;
+        width: 16px;
+    }
+    .cm-close:hover {
+        filter: brightness(0) saturate(100%) invert(15%) sepia(50%) saturate(5000%) hue-rotate(265deg);
+    }
+    .cm-head {
+        align-items: flex-end;
+        border-bottom: 1px solid #B9B9BA;
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        margin-bottom: 4px;
+        padding-bottom: 10px;
+        padding-right: 20px;
+    }
+    .cm-title {
+        color: #532987;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+    .cm-sub {
+        color: #79797A;
+        margin-top: 2px;
+    }
+    .cm-actions {
+        align-items: center;
+        display: flex;
+        gap: 6px;
+    }
+    .cm-actions .nav-button {
+        font: inherit;
+        padding: 4px 14px;
+    }
+    .cm-secondary {
+        background: #fff;
+        border: 1px solid #532987;
+        color: #532987;
+        cursor: pointer;
+        padding: 3px 12px;
+        text-decoration: none;
+    }
+    .cm-secondary:hover {
+        background: #977EB7;
+        border-color: #977EB7;
+        color: #fff;
+    }
+    .cm-error {
+        background: #FDECEC;
+        border-left: 3px solid #B22222;
+        color: #B22222;
+        margin-top: 8px;
+        padding: 6px 8px;
+    }
+    .cm-section {
+        border-bottom: 1px solid #E5DFEE;
+        color: #532987;
+        font-weight: bold;
+        letter-spacing: 0.06em;
+        margin: 14px 0 6px;
+        padding-bottom: 2px;
+        text-transform: uppercase;
+    }
+    .cm-grid,
+    .cm-notes,
+    .cm-programs {
+        padding-left: 12px;
+    }
+    .cm-grid {
+        display: grid;
+        gap: 8px 12px;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .cm-field {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+    }
+    .cm-field > span {
+        color: #404041;
+    }
+    .cm-wide {
+        grid-column: span 2;
+    }
+    .cm-full {
+        grid-column: 1 / -1;
+    }
+    .cm-box input[type='text'],
+    .cm-box input[type='time'],
+    .cm-box select {
+        border: 1px solid #B9B9BA;
+        box-sizing: border-box;
+        font: inherit;
+        padding: 3px 4px;
+        width: 100%;
+    }
+    .cm-box input[type='text']:focus,
+    .cm-box input[type='time']:focus,
+    .cm-box select:focus {
+        border-color: #532987;
+        outline: 1px solid #532987;
+    }
+    .cm-box input[readonly] {
+        background: #F3F3F4;
+        color: #79797A;
+    }
+    .cm-hint {
+        color: #79797A;
+        margin-top: 2px;
+    }
+    .cm-days {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    .cm-day-input {
+        display: none;
+    }
+    .cm-day {
+        background: #fff;
+        border: 1px solid #532987;
+        color: #532987;
+        cursor: pointer;
+        padding: 3px 7px;
+        user-select: none;
+    }
+    .cm-day:hover {
+        background: #F4F0F9;
+    }
+    .cm-day-input:checked + .cm-day {
+        background: #532987;
+        color: #fff;
+    }
+    .cm-notes {
+        display: grid;
+        gap: 6px;
+    }
+    .cm-programs {
+        display: grid;
+        gap: 2px 16px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .cm-check {
+        align-items: center;
+        cursor: pointer;
+        display: flex;
+        gap: 6px;
+        padding: 3px 4px;
+    }
+    .cm-check:hover {
+        background: #F4F0F9;
+    }
+    .cm-check input {
+        accent-color: #532987;
+        margin: 0;
+    }
+    .cm-in-use {
+        color: #B22222;
+    }</style>    <script>
+        // Check to see if htmx is already loaded, and load if not
+        if (typeof htmx === 'undefined') {
+            // Make sure document has loaded
+            document.addEventListener('DOMContentLoaded', function() {
+                var script = document.createElement('script');
+                script.src = 'js/htmx.min.2.0.4.js';
+                script.type = 'text/javascript';
+                // HTMX stopped working in Jun 2025 without this for some reason, where it worked fine before:
+                script.onload = function() {
+                    htmx.process(document.body);
+                };
+                document.getElementsByTagName('head')[0].appendChild(script);
+            });
+
+
+            // Adds nice transitions
+            // var style = document.createElement('style');
+            // style.innerHTML = `
+            //     *[hx-swap] {
+            //         animation: animate-in .3s ease-in-out;
+            //     }
+            //     @keyframes animate-in {
+            //         0% {
+            //             opacity: 0;
+            //             transform: translateY(8px);
+            //         }
+            //         100% {
+            //             opacity: 1;
+            //             transform: translateY(0);
+            //         }
+            //     }
+            // `;
+            // document.getElementsByTagName('head')[0].appendChild(style);
+        }
+    </script>    <div id="contents">
+        <form class="cf-panel text-xs" action="CLASSSCHED.php" method="POST">
+            <input type="hidden" name="task" value="filter">
+            <input type="hidden" name="oldSchool" value="">
+            <input type="hidden" name="oldSEM" value="126">
+            <input type="hidden" name="fromfile" value="">
+            <div class="cf-head">
+                <div class="cf-row">    <div class="cf-field">
+        <span class="cf-label">Semester</span>
+        <select name="SEM_filt" onchange="submit();"><option value="126" selected=""> Fall 2026 </option><option value="727"> Winter 2027 </option><option value="227"> Spring 2027 </option></select>
+    </div>    <div class="cf-field">
+        <span class="cf-label">School</span>
+        <select name="CLSCHL_filt" onchange="submit();"><option value=" ">  </option><option value="A"> General Academic Programs </option><option value="C"> Hickingbotham School of Business </option><option value="G"> Huckabee School of Education </option><option value="I"> Patterson School of Natural Sciences </option><option value="F"> Pruet School of Christian Studies </option><option value="H"> School of Humanities </option><option value="E"> School of Interdisciplinary Studies </option><option value="D"> School of Performing Arts </option><option value="J"> Sutton School of Social Sciences </option></select>
+    </div>    <div class="cf-field">
+        <span class="cf-label">Campus/Program</span>
+        <select name="MLLOC_filt" onchange="submit();"><option value="">    </option><option value="RES" selected=""> OBU Residential Campus </option><option value="CON"> OBU Concurrent Credit </option><option value="ONL"> Ouachita Online </option><option value="MAC"> MA Counseling </option><option value="MES"> Master Exercise Science </option><option value="GAB"> Master Applied Behavior </option><option value="MNU"> Master of Nutrition </option><option value="MED"> Master of Education </option></select>
+    </div>    <div class="cf-field">
+        <span class="cf-label">Term</span>
+        <select name="MLMOD_filt" onchange="submit();"><option value="">    </option><option value="A"> Fall Semester </option><option value="B"> Fall Term 1 </option><option value="C"> Fall Term 2 </option></select>
+    </div>    <div class="cf-field">
+        <span class="cf-label">Course Level</span>
+        <select name="CourseLevel_filt" onchange="submit();"><option value="">    </option><option value="1"> Freshman </option><option value="2"> Sophomore </option><option value="3"> Junior </option><option value="4"> Senior </option><option value="5"> Graduate </option><option value="6"> Post Graduate </option></select>
+    </div>    <div class="cf-field">
+        <span class="cf-label">Course Hours</span>
+        <select name="CourseHours_filt" onchange="submit();"><option value="">    </option><option value="00"> 0.0 Hours </option><option value="05"> 0.5 Hours </option><option value="10"> 1.0 Hours </option><option value="20"> 2.0 Hours </option><option value="30"> 3.0 Hours </option><option value="40"> 4.0 Hours </option><option value="50"> 5.0 Hours </option><option value="60"> 6.0 Hours </option><option value="70"> 7.0 Hours </option><option value="90"> 9.0 Hours </option></select>
+    </div></div>
+                <div class="cf-tools">
+                    <a href="javascript:window.print()" title="Print"><img src="/icons2/print.png" alt="Print"></a>
+                    <img src="/icons2/circle-question.svg" class="cursor-pointer" style="width:24px; height:24px;" title="Help" onclick="document.getElementById('helpModal').style.display='flex';" onmouseover="this.style.filter='brightness(0) saturate(100%) invert(15%) sepia(50%) saturate(5000%) hue-rotate(265deg)';" onmouseout="this.style.filter='';">
+                </div>
+            </div>
+            <div class="cf-row cf-search">    <div class="cf-field">
+        <span class="cf-label">Department</span>
+            <input type="text" name="CLDPCR_filt" id="CLDPCR_filt" list="CLDPCR_filt-list" value="" size="6" maxlength="4" placeholder="Dept" autocomplete="off" onchange="submit();" oninput="if (! event.inputType || event.inputType === 'insertReplacementText') { this.form.submit(); }" hx-post="CLASSSCHED.php" hx-trigger="keyup changed delay:500ms" hx-target="#CLDPCR_filt-extra" hx-swap="outerHTML" hx-vals="{&quot;task&quot;: &quot;filter-search&quot;, &quot;field&quot;: &quot;CLDPCR_filt&quot;}">
+    <div id="CLDPCR_filt-extra"><datalist id="CLDPCR_filt-list"><option value="ABA">ABA - Applied Behavior Analysis</option><option value="ACCT">ACCT - Accounting</option><option value="ART">ART - Visual Arts</option><option value="ASKL">ASKL - Academic Skills</option><option value="ASL">ASL - American Sign Language</option><option value="BIOL">BIOL - Biology</option></datalist></div>
+    </div>    <div class="cf-field">
+        <span class="cf-label">Time Slot</span>
+            <input type="text" name="CLTIME_filt" id="CLTIME_filt" list="CLTIME_filt-list" value="" size="9" maxlength="4" placeholder="Slot code" autocomplete="off" onchange="submit();" oninput="if (! event.inputType || event.inputType === 'insertReplacementText') { this.form.submit(); }" hx-post="CLASSSCHED.php" hx-trigger="keyup changed delay:500ms" hx-target="#CLTIME_filt-extra" hx-swap="outerHTML" hx-vals="{&quot;task&quot;: &quot;filter-search&quot;, &quot;field&quot;: &quot;CLTIME_filt&quot;}">
+    <div id="CLTIME_filt-extra"><datalist id="CLTIME_filt-list"><option value="A">A - 8:00 MWF</option><option value="B">B - 8:30 TTH</option><option value="C">C - 9:00 MWF</option><option value="D">D - 10:00 TTH (Chapel)</option><option value="E">E - 10:00 MWF</option><option value="F">F - 11:00 TTH</option></datalist><div class="cf-hint"></div></div>
+    </div>    <div class="cf-field">
+        <span class="cf-label">Room</span>
+            <input type="text" name="CLROOM_filt" id="CLROOM_filt" list="CLROOM_filt-list" value="" size="7" maxlength="7" placeholder="Room" autocomplete="off" onchange="submit();" oninput="if (! event.inputType || event.inputType === 'insertReplacementText') { this.form.submit(); }" hx-post="CLASSSCHED.php" hx-trigger="keyup changed delay:500ms" hx-target="#CLROOM_filt-extra" hx-swap="outerHTML" hx-vals="{&quot;task&quot;: &quot;filter-search&quot;, &quot;field&quot;: &quot;CLROOM_filt&quot;}">
+    <div id="CLROOM_filt-extra"><datalist id="CLROOM_filt-list"><option value="ARH209">ARH209</option><option value="BAPPREP">BAPPREP</option><option value="BBB">BBB</option><option value="BPBB126">BPBB126</option><option value="BPBB128">BPBB128</option><option value="BPBB211">BPBB211</option></datalist></div>
+    </div>    <div class="cf-field">
+        <span class="cf-label">Instructor</span>
+            <input type="text" name="CLINST_filt" id="CLINST_filt" list="CLINST_filt-list" value="" size="20" maxlength="40" placeholder="Last or first name" autocomplete="off" onchange="submit();" oninput="if (! event.inputType || event.inputType === 'insertReplacementText') { this.form.submit(); }" hx-post="CLASSSCHED.php" hx-trigger="keyup changed delay:500ms" hx-target="#CLINST_filt-extra" hx-swap="outerHTML" hx-vals="{&quot;task&quot;: &quot;filter-search&quot;, &quot;field&quot;: &quot;CLINST_filt&quot;}">
+    <div id="CLINST_filt-extra"><datalist id="CLINST_filt-list"><option value="*HSU CAMPBELL, NATHA">*HSU CAMPBELL, NATHA</option><option value="*HSU JACKSON, L.L.">*HSU JACKSON, L.L.</option><option value="*HSU MOKTER, MD FARH">*HSU MOKTER, MD FARH</option><option value="*HSU PENNINGTON, RON">*HSU PENNINGTON, RON</option><option value="Adams, Nicholas">Adams, Nicholas</option><option value="Aipperspach, Candice">Aipperspach, Candice</option></datalist></div>
+    </div>    <div class="cf-field">
+        <span class="cf-label">Seq#</span>
+            <input type="text" name="CLSEQ_filt" id="CLSEQ_filt" list="CLSEQ_filt-list" value="" size="5" maxlength="4" placeholder="Seq" autocomplete="off" onchange="submit();" oninput="if (! event.inputType || event.inputType === 'insertReplacementText') { this.form.submit(); }" hx-post="CLASSSCHED.php" hx-trigger="keyup changed delay:500ms" hx-target="#CLSEQ_filt-extra" hx-swap="outerHTML" hx-vals="{&quot;task&quot;: &quot;filter-search&quot;, &quot;field&quot;: &quot;CLSEQ_filt&quot;}">
+    <div id="CLSEQ_filt-extra"><datalist id="CLSEQ_filt-list"><option value="1">1 - CHAP 1000 CHAPEL</option><option value="2">2 - CHAP 1010 CHAPEL MAKEUP 1</option><option value="3">3 - CHAP 1020 CHAPEL MAKEUP 2</option><option value="5">5 - HNRS 2161 HISTRY/MEDICINE</option><option value="6">6 - HNRS 2171 INNOVATION</option><option value="7">7 - HNRS 2181 SERVANT LEADSHP</option></datalist></div>
+    </div>    <div class="cf-field">
+        <span class="cf-label">Course</span>
+            <input type="text" name="CLCRS_filt" id="CLCRS_filt" list="CLCRS_filt-list" value="" size="6" maxlength="6" placeholder="Search..." autocomplete="off" onchange="submit();" oninput="if (! event.inputType || event.inputType === 'insertReplacementText') { this.form.submit(); }" hx-post="CLASSSCHED.php" hx-trigger="keyup changed delay:500ms" hx-target="#CLCRS_filt-extra" hx-swap="outerHTML" hx-vals="{&quot;task&quot;: &quot;filter-search&quot;, &quot;field&quot;: &quot;CLCRS_filt&quot;}">
+    <div id="CLCRS_filt-extra"><datalist id="CLCRS_filt-list"><option value="1000">CHAP 1000 CHAPEL</option><option value="1000">CHEM 1000 GEN CHEM LAB</option><option value="1000">HMSC 1000 LEADERSHIP LAB</option><option value="1000">SERV 1000 TRANSERVE</option><option value="1000.5">COMM 1000.5 PRACTICUM</option><option value="1000.5">MUWS 1000.5 WORSHIP PRACTCM</option></datalist></div>
+    </div>    <div class="cf-field">
+        <span class="cf-label">Title</span>
+            <input type="text" name="CLTLE_filt" id="CLTLE_filt" list="CLTLE_filt-list" value="" size="24" maxlength="15" placeholder="Search..." autocomplete="off" onchange="submit();" oninput="if (! event.inputType || event.inputType === 'insertReplacementText') { this.form.submit(); }" hx-post="CLASSSCHED.php" hx-trigger="keyup changed delay:500ms" hx-target="#CLTLE_filt-extra" hx-swap="outerHTML" hx-vals="{&quot;task&quot;: &quot;filter-search&quot;, &quot;field&quot;: &quot;CLTLE_filt&quot;}">
+    <div id="CLTLE_filt-extra"><datalist id="CLTLE_filt-list"><option value="A&amp;P SPCH/LNG/HG">A&amp;P SPCH/LNG/HG</option><option value="ABA CAPSTONE I">ABA CAPSTONE I</option><option value="ABA THESIS I">ABA THESIS I</option><option value="ACTING 3">ACTING 3</option><option value="ADAPTD KIN MTHD">ADAPTD KIN MTHD</option><option value="ADDICTION THRPY">ADDICTION THRPY</option></datalist></div>
+    </div></div>
+            <div class="cf-foot">
+                <div class="cf-links">
+                    <a href="http://www.obu.edu/academics/semester-exam-schedule.php" target="_blank">Semester Exam Schedule</a>
+                    <a href="https://obu.edu/_resources/docs/Pre-Registration-worksheet.pdf" target="_blank">Pre-Registration Worksheet</a>
+                    <a href="http://www.obu.edu/bookstore" target="_blank">OBU Bookstore Textbooks</a>
+                </div>
+                <div class="cf-actions">
+                    
+                    
+                </div>
+            </div>
+        </form>
+            <div id="listtopcontrol" class="flex items-center gap-8">            <style>
+        .pagination {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            font-size: 0.75rem;
+            gap: 4px;
+            margin: 2px 0;
+        }
+        .pagination a {
+            background-color: #fff;
+            border: 1px solid #532987;
+            color: #532987;
+            cursor: pointer;
+            padding: 2px 8px;
+            text-decoration: none;
+        }
+        .pagination a:hover {
+            background-color: #532987;
+            color: #fff;
+        }
+        .pagination .pg-current {
+            background-color: #532987;
+            border: 1px solid #532987;
+            color: #fff;
+            font-weight: bold;
+            padding: 2px 8px;
+        }
+        .pagination .pg-disabled {
+            border: 1px solid #ddd;
+            color: #bbb;
+            padding: 2px 8px;
+        }
+        .pagination .pg-ellipsis {
+            color: #666;
+            padding: 2px 4px;
+        }
+        .pagination .pg-info {
+            color: #666;
+            margin-left: 8px;
+        }
+    </style><div class="pagination"><span class="pg-disabled">«</span><span class="pg-disabled">‹</span><span class="pg-current">1</span><a href="CLASSSCHED.php?fromfile=&amp;page=2">2</a><a href="CLASSSCHED.php?fromfile=&amp;page=3">3</a><span class="pg-ellipsis">…</span><a href="CLASSSCHED.php?fromfile=&amp;page=8">8</a><a href="CLASSSCHED.php?fromfile=&amp;page=2" title="Next page">›</a><a href="CLASSSCHED.php?fromfile=&amp;page=8" title="Last page">»</a><span class="pg-info">Page 1 of 8</span></div>
+        <span id="cs-enroll-count-top" class="cs-enroll-count"></span>
+    </div>    <div class="cs-list text-xs"><div class="cs-row cs-head">
+            <div></div>    <div class=""><a href="CLASSSCHED.php?ordby=CLSEQ_&amp;fromfile=&amp;sem=126&amp;rnd=64374">Seq</a></div>    <div class=""><a href="CLASSSCHED.php?ordby=CLDPCR&amp;fromfile=&amp;sem=126&amp;rnd=64374">Dept</a></div>    <div class=""><a href="CLASSSCHED.php?ordby=CLCRS_&amp;fromfile=&amp;sem=126&amp;rnd=64374">Course</a></div>    <div class=""><a href="CLASSSCHED.php?ordby=CLTLE&amp;fromfile=&amp;sem=126&amp;rnd=64374">Title</a></div>    <div class="cs-num"><a href="CLASSSCHED.php?ordby=CLMAX_&amp;fromfile=&amp;sem=126&amp;rnd=64374">Max</a></div>    <div class="cs-num"><a href="CLASSSCHED.php?ordby=CLHNUM&amp;fromfile=&amp;sem=126&amp;rnd=64374">Enrolled</a></div>    <div class="cs-num"><a href="CLASSSCHED.php?ordby=CLHNUM&amp;fromfile=&amp;sem=126&amp;rnd=64374">Pet</a></div>    <div class=""><a href="CLASSSCHED.php?ordby=CLTIME&amp;fromfile=&amp;sem=126&amp;rnd=64374">T-Slot</a></div>    <div class=""><a href="CLASSSCHED.php?ordby=MMMODDSC&amp;fromfile=&amp;sem=126&amp;rnd=64374">Term</a></div>    <div class=""><a href="CLASSSCHED.php?ordby=CLDAY&amp;fromfile=&amp;sem=126&amp;rnd=64374">Days</a></div>    <div class=""><a href="CLASSSCHED.php?ordby=CLFHRS&amp;fromfile=&amp;sem=126&amp;rnd=64374">Time</a></div>    <div class=""><a href="CLASSSCHED.php?ordby=CLROOM&amp;fromfile=&amp;sem=126&amp;rnd=64374">Room</a></div>    <div class=""><a href="CLASSSCHED.php?ordby=FSNAME&amp;fromfile=&amp;sem=126&amp;rnd=64374">Instructor</a></div>
+        </div><div class="cs-school">
+        <span class="cs-school-name">General Academic Programs</span>
+        <span class="cs-school-staff">Dean: Tim Knight</span>
+        <span class="cs-school-staff">Administrative Assistant: Nancy Harrell</span>
+    </div><div class="cs-dept">Chapel</div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>1</div>
+        <div>CHAP</div>
+        <div>1000.0</div>
+        <div class="cs-title">CHAPEL          </div>
+        <div class="cs-num">999</div>
+        <div class="cs-seats" title="998 of 999 seats filled">
+            <span class="cs-seat-count">998</span>
+            <span class="cs-bar"><span style="width: 100%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>D   </div>
+        <div>Fall Semester</div>
+        <div>T     </div>
+        <div class="cs-nowrap">10:00 - 10:50</div>
+        <div>JPAC   </div>
+        <div>Wagley, Dustin</div>
+    </div><div class="cs-row">
+        <div class="cs-actions"></div>
+        <div>2</div>
+        <div>CHAP</div>
+        <div>1010.0</div>
+        <div class="cs-title">CHAPEL MAKEUP 1 </div>
+        <div class="cs-num">99</div>
+        <div class="cs-seats" title="0 of 99 seats filled">
+            <span class="cs-seat-count">0</span>
+            <span class="cs-bar"><span style="width: 0%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>D   </div>
+        <div>Fall Semester</div>
+        <div>TH    </div>
+        <div class="cs-nowrap">10:00 - 10:50</div>
+        <div>TBD    </div>
+        <div>Harrell, Nancy</div>
+    </div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>3</div>
+        <div>CHAP</div>
+        <div>1020.0</div>
+        <div class="cs-title">CHAPEL MAKEUP 2 </div>
+        <div class="cs-num">99</div>
+        <div class="cs-seats" title="5 of 99 seats filled">
+            <span class="cs-seat-count">5</span>
+            <span class="cs-bar"><span style="width: 5%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>    </div>
+        <div>Fall Semester</div>
+        <div>TBA   </div>
+        <div class="cs-nowrap">0:00 - 0:00</div>
+        <div>TBA    </div>
+        <div>Reed, Doug</div>
+    </div><div class="cs-dept">Honors</div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>5</div>
+        <div>HNRS</div>
+        <div>2161.0</div>
+        <div class="cs-title">HISTRY/MEDICINE <img src="/icons2/Full_Star_Yellow16.png" alt="Note Included" title="Note Included"></div>
+        <div class="cs-num">20</div>
+        <div class="cs-seats" title="20 of 20 seats filled">
+            <span class="cs-seat-count">20</span>
+            <span class="cs-bar cs-full"><span style="width: 100%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>D   </div>
+        <div>Fall Semester</div>
+        <div>TH    </div>
+        <div class="cs-nowrap">10:00 - 10:50</div>
+        <div>LH310  </div>
+        <div>Hicks, Bethany</div>
+    </div><div class="cs-note">History of Medicine</div><div class="cs-row">
+        <div class="cs-actions"></div>
+        <div>6</div>
+        <div>HNRS</div>
+        <div>2171.0</div>
+        <div class="cs-title">INNOVATION      <img src="/icons2/Full_Star_Yellow16.png" alt="Note Included" title="Note Included"></div>
+        <div class="cs-num">20</div>
+        <div class="cs-seats" title="3 of 20 seats filled">
+            <span class="cs-seat-count">3</span>
+            <span class="cs-bar"><span style="width: 15%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>    </div>
+        <div>Fall Semester</div>
+        <div>TH    </div>
+        <div class="cs-nowrap">10:00 - 10:50</div>
+        <div>VT103  </div>
+        <div>Phillips, Eric</div>
+    </div><div class="cs-note">Innovation: Designing for the Future</div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>7</div>
+        <div>HNRS</div>
+        <div>2181.0</div>
+        <div class="cs-title">SERVANT LEADSHP <img src="/icons2/Full_Star_Yellow16.png" alt="Note Included" title="Note Included"></div>
+        <div class="cs-num">20</div>
+        <div class="cs-seats" title="11 of 20 seats filled">
+            <span class="cs-seat-count">11</span>
+            <span class="cs-bar"><span style="width: 55%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>J   </div>
+        <div>Fall Semester</div>
+        <div>M     </div>
+        <div class="cs-nowrap">1:00 - 1:50</div>
+        <div>LH210  </div>
+        <div>Batson, Jill</div>
+    </div><div class="cs-note">Servant Leadership</div><div class="cs-row">
+        <div class="cs-actions"></div>
+        <div>9</div>
+        <div>HNRS</div>
+        <div>3001.0</div>
+        <div class="cs-title">HNRS DIRECT STD <img src="/icons2/Full_Star_Yellow16.png" alt="Note Included" title="Note Included"></div>
+        <div class="cs-num">5</div>
+        <div class="cs-seats" title="18 of 5 seats filled">
+            <span class="cs-seat-count">18</span>
+            <span class="cs-bar cs-full"><span style="width: 100%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>    </div>
+        <div>Fall Semester</div>
+        <div>TBA   </div>
+        <div class="cs-nowrap">0:00 - 0:00</div>
+        <div>TBA    </div>
+        <div>Pemberton, Barbara</div>
+    </div><div class="cs-note">Permission of Instructor Required</div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>10</div>
+        <div>HNRS</div>
+        <div>4981.0</div>
+        <div class="cs-title">HONORS THESIS   <img src="/icons2/Full_Star_Yellow16.png" alt="Note Included" title="Note Included"></div>
+        <div class="cs-num">0</div>
+        <div class="cs-seats" title="6 of 0 seats filled">
+            <span class="cs-seat-count">6</span>
+            <span class="cs-bar"><span style="width: 0%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>    </div>
+        <div>Fall Semester</div>
+        <div>TBA   </div>
+        <div class="cs-nowrap">0:00 - 0:00</div>
+        <div>TBA    </div>
+        <div>Pemberton, Barbara</div>
+    </div><div class="cs-note">Permission of Instructor Required</div><div class="cs-row">
+        <div class="cs-actions"></div>
+        <div>11</div>
+        <div>HNRS</div>
+        <div>4982.0</div>
+        <div class="cs-title">HONORS THESIS   <img src="/icons2/Full_Star_Yellow16.png" alt="Note Included" title="Note Included"></div>
+        <div class="cs-num">20</div>
+        <div class="cs-seats" title="19 of 20 seats filled">
+            <span class="cs-seat-count">19</span>
+            <span class="cs-bar"><span style="width: 95%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>    </div>
+        <div>Fall Semester</div>
+        <div>TBA   </div>
+        <div class="cs-nowrap">0:00 - 0:00</div>
+        <div>TBA    </div>
+        <div>Pemberton, Barbara</div>
+    </div><div class="cs-note">Permission of Instructor Required</div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>12</div>
+        <div>HNRS</div>
+        <div>4983.0</div>
+        <div class="cs-title">HONORS THESIS   <img src="/icons2/Full_Star_Yellow16.png" alt="Note Included" title="Note Included"></div>
+        <div class="cs-num">4</div>
+        <div class="cs-seats" title="5 of 4 seats filled">
+            <span class="cs-seat-count">5</span>
+            <span class="cs-bar cs-full"><span style="width: 100%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>    </div>
+        <div>Fall Semester</div>
+        <div>TBA   </div>
+        <div class="cs-nowrap">0:00 - 0:00</div>
+        <div>TBA    </div>
+        <div>Pemberton, Barbara</div>
+    </div><div class="cs-note">Permission of Instructor Required</div><div class="cs-dept">Grant Center for Intl Educ</div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>14</div>
+        <div>INTL</div>
+        <div>3080.0</div>
+        <div class="cs-title">MODEL UNIT NATN <img src="/icons2/Full_Star_Yellow16.png" alt="Note Included" title="Note Included"></div>
+        <div class="cs-num">1</div>
+        <div class="cs-seats" title="1 of 1 seats filled">
+            <span class="cs-seat-count">1</span>
+            <span class="cs-bar cs-full"><span style="width: 100%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>M   </div>
+        <div>Fall Semester</div>
+        <div>TTH   </div>
+        <div class="cs-nowrap">3:30 - 4:45</div>
+        <div>LH310  </div>
+        <div>Houser, Myra</div>
+    </div><div class="cs-note">Permission of Instructor Required</div><div class="cs-row">
+        <div class="cs-actions"></div>
+        <div>15</div>
+        <div>INTL</div>
+        <div>4001.0</div>
+        <div class="cs-title">INTRNL ST SEM   <img src="/icons2/Full_Star_Yellow16.png" alt="Note Included" title="Note Included"></div>
+        <div class="cs-num">99</div>
+        <div class="cs-seats" title="0 of 99 seats filled">
+            <span class="cs-seat-count">0</span>
+            <span class="cs-bar"><span style="width: 0%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>    </div>
+        <div>Fall Semester</div>
+        <div>TBA   </div>
+        <div class="cs-nowrap">0:00 - 0:00</div>
+        <div>TBA    </div>
+        <div>Greenwich, Jason</div>
+    </div><div class="cs-note">Required course for International Studies minor</div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>16</div>
+        <div>INTL</div>
+        <div>4709.0</div>
+        <div class="cs-title">INTERNAT STUDY  </div>
+        <div class="cs-num">99</div>
+        <div class="cs-seats" title="5 of 99 seats filled">
+            <span class="cs-seat-count">5</span>
+            <span class="cs-bar"><span style="width: 5%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>    </div>
+        <div>Fall Semester</div>
+        <div>TBA   </div>
+        <div class="cs-nowrap">0:00 - 0:00</div>
+        <div>TBA    </div>
+        <div>Greenwich, Jason</div>
+    </div><div class="cs-row">
+        <div class="cs-actions"></div>
+        <div>17</div>
+        <div>INTL</div>
+        <div>4726.0</div>
+        <div class="cs-title">INTL STUDY PRAC <img src="/icons2/Full_Star_Yellow16.png" alt="Note Included" title="Note Included"></div>
+        <div class="cs-num">99</div>
+        <div class="cs-seats" title="5 of 99 seats filled">
+            <span class="cs-seat-count">5</span>
+            <span class="cs-bar"><span style="width: 5%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>    </div>
+        <div>Fall Semester</div>
+        <div>TBA   </div>
+        <div class="cs-nowrap">0:00 - 0:00</div>
+        <div>TBA    </div>
+        <div>Greenwich, Jason</div>
+    </div><div class="cs-note">International Study opportunities: See Jason Greenwich</div><div class="cs-dept">OuachitaServes</div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>18</div>
+        <div>SERV</div>
+        <div>1000.0</div>
+        <div class="cs-title">TRANSERVE       </div>
+        <div class="cs-num">99</div>
+        <div class="cs-seats" title="0 of 99 seats filled">
+            <span class="cs-seat-count">0</span>
+            <span class="cs-bar"><span style="width: 0%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>    </div>
+        <div>Fall Semester</div>
+        <div>TBA   </div>
+        <div class="cs-nowrap">0:00 - 0:00</div>
+        <div>TBA    </div>
+        <div>Duvall, Judy</div>
+    </div><div class="cs-row">
+        <div class="cs-actions"></div>
+        <div>19</div>
+        <div>SERV</div>
+        <div>2000.0</div>
+        <div class="cs-title">TRANSERVE       </div>
+        <div class="cs-num">99</div>
+        <div class="cs-seats" title="4 of 99 seats filled">
+            <span class="cs-seat-count">4</span>
+            <span class="cs-bar"><span style="width: 4%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>    </div>
+        <div>Fall Semester</div>
+        <div>TBA   </div>
+        <div class="cs-nowrap">0:00 - 0:00</div>
+        <div>TBA    </div>
+        <div>Duvall, Judy</div>
+    </div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>20</div>
+        <div>SERV</div>
+        <div>3000.0</div>
+        <div class="cs-title">TRANSERVE       </div>
+        <div class="cs-num">99</div>
+        <div class="cs-seats" title="0 of 99 seats filled">
+            <span class="cs-seat-count">0</span>
+            <span class="cs-bar"><span style="width: 0%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>    </div>
+        <div>Fall Semester</div>
+        <div>TBA   </div>
+        <div class="cs-nowrap">0:00 - 0:00</div>
+        <div>TBA    </div>
+        <div>Duvall, Judy</div>
+    </div><div class="cs-row">
+        <div class="cs-actions"></div>
+        <div>21</div>
+        <div>SERV</div>
+        <div>4000.0</div>
+        <div class="cs-title">TRANSERVE       </div>
+        <div class="cs-num">99</div>
+        <div class="cs-seats" title="1 of 99 seats filled">
+            <span class="cs-seat-count">1</span>
+            <span class="cs-bar"><span style="width: 1%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>    </div>
+        <div>Fall Semester</div>
+        <div>TBA   </div>
+        <div class="cs-nowrap">0:00 - 0:00</div>
+        <div>TBA    </div>
+        <div>Duvall, Judy</div>
+    </div><div class="cs-dept">Academic Skills</div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>24</div>
+        <div>ASKL</div>
+        <div>1011.0</div>
+        <div class="cs-title">TRANSITION SEM  </div>
+        <div class="cs-num">20</div>
+        <div class="cs-seats" title="14 of 20 seats filled">
+            <span class="cs-seat-count">14</span>
+            <span class="cs-bar"><span style="width: 70%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>B   </div>
+        <div>Fall Semester</div>
+        <div>TTH   </div>
+        <div class="cs-nowrap">8:30 - 9:20</div>
+        <div>LH131  </div>
+        <div>Seals, Kristi</div>
+    </div><div class="cs-row">
+        <div class="cs-actions"></div>
+        <div>25</div>
+        <div>ASKL</div>
+        <div>1011.0</div>
+        <div class="cs-title">TRANSITION SEM  </div>
+        <div class="cs-num">17</div>
+        <div class="cs-seats" title="15 of 17 seats filled">
+            <span class="cs-seat-count">15</span>
+            <span class="cs-bar"><span style="width: 88%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>C   </div>
+        <div>Fall Semester</div>
+        <div>MW    </div>
+        <div class="cs-nowrap">9:00 - 9:50</div>
+        <div>LH330  </div>
+        <div>Brown, Erica</div>
+    </div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>26</div>
+        <div>ASKL</div>
+        <div>1011.0</div>
+        <div class="cs-title">TRANSITION SEM  </div>
+        <div class="cs-num">20</div>
+        <div class="cs-seats" title="15 of 20 seats filled">
+            <span class="cs-seat-count">15</span>
+            <span class="cs-bar"><span style="width: 75%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>F   </div>
+        <div>Fall Semester</div>
+        <div>TTH   </div>
+        <div class="cs-nowrap">11:00 - 11:50</div>
+        <div>LH127  </div>
+        <div>Williams, Quantel</div>
+    </div><div class="cs-row">
+        <div class="cs-actions"></div>
+        <div>27</div>
+        <div>ASKL</div>
+        <div>1023.0</div>
+        <div class="cs-title">INTR/SOLVG SKLS <img src="/icons2/Full_Star_Yellow16.png" alt="Note Included" title="Note Included"></div>
+        <div class="cs-num">25</div>
+        <div class="cs-seats" title="19 of 25 seats filled">
+            <span class="cs-seat-count">19</span>
+            <span class="cs-bar"><span style="width: 76%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>YZ  </div>
+        <div>Fall Semester</div>
+        <div>TTH   </div>
+        <div class="cs-nowrap">7:00 - 8:15</div>
+        <div>LH330  </div>
+        <div>Atkinson, Magan</div>
+    </div><div class="cs-note">This class will be held on Tuesday and Thursday evenings.</div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>28</div>
+        <div>ASKL</div>
+        <div>1031.0</div>
+        <div class="cs-title">FUNDMTL READING </div>
+        <div class="cs-num">24</div>
+        <div class="cs-seats" title="21 of 24 seats filled">
+            <span class="cs-seat-count">21</span>
+            <span class="cs-bar"><span style="width: 88%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>A   </div>
+        <div>Fall Semester</div>
+        <div>MW    </div>
+        <div class="cs-nowrap">8:00 - 8:50</div>
+        <div>LH127  </div>
+        <div>Watts, Phyllis</div>
+    </div><div class="cs-row">
+        <div class="cs-actions"></div>
+        <div>29</div>
+        <div>ASKL</div>
+        <div>1031.0</div>
+        <div class="cs-title">FUNDMTL READING </div>
+        <div class="cs-num">23</div>
+        <div class="cs-seats" title="17 of 23 seats filled">
+            <span class="cs-seat-count">17</span>
+            <span class="cs-bar"><span style="width: 74%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>C   </div>
+        <div>Fall Semester</div>
+        <div>MW    </div>
+        <div class="cs-nowrap">9:00 - 9:50</div>
+        <div>LH127  </div>
+        <div>Watts, Phyllis</div>
+    </div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>30</div>
+        <div>ASKL</div>
+        <div>2001.0</div>
+        <div class="cs-title">SUCCESS SEMINAR </div>
+        <div class="cs-num">15</div>
+        <div class="cs-seats" title="13 of 15 seats filled">
+            <span class="cs-seat-count">13</span>
+            <span class="cs-bar"><span style="width: 87%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>D   </div>
+        <div>Fall Semester</div>
+        <div>TH    </div>
+        <div class="cs-nowrap">10:00 - 10:50</div>
+        <div>LH127  </div>
+        <div>Maxwell, Cassi</div>
+    </div><div class="cs-row">
+        <div class="cs-actions"></div>
+        <div>31</div>
+        <div>ASKL</div>
+        <div>2001.0</div>
+        <div class="cs-title">SUCCESS SEMINAR </div>
+        <div class="cs-num">15</div>
+        <div class="cs-seats" title="12 of 15 seats filled">
+            <span class="cs-seat-count">12</span>
+            <span class="cs-bar"><span style="width: 80%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>D   </div>
+        <div>Fall Semester</div>
+        <div>TH    </div>
+        <div class="cs-nowrap">10:00 - 10:50</div>
+        <div>LH131  </div>
+        <div>Seals, Kristi</div>
+    </div><div class="cs-dept">Military Science</div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>34</div>
+        <div>HMSC</div>
+        <div>1000.0</div>
+        <div class="cs-title">LEADERSHIP LAB  </div>
+        <div class="cs-num">25</div>
+        <div class="cs-seats" title="11 of 25 seats filled">
+            <span class="cs-seat-count">11</span>
+            <span class="cs-bar"><span style="width: 44%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>KM  </div>
+        <div>Fall Semester</div>
+        <div>TH    </div>
+        <div class="cs-nowrap">2:00 - 4:00</div>
+        <div>ARH209 </div>
+        <div>Adams, Nicholas</div>
+    </div><div class="cs-row">
+        <div class="cs-actions"></div>
+        <div>35</div>
+        <div>HMSC</div>
+        <div>1011.0</div>
+        <div class="cs-title">INTRO TO ROTC   </div>
+        <div class="cs-num">25</div>
+        <div class="cs-seats" title="6 of 25 seats filled">
+            <span class="cs-seat-count">6</span>
+            <span class="cs-bar"><span style="width: 24%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>E   </div>
+        <div>Fall Semester</div>
+        <div>W     </div>
+        <div class="cs-nowrap">10:00 - 10:50</div>
+        <div>ARH209 </div>
+        <div>Adams, Nicholas</div>
+    </div><div class="cs-row cs-stripe">
+        <div class="cs-actions"></div>
+        <div>36</div>
+        <div>HMSC</div>
+        <div>2032.0</div>
+        <div class="cs-title">LDERSHIP/ETHICS </div>
+        <div class="cs-num">25</div>
+        <div class="cs-seats" title="2 of 25 seats filled">
+            <span class="cs-seat-count">2</span>
+            <span class="cs-bar"><span style="width: 8%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>E   </div>
+        <div>Fall Semester</div>
+        <div>MW    </div>
+        <div class="cs-nowrap">10:00 - 10:50</div>
+        <div>ARH209 </div>
+        <div>Adams, Nicholas</div>
+    </div><div class="cs-row">
+        <div class="cs-actions"></div>
+        <div>37</div>
+        <div>HMSC</div>
+        <div>3053.0</div>
+        <div class="cs-title">MGMT&amp;FGHT FUNCT </div>
+        <div class="cs-num">25</div>
+        <div class="cs-seats" title="4 of 25 seats filled">
+            <span class="cs-seat-count">4</span>
+            <span class="cs-bar"><span style="width: 16%;"></span></span>
+        </div>
+        <div class="cs-num"></div>
+        <div>AC  </div>
+        <div>Fall Semester</div>
+        <div>MW    </div>
+        <div class="cs-nowrap">8:00 - 9:30</div>
+        <div>SPC304 </div>
+        <div>Adams, Nicholas</div>
+    </div></div>    <div id="listbottomcontrol" class="flex items-center gap-8">            <style>
+        .pagination {
+            align-items: center;
+            display: flex;
+            flex-wrap: wrap;
+            font-size: 0.75rem;
+            gap: 4px;
+            margin: 2px 0;
+        }
+        .pagination a {
+            background-color: #fff;
+            border: 1px solid #532987;
+            color: #532987;
+            cursor: pointer;
+            padding: 2px 8px;
+            text-decoration: none;
+        }
+        .pagination a:hover {
+            background-color: #532987;
+            color: #fff;
+        }
+        .pagination .pg-current {
+            background-color: #532987;
+            border: 1px solid #532987;
+            color: #fff;
+            font-weight: bold;
+            padding: 2px 8px;
+        }
+        .pagination .pg-disabled {
+            border: 1px solid #ddd;
+            color: #bbb;
+            padding: 2px 8px;
+        }
+        .pagination .pg-ellipsis {
+            color: #666;
+            padding: 2px 4px;
+        }
+        .pagination .pg-info {
+            color: #666;
+            margin-left: 8px;
+        }
+    </style><div class="pagination"><span class="pg-disabled">«</span><span class="pg-disabled">‹</span><span class="pg-current">1</span><a href="CLASSSCHED.php?fromfile=&amp;page=2">2</a><a href="CLASSSCHED.php?fromfile=&amp;page=3">3</a><span class="pg-ellipsis">…</span><a href="CLASSSCHED.php?fromfile=&amp;page=8">8</a><a href="CLASSSCHED.php?fromfile=&amp;page=2" title="Next page">›</a><a href="CLASSSCHED.php?fromfile=&amp;page=8" title="Last page">»</a><span class="pg-info">Page 1 of 8</span></div>
+        
+    </div>
+    </div>
+    <div id="helpModal" onclick="if(event.target===this)this.style.display='none';" class="fixed w-full h-full justify-center items-start" style="display:none; top:0; left:0; background:rgba(0,0,0,0.4); z-index:1000;">
+        <div class="border text-xs" style="background:#fff; padding:20px; max-width:550px; width:90%; position:relative; margin-top:4rem;">
+            <img src="/icons2/circle-cancel.svg" class="absolute cursor-pointer" style="top:5px; right:10px; width:16px; height:16px;" onclick="document.getElementById('helpModal').style.display='none';" onmouseover="this.style.filter='brightness(0) saturate(100%) invert(15%) sepia(50%) saturate(5000%) hue-rotate(265deg)';" onmouseout="this.style.filter='';">
+            <p><b>Class Schedule</b></p>
+            <p>Lists the classes offered for the selected semester. Every filter applies as soon as you change it, and your choices are remembered until you change them.</p>
+            <ul>
+                <li><b>Semester, School</b>: narrow the list by where the class is taught. Changing the semester clears School and Department.</li>
+                <li><b>Department, Time Slot, Room, Instructor, Seq#, Course, Title</b>: start typing and matching choices appear below the box after a moment. Pick one, or leave what you typed and click away to apply it. Time Slot shows the description of the entered slot code under the box.</li>
+                <li><b>Room</b> matches rooms starting with your text. <b>Course</b> matches course numbers starting with your text (101 matches 1013 and 1014). <b>Instructor</b> and <b>Title</b> match any part of the name or title.</li>
+                <li><b>Campus/Program, Term, Course Level, Course Hours</b>: further narrow the list.</li>
+            </ul>
+            <p>By default, classes are grouped by School, then Department, and listed by Seq# within each department. Click a column heading to sort; click it again to reverse. Clear a box to remove that filter.</p>
+            <p>The bar next to Enrolled shows how full each class is. It turns red when the class is full. A gold-edged line under a class is a note for that class.</p>
+            <p>The pencil (Edit) and Add Record open the class in a window over the list. Change the fields, then click Save (or Add) to store it, or Cancel / the X to close without saving. Type in Time Slot to search the slot codes; the slot description shows under the box. Click the day buttons to select days (TBA and Online clear the days). Room, Instructor, and the note lines suggest matches as you type; Instructor must be picked from the list. Programs marked "(Students in Class)" have students enrolled.</p>
+            <p>Long lists are split into pages of 100. Use the page links above and below the list to move between pages.</p>
+        </div>
+    </div></div></div></body></html>

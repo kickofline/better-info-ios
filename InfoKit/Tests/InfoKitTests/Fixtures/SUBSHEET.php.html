@@ -1,0 +1,369 @@
+<div style="font-size: 16px; font-weight: bold; color: #2d104f; padding-top: 5px">SubSheet</div><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta name="generator" content="WebSmart" />
+<title>Ouachita Baptist University</title>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-ui-1.7.2.custom.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/mel.main.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/ui-lightness/jquery-ui-1.7.2.custom.css" media="screen, tv, projection" />
+
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery.cluetip.min.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/jquery.cluetip.css" media="screen, tv, projection" />
+<style type="text/css">
+@import url("/css/2010_Portal3.css");
+</style>
+
+<style>
+	input.smallcheck { height: 11px; width: 11px; }
+</style>
+
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/screen.css" media="screen, tv, projection" />
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/print.css" media="print" />
+<script type="text/javascript" src="/websmart/v6.6/javascript/esdiapi009.js"></script>
+
+<script type="text/javascript">
+
+sfHover = function() {
+	var sfEls = document.getElementById("nav").getElementsByTagName("LI");
+	for (var i=0; i<sfEls.length; i++) {
+		sfEls[i].onmouseover=function() {
+			this.className+=" sfhover";
+		}
+		sfEls[i].onmouseout=function() {
+			this.className=this.className.replace(new RegExp(" sfhover\\b"), "");
+		}
+	}
+}
+xl_AttachEvent(window, "load", WindowInit); 
+
+$('a.title').cluetip({splitTitle: '|'});
+$(document).ready(function() {
+  $('a.tips').cluetip();
+  
+  $('.houdini').cluetip({
+	splitTitle: '|', // use the invoking element's title attribute to populate the clueTip...
+					 // ...and split the contents into separate divs where there is a "|"
+	showTitle: false // hide the clueTip's heading
+  });
+});
+
+	function WindowInit()
+	{
+		xl_FocusFirstElement();
+	}
+	function changevalue(indexint) 
+	{
+		document.forms[0].ischanged[indexint].value = "Y";
+	}
+</script>
+<script type="text/javascript">
+	$(document).ready( function()
+	{
+		//focus the first input on page load
+		$('input[disabled=false]:first').focus();
+		
+		// Toggle the line's'ischanged' flag on change of any field
+		$('.addfield').change(changevalue);
+
+		// Bind event to the Back button
+		$('#backbutton').click(goback);
+		function goback()
+		{
+			window.location.replace("?page=$ww_page");
+			return false;
+		}
+	});	
+	
+	function changevalue()
+	{
+		$(this).parents('#addrow').find('#ischanged').val("Y");
+	}
+
+</script>
+
+<style>
+@page { size 8.5in 11in; margin: 2cm }
+div.page { page-break-after: always }
+input[disabled] {
+	border: 1px solid #999;
+	background-color: #ddd;
+	color: #fff;
+}	
+</style>
+
+<base target="_self" />
+</head>
+<body>
+<div id="page"> 
+
+<div id="container">  
+<div id="pagetitle" style="display: none;"> SubSheet Display </div>
+
+
+<div id="contents">
+
+  <table align="center">
+	<tr>
+	  <td nowrap>
+ 	    <h3><center><b>Student Sub-Sheet Display  - OBU Residential Campus</b></center></h3>
+
+	    	<table width="98%"><tr>
+			<td align="right"><a href="javascript:window.print()"><img src="/icons2/print.png"></a></td>
+			</tr></table>
+
+	    <b>Student:&nbsp;</b>
+	         Student Alex Jordan&nbsp;&nbsp;&nbsp;&nbsp;
+	    <b>Total Hours Accepted:</b>&nbsp;
+	  	     22.0
+	    <br>
+	    <b>Id#:&nbsp;</b>
+	    99001 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+	    <b>Transferring Institution:&nbsp;</b>
+	      NPC/AP CREDIT
+	    <br>
+	    <br>
+	    <br>
+	  </td>  
+	</tr>
+	<tr>
+  	  <td>
+	    <table id="listtable" class="mainlist" align="center" width="100%">
+	      <tr>
+		    <th>Dept</th>
+		    <th  width="50">Course#</th>
+		    <th>Title</th>
+		    <th>Substitution Information</th>
+	      </tr>
+    <tr class="altcol1">
+  <td></td>
+  <td></td>
+  <td><b> COMMON CORE                    </b> &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td>CORE</td>
+  <td>1002.0</td>
+  <td> OBU Connections                 &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td>CORE</td>
+  <td>1023.0</td>
+  <td> Contemporary World              &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td>CORE</td>
+  <td>1113.0</td>
+  <td> Survey of the Bible             &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td>CORE</td>
+  <td>1123.0</td>
+  <td> Interpreting the Bible          &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td></td>
+  <td></td>
+  <td><b>                                </b> &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td>CORE</td>
+  <td>1043.0</td>
+  <td> Composition 1                   &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>ENG 1113/COMP I                &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td>CORE</td>
+  <td>2243.0</td>
+  <td> History of World Societies      &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>HIST 2253/WRLD CIV TO 1500     &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td>CORE</td>
+  <td>2233.0</td>
+  <td> World Literature                &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td>CORE</td>
+  <td>2334.0</td>
+  <td> Scientific Inquiry              &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td>CORE</td>
+  <td>3023.0</td>
+  <td> Scientific Connections          &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td></td>
+  <td></td>
+  <td><b> COLLEGE WRITING PROGRAM        </b> &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td>CORE</td>
+  <td>2053.0</td>
+  <td> Composition 2 or alternate      &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>ENG 1123/COMP II               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td>    </td>
+  <td></td>
+  <td> (not required for all majors)   &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td></td>
+  <td></td>
+  <td><b> FLEX CORE- ANALYTIC (1 OF 4)   </b> &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td>MATH</td>
+  <td>1003.0</td>
+  <td> College Algebra                 &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>MATH 1123/COLLEGE ALGEBRA      &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td>MATH</td>
+  <td>1033.0</td>
+  <td> Math for Liberal Arts           &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td>PHIL</td>
+  <td>1003.0</td>
+  <td> Intro to Philosophy             &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td>PHIL</td>
+  <td>1023.0</td>
+  <td> Logic                           &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td></td>
+  <td></td>
+  <td><b> FLEX CORE- APPLIED (1 OF 2)    </b> &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td>COMM</td>
+  <td>1003.0</td>
+  <td> Fund of Public Speaking         &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td>FINN</td>
+  <td>2003.0</td>
+  <td> Personal Finance                &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td></td>
+  <td></td>
+  <td><b> FLEX CORE- ARTISTIC (1 OF 3)   </b> &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td>FINA</td>
+  <td>3113.0</td>
+  <td> Art                             &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td>FINA</td>
+  <td>3123.0</td>
+  <td> Music                           &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td>FINA</td>
+  <td>3133.0</td>
+  <td> Theatre                         &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td></td>
+  <td></td>
+  <td><b> FLEX CORE- CIVIC (1 OF 3)      </b> &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td>PSCI</td>
+  <td>2013.0</td>
+  <td> American National Gov't         &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td>HIST</td>
+  <td>2003.0</td>
+  <td> U.S. History to 1877            &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>HIST 2223/US HIST TO 1865      &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td>HIST</td>
+  <td>2013.0</td>
+  <td> U.S. History since 1877         &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td></td>
+  <td></td>
+  <td><b> FLEX CORE- WELL-BEING (1 OF 3) </b> &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td>KIN </td>
+  <td>1002.0</td>
+  <td> Concepts of Wellness            &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td>KIN </td>
+  <td>2073.0</td>
+  <td> Health and Safety               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td>LST </td>
+  <td>2013.0</td>
+  <td> Outdoor Leisure Pursuit         &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td></td>
+  <td></td>
+  <td><b> FLEX CORE- INTER CULTURE COMM  </b> &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol2">
+  <td>    </td>
+  <td></td>
+  <td> Foreign Language                &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+<tr class="altcol1">
+  <td>    </td>
+  <td></td>
+  <td> Foreign Language                &nbsp;&nbsp; &nbsp;&nbsp;</td>
+  <td>                               &nbsp;&nbsp; &nbsp;&nbsp;</td>
+</tr>
+</table>
+</div>
+</td>
+</tr>
+</table>
+
+</body>
+</html>

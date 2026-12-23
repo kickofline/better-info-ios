@@ -1,0 +1,294 @@
+<br><div style="font-size: 16px; font-weight: bold; color: #2d104f; padding-top: 5px">Pre-Bill Display</div><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<META HTTP-EQUIV="Pragma" CONTENT="no-cache">
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1" />
+<meta name="generator" content="WebSmart" />
+<title>Ouachita Baptist University</title>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-1.3.2.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery-ui-1.7.2.custom.min.js"></script>
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/mel.main.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/ui-lightness/jquery-ui-1.7.2.custom.css" media="screen, tv, projection" />
+
+<script type="text/javascript" src="https://omega.obu.edu/info/p3/js/jquery.cluetip.min.js"></script> 
+<link rel="stylesheet" type="text/css" href="https://omega.obu.edu/info/p3/css/jquery.cluetip.css" media="screen, tv, projection" />
+<style type="text/css">
+@import url("/css/2010_Portal3.css");
+</style>
+
+<style>
+	input.smallcheck { height: 11px; width: 11px; }
+</style>
+
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/screen.css" media="screen, tv, projection" />
+<link rel="stylesheet" type="text/css" href="/websmart/v6.6/Idaho/css/print.css" media="print" />
+<script type="text/javascript" src="/websmart/v6.6/javascript/esdiapi009.js"></script>
+
+<script type="text/javascript">
+
+sfHover = function() {
+	var sfEls = document.getElementById("nav").getElementsByTagName("LI");
+	for (var i=0; i<sfEls.length; i++) {
+		sfEls[i].onmouseover=function() {
+			this.className+=" sfhover";
+		}
+		sfEls[i].onmouseout=function() {
+			this.className=this.className.replace(new RegExp(" sfhover\\b"), "");
+		}
+	}
+}
+xl_AttachEvent(window, "load", WindowInit); 
+
+$('a.title').cluetip({splitTitle: '|'});
+$(document).ready(function() {
+  $('a.tips').cluetip();
+  
+  $('.houdini').cluetip({
+	splitTitle: '|', // use the invoking element's title attribute to populate the clueTip...
+					 // ...and split the contents into separate divs where there is a "|"
+	showTitle: false // hide the clueTip's heading
+  });
+});
+
+	function WindowInit()
+	{
+		xl_FocusFirstElement();
+	}
+	function changevalue(indexint) 
+	{
+		document.forms[0].ischanged[indexint].value = "Y";
+	}
+</script>
+<script type="text/javascript">
+	$(document).ready( function()
+	{
+		//focus the first input on page load
+		$('input[disabled=false]:first').focus();
+		
+		// Toggle the line's'ischanged' flag on change of any field
+		$('.addfield').change(changevalue);
+
+		// Bind event to the Back button
+		$('#backbutton').click(goback);
+		function goback()
+		{
+			window.location.replace("?page=$ww_page");
+			return false;
+		}
+	});	
+	
+	function changevalue()
+	{
+		$(this).parents('#addrow').find('#ischanged').val("Y");
+	}
+
+</script>
+
+<style>
+@page { size 8.5in 11in; margin: 2cm }
+div.page { page-break-after: always }
+input[disabled] {
+	border: 1px solid #999;
+	background-color: #ddd;
+	color: #fff;
+}	
+</style>
+
+<base target="_self" />
+</head>
+<body>
+<div id="page"> 
+
+<div id="container">  
+<table border="1" width="95%" align="center"><tr><td>
+ <table width="100%">
+  <tr>
+
+    	<td><img src="/img/seal8.gif" width="55" height="55" border=0></td>
+   		<td colspan="3" nowrap><b>Ouachita Baptist University</b> - Arkadelphia, AR</td>
+   		
+  </tr>
+  <tr>
+  	<td><b>Tuesday December 8, 2026</b></td>
+  	<td><b>Student, Alex Jordan</b></td>
+  	<td><b>ID  99001</b></td>
+  	<td align="right"><a href="javascript:window.print()"><img src="/icons2/print.png"></a></td>
+  </tr>
+  <tr>
+   	<td colspan="4" nowrap>Statement for Spring 2027 - Registration</td>
+  </tr>
+
+
+
+ </table>
+ <br>
+ <table width="95%" align="center">
+
+
+   <tr>
+   	 <td colspan="3">&nbsp;&nbsp;&nbsp;&nbsp; BALANCE DUE COMING INTO SEMESTER (as of 12/07/2026)</td>
+   	 <td align="right">&nbsp;</td>
+     <td align="right" nowrap>0.00</td>
+   </tr>
+       
+  <tr>
+   	<td width="70px">300-0000</td>
+   	<td>TUITION - Spring Semester</td>
+   	<td></td>
+   	<td align="right">18,300.00</td>
+   	<td>&nbsp;</td>
+  </tr>
+  <tr>
+   	<td width="70px">301-0000</td>
+   	<td>GENERAL FEES</td>
+   	<td></td>
+   	<td align="right">240.00</td>
+   	<td>&nbsp;</td>
+  </tr>
+  <tr>
+   	<td width="70px">340-0000</td>
+   	<td>FOOD AND HOUSING</td>
+   	<td></td>
+   	<td align="right">5,350.00</td>
+   	<td>&nbsp;</td>
+  </tr>
+  <tr>
+   	<td width="70px">306-0000</td>
+   	<td>TECHNOLOGY FEE</td>
+   	<td></td>
+   	<td align="right">140.00</td>
+   	<td>&nbsp;</td>
+  </tr>
+  <tr>
+   	<td width="70px">286-1433</td>
+   	<td>COURSE FEE - SCUBA</td>
+   	<td></td>
+   	<td align="right">425.00</td>
+   	<td>&nbsp;</td>
+  </tr>
+  <tr>
+   	<td width="70px">286-1402</td>
+   	<td>COURSE FEES PHYSICS</td>
+   	<td></td>
+   	<td align="right">45.00</td>
+   	<td>&nbsp;</td>
+  </tr>
+  <tr>
+   	<td width="70px">313-0000</td>
+   	<td>AUTO REGISTRATION</td>
+   	<td></td>
+   	<td align="right">40.00</td>
+   	<td>&nbsp;</td>
+  </tr>
+   <tr>
+   	<td colspan="3">&nbsp;&nbsp;&nbsp;&nbsp; Total anticipated charges</td>
+   	<td>&nbsp;</td>
+   	<td align="right">24,540.00</td>
+  </tr>
+  <tr>
+  	<td colspan="5"></td>
+  </tr>
+  <tr>
+   	<td width="70px">875-0606</td>
+   	<td>FEDERAL WORK STUDY</td>
+   	<td></td>
+   	<td align="right">1,000.00</td>
+   	<td>&nbsp;</td>
+  </tr>
+  <tr>
+   	<td width="70px">856-0555</td>
+   	<td>OUACHITA: PRESIDENT'S SCHOLARSHIP</td>
+   	<td></td>
+   	<td align="right">10,000.00</td>
+   	<td>&nbsp;</td>
+  </tr>
+  <tr>
+   	<td width="70px">867-0000</td>
+   	<td>GOVERNOR'S DISTINGUISHED</td>
+   	<td></td>
+   	<td align="right">3,000.00</td>
+   	<td>&nbsp;</td>
+  </tr>
+  <tr>
+   	<td width="70px">868-0000</td>
+   	<td>Academic Challenge Scholarship</td>
+   	<td></td>
+   	<td align="right">2,000.00</td>
+   	<td>&nbsp;</td>
+  </tr>
+  <tr>
+   	<td width="70px">871-0000</td>
+   	<td>PRIVATE SCHOLARSHIP - Sample Merit Award</td>
+   	<td></td>
+   	<td align="right">5,000.00</td>
+   	<td>&nbsp;</td>
+  </tr>
+  <tr>
+   	<td width="70px">872-0000</td>
+   	<td>FEDERAL PELL GRANT</td>
+   	<td></td>
+   	<td align="right">3,697.00</td>
+   	<td>&nbsp;</td>
+  </tr>
+   <tr>
+   	<td colspan="3">&nbsp;&nbsp;&nbsp;&nbsp; Total anticipated financial aid</td>
+   	<td>&nbsp;</td>
+   	<td align="right">24,697.00</td>
+  </tr>
+  <tr>
+  	<td colspan="5"></td>
+  </tr>
+	  <tr>
+	  	<td colspan="5" align="center"><hr width="95%"></td>
+	  </tr>
+	  <tr>
+	    <td colspan="4" nowrap>Balance Due prior to January 6, 2027 at 5:00 p.m.  </td>
+	    <td align="right">0.00</td>
+	  </tr>
+<tr><td colspan="4">&nbsp;<br><br><br><br>
+					   <br><br>
+					  <br><br><br>
+					
+	    </td>
+	    <td align="right" valign="top"></td>
+	  </tr>
+	  <tr><td colspan="5">&nbsp;&nbsp;</td></tr>
+	  <tr>
+	  	<td colspan="5" align="center"><hr width="95%"></td>
+	  </tr>
+	  <tr>
+	  	<td colspan="5" align="center"></td>
+	  </tr>
+	  <tr>
+	  	<td colspan="5"></td>
+	  </tr>
+	</table>
+	<table width="95%" align="center">
+	  <tr>
+	  	<td>
+			                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            
+			<br>
+				<a href="http://www.obu.edu/finaid/prebill/" target="_blank">Student Financial Services Pre-Bill Information</a><br>
+<br>An auto registration charge of $40 has been included unless you are<br>
+	a returning student who did not register an auto last semester.<br>
+
+			<br>&nbsp;
+	  	</td>
+	  </tr>
+	</table>
+  </td></tr>
+</table> <!--Border Table -->
+<br><br>
+<center>Ouachita Baptist University Student Financial Services &nbsp&nbsp*&nbsp&nbsp
+	    OBU Box 3774 &nbsp&nbsp*&nbsp&nbsp
+	    Arkadelphia, Arkansas  71998
+	    <br>
+	    Telephone 870-245-5570 &nbsp&nbsp*&nbsp&nbsp
+	    Fax 870-245-5318 &nbsp&nbsp*&nbsp&nbsp
+	    <a href="mailto:finaid@obu.edu">finaid@obu.edu</a>
+	    <br><br>
+</center>
+</div> <!-- END content -->
+</div>
+</body>
+</html>
