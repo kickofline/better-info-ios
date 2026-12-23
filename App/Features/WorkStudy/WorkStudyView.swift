@@ -2,7 +2,7 @@ import InfoKit
 import SwiftUI
 
 struct WorkStudyView: View {
-  private enum Filter: String, CaseIterable { case all = "All", unpaid = "Unpaid", paid = "Paid" }
+  private enum Filter: String, CaseIterable { case all = "All Hours", unpaid = "Unpaid", paid = "Paid" }
   private struct Notice { var title: String; var message: String }
 
   @Environment(AppModel.self) private var model
@@ -18,10 +18,14 @@ struct WorkStudyView: View {
   var body: some View {
     List {
       if let page = store.page.value {
-        if store.page.error != nil { StaleNotice(updatedAt: store.page.updatedAt, error: store.page.error) }
-        HoursOverview(totals: page.totals)
-        if store.entries.isEmpty { empty(page) } else { entries }
-        Section { NavigationLink("Open on INFO", value: Route.web(title: "Work Study", path: Self.path)) }
+        if store.page.error != nil { StaleNotice(updatedAt: store.page.updatedAt, error: store.page.error, path: Self.path) }
+        ForEach(store.unverified) { UnverifiedSection(sent: $0) }
+        if store.entries.isEmpty, page.totals == WorkStudyTotals() { empty(page) } else {
+          UnpaidSection(totals: page.totals, entries: store.entries)
+          AwardSection(totals: page.totals, entries: store.entries)
+          entries
+        }
+        JobSection(totals: page.totals)
       }
     }
     .overlay {
@@ -34,7 +38,10 @@ struct WorkStudyView: View {
     .navigationTitle("Hours")
     .toolbar {
       ToolbarItem(placement: .primaryAction) {
-        Button("Log Hours", systemImage: "plus") { navigator.isLoggingHours = true }.disabled(store.isSubmitting)
+        Menu("Show", systemImage: filter == .all ? "line.3.horizontal.decrease" : "line.3.horizontal.decrease.circle.fill") {
+          Picker("Show", selection: $filter) { ForEach(Filter.allCases, id: \.self) { Text($0.rawValue) } }
+        }
+        .disabled(store.entries.isEmpty)
       }
     }
     .sheet(item: $editing) { LogHoursView(entry: $0) }
@@ -48,7 +55,7 @@ struct WorkStudyView: View {
     } message: { Text($0.message) }
   }
 
-  private static let path = "WS_STUHOURS.php?P3PROG=WS_STUHOURS"
+  fileprivate static let path = "WS_STUHOURS.php?P3PROG=WS_STUHOURS"
 
   private func present<T>(_ item: Binding<T?>) -> Binding<Bool> {
     Binding { item.wrappedValue != nil } set: { if !$0 { item.wrappedValue = nil } }
@@ -56,49 +63,36 @@ struct WorkStudyView: View {
 
   // MARK: Entries
 
-  private struct EntryGroup: Identifiable { var id: String; var title: String; var entries: [WorkStudyEntry] }
+  private struct Week: Identifiable { var id: Date; var title: String; var entries: [WorkStudyEntry] }
 
-  private var groups: [EntryGroup] {
-    let newestFirst = store.entries.sorted { a, b in
-      if let x = a.date, let y = b.date, x != y { return y < x }
-      return a.index < b.index
+  private var weeks: [Week] {
+    let shown = store.entries.filter { filter == .all || ($0.status == .paid) == (filter == .paid) }
+    let calendar = Calendar.info
+    let byWeek = Dictionary(grouping: shown) { entry in entry.date.flatMap { calendar.dateInterval(of: .weekOfYear, for: $0.date(calendar: calendar))?.start } ?? .distantPast }
+    let thisWeek = calendar.dateInterval(of: .weekOfYear, for: .now)?.start
+    let lastWeek = thisWeek.flatMap { calendar.date(byAdding: .weekOfYear, value: -1, to: $0) }
+    return byWeek.sorted { $0.key > $1.key }.map { start, entries in
+      let title = start == thisWeek ? "This week" : start == lastWeek ? "Last week" : start == .distantPast ? "No date"
+        : "Week of \(CalendarDay(start, calendar: calendar).monthDayText)"
+      return Week(id: start, title: title, entries: entries.sorted { a, b in
+        if let x = a.date, let y = b.date, x != y { return y < x }
+        return a.index < b.index
+      })
     }
-    var result: [EntryGroup] = []
-    if filter != .paid {
-      for status in [WorkStudyEntry.Status.needsSignoff, .awaitingSupervisor, .awaitingPayroll] {
-        let matching = newestFirst.filter { $0.status == status }
-        if !matching.isEmpty { result.append(.init(id: status.rawValue, title: status.text, entries: matching)) }
-      }
-    }
-    if filter != .unpaid {
-      let paid = Dictionary(grouping: newestFirst.filter { $0.status == .paid }, by: \.dateProcessed)
-      let order = paid.keys.sorted { a, b in
-        guard let x = CalendarDay(obu: a), let y = CalendarDay(obu: b) else { return a > b }
-        return y < x
-      }
-      result += order.map { .init(id: "paid-" + $0, title: "Paid \(readableDate($0))", entries: paid[$0] ?? []) }
-    }
-    return result
   }
 
   @ViewBuilder private var entries: some View {
-    Section {
-      Picker("Show", selection: $filter) { ForEach(Filter.allCases, id: \.self) { Text($0.rawValue) } }
-        .pickerStyle(.segmented)
-        .listRowBackground(Color.clear)
-        .listRowInsets(EdgeInsets())
-    }
-    let groups = groups
-    if groups.isEmpty {
+    let weeks = weeks
+    if weeks.isEmpty {
       Section { Text(filter == .paid ? "No paid entries." : "Everything here has been paid.").foregroundStyle(.secondary) }
     }
     let oldest = store.hasOlder ? store.entries.last?.id : nil
-    ForEach(groups) { group in
+    ForEach(weeks) { week in
       Section {
-        ForEach(group.entries) { row($0) }
+        ForEach(week.entries) { row($0) }
       } header: {
-        // Older entries may belong to this group too, so its total isn't final.
-        GroupHeader(title: group.title, hours: group.entries.reduce(0) { $0 + $1.hours }, isPartial: group.entries.contains { $0.id == oldest })
+        // Older entries may belong to this week too, so its total isn't final.
+        GroupHeader(title: week.title, hours: week.entries.reduce(0) { $0 + $1.hours }, isPartial: week.entries.contains { $0.id == oldest })
       }
     }
     if store.hasOlder {
@@ -165,59 +159,187 @@ struct WorkStudyView: View {
   }
 }
 
-private struct HoursOverview: View {
-  let totals: WorkStudyTotals
-  @Environment(\.dynamicTypeSize) private var typeSize
+/// A change INFO never confirmed. Stays at the top until it's found or dismissed, so pay doesn't go missing or get added twice.
+private struct UnverifiedSection: View {
+  let sent: WorkStudyStore.Sent
+  @Environment(AppModel.self) private var model
+  @Environment(Navigator.self) private var navigator
+  @State private var isChecking = false
+  @State private var result: String?
+  @State private var canDismiss = false
 
-  private var award: Double { totals.hoursPaid + totals.availableHours }
+  private var store: WorkStudyStore { model.workStudy }
+  private var what: String { "\(sent.hours.hoursPhrase) for \(sent.day.shortText)" }
 
   var body: some View {
-    if award > 0 || totals.unpaidHours > 0 {
-      Section {
-        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(alignment: .top))
-        layout {
-          figure("Unpaid hours", totals.unpaidHours.hoursText)
-          if let rate = totals.hourlyRate { figure("Estimated pay", totals.unpaidHours.payText(rate: rate)).privacySensitive() }
-        }
-        .padding(.vertical, 4)
-        if award > 0 {
-          VStack(alignment: .leading, spacing: 8) {
-            Text(totals.hoursLeft >= 0 ? "\(totals.hoursLeft.hoursPhrase) left in your award" : "\((-totals.hoursLeft).hoursPhrase) over your award")
-            ProgressView(value: min(max(award - totals.hoursLeft, 0), award), total: award).accessibilityHidden(true)
-            Text("\((award - totals.hoursLeft).hoursText) of \(award.hoursPhrase) used").font(.footnote).foregroundStyle(.secondary)
-          }
-          .padding(.vertical, 4)
-          .accessibilityElement(children: .combine)
-        }
-      }
-      .monospacedDigit()
-    }
     Section {
-      if !totals.supervisor.isEmpty || !totals.department.isEmpty || totals.hourlyRate != nil {
-        let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading)) : AnyLayout(HStackLayout())
-        layout {
-          VStack(alignment: .leading, spacing: 2) {
-            if !totals.supervisor.isEmpty { Text(totals.supervisor).accessibilityLabel("Supervisor, \(totals.supervisor)") }
-            if !totals.department.isEmpty {
-              Text(totals.department).font(.subheadline).foregroundStyle(.secondary).accessibilityLabel("Department, \(totals.department)")
-            }
-          }
-          .frame(maxWidth: .infinity, alignment: .leading)
-          if let rate = totals.hourlyRate { Text("\(Decimal(rate).moneyText) an hour").foregroundStyle(.secondary).privacySensitive() }
+      Label {
+        VStack(alignment: .leading, spacing: 2) {
+          Text(title).font(.headline)
+          Text(result ?? "The app lost its connection before INFO answered. Check before you try again.").font(.subheadline).foregroundStyle(.secondary)
         }
-        .accessibilityElement(children: .combine)
+      } icon: { Image(systemName: "questionmark.circle.fill").foregroundStyle(.orange) }
+      .accessibilityElement(children: .combine)
+      if canDismiss {
+        Button("Dismiss") { withAnimation { store.dismiss(sent) } }
+      } else {
+        Button { check() } label: {
+          HStack { Text(isChecking ? "Checking INFO" : "Check INFO"); Spacer(); if isChecking { ProgressView() } }
+        }
+        .disabled(isChecking || store.isSubmitting)
       }
-      NavigationLink("Hours by pay date", value: Route.workStudySummary)
     }
   }
 
-  private func figure(_ label: String, _ value: String) -> some View {
-    VStack(alignment: .leading, spacing: 2) {
-      Text(label).font(.subheadline).foregroundStyle(.secondary)
-      Text(value).font(.title.weight(.semibold)).contentTransition(.numericText())
+  private var title: String {
+    switch sent.kind {
+    case .add: "\(what) may not be saved"
+    case .change: "A change to \(what) may not be saved"
+    case .delete: "\(what) may not be deleted"
     }
-    .frame(maxWidth: .infinity, alignment: .leading)
-    .accessibilityElement(children: .combine)
+  }
+
+  private func check() {
+    isChecking = true
+    Task {
+      defer { isChecking = false }
+      do {
+        // When it is found, this section goes away.
+        switch try await store.verify(sent) {
+        case .found: return AccessibilityNotification.Announcement("INFO is up to date.").post()
+        case .unclear:
+          result = "The list on INFO is too long to be sure. Look for this date on INFO before you try again."
+          canDismiss = true
+          return
+        case .missing: canDismiss = true
+        }
+        result = switch sent.kind {
+        case .add: "INFO doesn't have it. You can log it again."
+        case .change: "INFO still has the old entry. You can change it again."
+        case .delete: "INFO still has it. You can delete it again."
+        }
+      } catch { result = "Couldn't check. \(changeErrorText(error))" }
+    }
+  }
+}
+
+private struct UnpaidSection: View {
+  let totals: WorkStudyTotals
+  let entries: [WorkStudyEntry]
+  @Environment(AppModel.self) private var model
+  @Environment(Navigator.self) private var navigator
+
+  private var parts: [(status: WorkStudyEntry.Status, hours: Double)] {
+    [WorkStudyEntry.Status.needsSignoff, .awaitingSupervisor, .awaitingPayroll].compactMap { status in
+      let hours = entries.filter { $0.status == status }.reduce(0) { $0 + $1.hours }
+      return hours > 0 ? (status, hours) : nil
+    }
+  }
+
+  var body: some View {
+    Section {
+      VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 2) {
+          Text(totals.unpaidHours.hoursPhrase).font(.system(.largeTitle, weight: .bold)).contentTransition(.numericText())
+          Group {
+            if let rate = totals.hourlyRate, totals.unpaidHours > 0 { Text("Not paid yet, about \(totals.unpaidHours.payText(rate: rate))").privacySensitive() } else { Text("Not paid yet") }
+          }
+          .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+        let parts = parts
+        if !parts.isEmpty {
+          ShareBar(parts: parts.map { ($0.status.color, $0.hours) }).accessibilityHidden(true)
+          VStack(alignment: .leading, spacing: 4) {
+            ForEach(parts, id: \.status) { part in
+              HStack(spacing: 8) {
+                Circle().fill(part.status.color).frame(width: 9, height: 9).accessibilityHidden(true)
+                Text(part.status.text)
+                Spacer()
+                Text(part.hours.hoursText).foregroundStyle(.secondary)
+              }
+              .accessibilityElement(children: .combine)
+            }
+          }
+          .font(.subheadline)
+        }
+      }
+      .monospacedDigit()
+      .padding(.vertical, 4)
+      Button { navigator.isLoggingHours = true } label: { Text("Log Hours").font(.headline).frame(maxWidth: .infinity) }
+        .buttonStyle(.brandProminent)
+        .controlSize(.large)
+        .disabled(model.workStudy.isSubmitting)
+        .listRowSeparator(.hidden, edges: .top)
+        .padding(.vertical, 4)
+    }
+  }
+}
+
+/// One bar split by share.
+private struct ShareBar: View {
+  let parts: [(color: Color, amount: Double)]
+  var body: some View {
+    GeometryReader { proxy in
+      let total = parts.reduce(0) { $0 + $1.amount }, room = proxy.size.width - CGFloat(parts.count - 1) * 2
+      HStack(spacing: 2) {
+        ForEach(Array(parts.enumerated()), id: \.offset) { _, part in part.color.frame(width: max(room * part.amount / total, 0)) }
+      }
+    }
+    .frame(height: 10)
+    .clipShape(.capsule)
+  }
+}
+
+private struct AwardSection: View {
+  let totals: WorkStudyTotals
+  let entries: [WorkStudyEntry]
+
+  private var award: Double { totals.hoursPaid + totals.availableHours }
+
+  /// Average over the last four weeks, when there were hours in at least two of them.
+  private var weekly: Double? {
+    let calendar = Calendar.info, now = Date.now
+    guard let from = calendar.date(byAdding: .day, value: -28, to: now) else { return nil }
+    let recent = entries.compactMap { entry in entry.date.map { (date: $0.date(calendar: calendar), hours: entry.hours) } }.filter { $0.date > from && $0.date <= now }
+    guard Set(recent.map { calendar.component(.weekOfYear, from: $0.date) }).count >= 2 else { return nil }
+    return recent.reduce(0) { $0 + $1.hours } / 4
+  }
+
+  var body: some View {
+    if award > 0 {
+      Section {
+        VStack(alignment: .leading, spacing: 8) {
+          Text(totals.hoursLeft >= 0 ? "\(totals.hoursLeft.hoursPhrase) left in your award" : "\((-totals.hoursLeft).hoursPhrase) over your award").font(.headline)
+          ProgressView(value: min(max(award - totals.hoursLeft, 0), award), total: award).accessibilityHidden(true)
+          Text("\((award - totals.hoursLeft).hoursText) of \(award.hoursPhrase) used").font(.subheadline).foregroundStyle(.secondary)
+          if let pace { Text(pace).font(.subheadline).foregroundStyle(.secondary) }
+        }
+        .monospacedDigit()
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
+      }
+    }
+  }
+
+  private var pace: String? {
+    guard let weekly, weekly >= 0.25, totals.hoursLeft > 0 else { return nil }
+    let weeks = Int(totals.hoursLeft / weekly)
+    let rate = "\(weekly.formatted(.number.precision(.fractionLength(0...1)))) hours a week"
+    return weeks < 1 ? "Less than a week left at \(rate)" : "About \(weeks) \(weeks == 1 ? "week" : "weeks") at \(rate)"
+  }
+}
+
+private struct JobSection: View {
+  let totals: WorkStudyTotals
+  var body: some View {
+    Section("Your job") {
+      if !totals.supervisor.isEmpty { LabeledContent("Supervisor", value: totals.supervisor) }
+      if !totals.department.isEmpty { LabeledContent("Department", value: totals.department) }
+      if let rate = totals.hourlyRate { LabeledContent("Hourly rate") { Text(Decimal(rate).moneyText).privacySensitive() } }
+      NavigationLink("Pay dates", value: Route.workStudySummary)
+      NavigationLink("Open on INFO", value: Route.web(title: "Work Study", path: WorkStudyView.path))
+    }
   }
 }
 
@@ -241,7 +363,10 @@ private struct EntryRow: View {
 
   var body: some View {
     HStack {
-      Text(entry.dayText).foregroundStyle(.primary)
+      VStack(alignment: .leading, spacing: 2) {
+        Text(entry.dayText)
+        Text(entry.status == .paid ? "Paid \(readableDate(entry.dateProcessed))" : entry.status.text).font(.subheadline).foregroundStyle(.secondary)
+      }
       Spacer()
       if isDeleting { ProgressView() } else {
         Text(entry.hours.hoursText).monospacedDigit().foregroundStyle(.primary)

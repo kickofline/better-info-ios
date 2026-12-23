@@ -8,6 +8,7 @@ import Testing
 struct PortalTests {
   private struct Counts: Decodable {
     let logins, submissions, coursePages, landings: Int
+    var reports: [[String: String]]?
   }
 
   private let base: URL
@@ -172,6 +173,139 @@ struct PortalTests {
     #expect(counts.submissions == 1)
     await app.workStudy.refresh()
     #expect(app.workStudy.existing(on: day).map(\.hours) == [3.75])
+  }
+
+  /// INFO takes the hours and goes down. The change stays on record through a relaunch, until INFO shows it.
+  @Test func lostChangeIsRemembered() async throws {
+    defer { clean() }
+    let app = try model()
+    await app.signIn(username: "student", password: "tiger", remember: true)
+    await app.workStudy.refresh()
+    let started = Date(timeIntervalSinceNow: -8100)
+    await ShiftClock.shared.start(at: started)
+    await ShiftClock.shared.end()
+    let shift = try #require(ShiftClock.shared.current)
+    try await control(#"{"fail":"submit-lost"}"#)
+    #expect(try await app.workStudy.add(day: .today, hours: 2.25, shift: started) == .unconfirmed)
+    try await control(#"{"fail":""}"#)
+    let later = try model()
+    let sent = try #require(later.workStudy.unverified.first)
+    #expect(later.workStudy.isUnverified(shift))
+    #expect(later.workStudy.unverified.count == 1 && sent.kind == .add && sent.hours == 2.25)
+    #expect(try await later.workStudy.verify(sent) == .found)
+    #expect(later.workStudy.unverified.isEmpty)
+    try await Task.sleep(for: .milliseconds(200))
+    #expect(ShiftClock.shared.current == nil)  // its hours are on INFO, so it isn't offered again
+    #expect(try await control().submissions == 1)
+  }
+
+  @Test func confirmedAndRefusedChangesLeaveNothingBehind() async throws {
+    defer { clean() }
+    let app = try model()
+    await app.signIn(username: "student", password: "tiger", remember: true)
+    #expect(try await app.workStudy.add(day: .today, hours: 2.25) == .saved)
+    #expect(app.workStudy.unverified.isEmpty)
+    let entry = try #require(app.workStudy.entries.first { $0.hours == 2.25 })
+    #expect(try await app.workStudy.delete(entry) == .saved)
+    #expect(app.workStudy.unverified.isEmpty)
+  }
+
+  @Test func diningUsesTheSavedGuestLogin() async throws {
+    defer { clean() }
+    defaults.set(base.absoluteString, forKey: "mock")
+    let app = try model()
+    await app.signIn(username: "student", password: "tiger", remember: true)
+    let logins = try await control().logins
+    await app.dining.connect(app)
+    #expect(app.dining.problem == nil)
+    #expect(app.dining.dining?.flex?.balance == 212.4)
+    // Connecting proves the username with a new sign-in.
+    #expect(try await control().logins == logins + 1)
+    await app.signOut()
+    #expect(app.dining.link == nil)
+  }
+
+  @Test func noWorkStudyJob() async throws {
+    defer { clean() }
+    let app = try model()
+    await app.signIn(username: "student", password: "tiger", remember: true)
+    #expect(app.workStudy.isOffered)  // unknown until INFO answers
+    try await control(#"{"employed":false}"#)
+    await app.workStudy.refresh()
+    #expect(!app.workStudy.isOffered)
+    try await control(#"{"employed":true,"fail":"500"}"#)
+    await app.workStudy.refresh()
+    #expect(app.workStudy.isOffered)  // INFO being down says nothing about the job
+    try await control(#"{"fail":""}"#)
+    await app.workStudy.refresh()
+    #expect(app.workStudy.isOffered)
+  }
+
+  @Test func onlyNewFinalGradesAreAnnounced() async throws {
+    defer { clean() }
+    let app = try model()
+    await app.signIn(username: "student", password: "tiger", remember: true)
+    try await control(#"{"posted":1}"#)
+    await app.grades.refresh()
+    let first = try #require(app.grades.value)
+    #expect(app.isPostingGrades)
+    #expect(Alerts.new(on: first, since: nil).isEmpty)  // the first look only sets the starting point
+    let known = GradeLogic.posted(first).map { Alerts.key($0, first) }
+    try await control(#"{"posted":2}"#)
+    await app.grades.refresh()
+    let second = try #require(app.grades.value)
+    #expect(Alerts.new(on: second, since: known).map(\.title) == ["Video Game Development"])
+  }
+
+  @Test func countdownsFollowTheScheduleAndFinals() throws {
+    let course = ScheduledCourse(seq: "1", dept: "MATH", number: "1103", title: "Calculus", timeSlot: "C", room: "TH 210", instructor: "",
+      meeting: Meeting(daysText: "MWF", timeText: "9:00-9:50", days: [.mon, .wed, .fri], startMinute: 540, endMinute: 590), credits: 3)
+    let term = SemesterSchedule(semester: "Spring 2027", termLabel: "", dateRangeText: "", startDate: .init(year: 2027, month: 1, day: 12), endDate: .init(year: 2027, month: 5, day: 7), totalHours: 3, courses: [course])
+    // Friday, April 30, during class.
+    let all = Alerts.upcoming(in: [term], from: Campus.date(.init(year: 2027, month: 4, day: 30), minute: 560))
+    #expect(all.map(\.title) == ["Calculus", "Final: Calculus"])  // no regular classes in finals week
+    #expect(all.last?.start == Campus.date(.init(year: 2027, month: 5, day: 3), minute: 480))
+    #expect(all.last?.opens == Campus.date(.init(year: 2027, month: 5, day: 3), minute: 465))
+  }
+
+  @Test func changedPageKeepsTheOldCopyAndIsReported() async throws {
+    defer { clean(); UserDefaults.standard.removeObject(forKey: "reports.sent") }
+    UserDefaults.standard.removeObject(forKey: "reports.sent")
+    defaults.set(base.absoluteString, forKey: "mock")
+    let app = try model()
+    await app.signIn(username: "student", password: "tiger", remember: true)
+    await app.schedule.refresh()
+    let before = try #require(app.schedule.value)
+    try await control(#"{"changed":"stusched"}"#)
+    await app.schedule.refresh()
+    #expect(app.schedule.error == .unreadable)
+    #expect(app.schedule.value == before)
+    await app.schedule.refresh()
+    // Only that page is affected.
+    await app.postOffice.refresh()
+    #expect(app.postOffice.error == nil)
+    try await Task.sleep(for: .milliseconds(500))
+    let reports = try #require(try await control().reports)
+    #expect(reports.count == 1)  // once a day, not once a try
+    #expect(reports.first?["page"] == "schedule")
+    #expect(reports.first?["problem"] == "Schedule courses not found")
+    #expect(reports.first.map { Set($0.keys) } == ["page", "problem", "app", "ios", "layout"])
+    let everything = reports.description
+    for word in ["student", "tiger", "Jordan", "99001", "LITERAT"] { #expect(!everything.contains(word)) }
+    try await control(#"{"changed":""}"#)
+    await app.schedule.refresh()
+    #expect(app.schedule.error == nil)
+  }
+
+  @Test func pagesThatCantBeOpenedMeanThePhoneIsLocked() throws {
+    defer { clean() }
+    #expect(!cache.isLocked)
+    cache.save(["x"], key: "schedule")
+    #expect(!cache.isLocked)
+    let file = cache.folder.appending(path: "schedule.json")
+    try FileManager.default.setAttributes([.posixPermissions: 0], ofItemAtPath: file.path)
+    #expect(cache.isLocked)
+    #expect(try model().isAsleep)
   }
 
   @Test func coursePagesAndSwitching() async throws {

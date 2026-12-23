@@ -19,6 +19,9 @@ struct CredentialStore {
     return try? JSONDecoder().decode(Credentials.self, from: data)
   }
 
+  /// The phone is locked, so a saved sign-in can't be read, or even ruled out.
+  var isLocked: Bool { SecItemCopyMatching((query.merging([kSecReturnData: true]) { $1 }) as CFDictionary, nil) == errSecInteractionNotAllowed }
+
   @discardableResult func save(_ credentials: Credentials) -> Bool {
     guard let data = try? JSONEncoder().encode(credentials) else { return false }
     delete()

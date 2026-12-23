@@ -27,6 +27,9 @@ import SwiftUI
     return true
   }
 
+  /// Asks who is holding the phone, whether or not the app lock is on.
+  func confirm(_ reason: String) async -> Bool { await authenticate(reason) }
+
   private func authenticate(_ reason: String) async -> Bool {
     guard !asking else { return false }
     asking = true

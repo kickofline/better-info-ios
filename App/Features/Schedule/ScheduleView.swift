@@ -4,7 +4,9 @@ import SwiftUI
 struct ScheduleView: View {
   @Environment(AppModel.self) private var model
   @Environment(\.dynamicTypeSize) private var typeSize
-  @AppStorage("scheduleLayout") private var layout = ScheduleLayout.week
+  @AppStorage("scheduleLayout") private var layout = ScheduleLayout.day
+  @State private var day = Campus.day(Campus.clock())
+  @State private var isMarkingDaysOff = false
   @State private var selectedID: String?
 
   private var schedules: [SemesterSchedule] { model.schedule.value ?? [] }
@@ -38,12 +40,16 @@ struct ScheduleView: View {
     }
     .refreshable { await model.schedule.refresh() }
     .task { await model.schedule.load() }
-    .navigationTitle(selected?.semester ?? "Schedule")
-    .navigationSubtitle(selected.map { "\($0.totalHours.hoursText) credit hours" } ?? "")
+    .navigationTitle(selected == nil ? "Schedule" : layout == .day ? Campus.monthText(day) : selected?.semester ?? "")
+    .navigationSubtitle(layout == .day ? "" : selected.map { "\($0.totalHours.hoursText) credit hours" } ?? "")
+    .sheet(isPresented: $isMarkingDaysOff) { DaysOffView(day: day) }
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
       if let selected {
-        if schedules.count > 1 {
+        if layout == .day, day != Campus.day(Campus.clock()) {
+          ToolbarItem(placement: .topBarLeading) { Button("Today") { day = Campus.day(Campus.clock()) } }
+        }
+        if schedules.count > 1, layout != .day {
           ToolbarTitleMenu {
             Picker("Semester", selection: Binding(get: { selected.id }, set: { selectedID = $0 })) {
               ForEach(schedules) { Text($0.semester).tag($0.id) }
@@ -51,17 +57,24 @@ struct ScheduleView: View {
           }
         }
         ToolbarItem(placement: .topBarTrailing) {
-          ShareLink(item: CalendarFile(schedule: selected), preview: SharePreview("\(selected.semester) classes")) {
-            Label("Share calendar file", systemImage: "square.and.arrow.up")
+          Menu("Options", systemImage: "ellipsis") {
+            NavigationLink(value: Route.finals) { Label("Finals", systemImage: "pencil.and.list.clipboard") }
+            NavigationLink(value: Route.courses) { Label("Course Listing", systemImage: "books.vertical") }
+            Button("Mark Days Off", systemImage: "sun.max") { isMarkingDaysOff = true }
+            ShareLink(item: CalendarFile(schedule: selected), preview: SharePreview("\(selected.semester) classes")) {
+              Label("Share Calendar File", systemImage: "square.and.arrow.up")
+            }
+            .disabled(selected.startDate == nil || selected.endDate == nil || !selected.courses.contains(where: \.isTimed))
           }
-          .disabled(selected.startDate == nil || selected.endDate == nil || !selected.courses.contains(where: \.isTimed))
         }
       }
     }
   }
 
   @ViewBuilder private func content(_ schedule: SemesterSchedule) -> some View {
-    if schedule.courses.isEmpty {
+    if layout == .day {
+      DayView(schedules: schedules, day: $day) { notice }
+    } else if schedule.courses.isEmpty {
       List { notice }
         .overlay { ContentUnavailableView("No classes in \(schedule.semester)", systemImage: "calendar") }
     } else if layout == .list {
@@ -81,13 +94,13 @@ struct ScheduleView: View {
   }
 
   @ViewBuilder private var notice: some View {
-    if model.schedule.error != nil { StaleNotice(updatedAt: model.schedule.updatedAt, error: model.schedule.error) }
+    if model.schedule.error != nil { StaleNotice(updatedAt: model.schedule.updatedAt, error: model.schedule.error, path: "STUSCHED.php?P3PROG=STU_STUSCHED") }
   }
 }
 
 enum ScheduleLayout: String, CaseIterable {
-  case week, list
-  var title: String { self == .week ? "Week" : "List" }
+  case day, week, list
+  var title: String { rawValue.capitalized }
 }
 
 /// Every course once, with its days and time.
@@ -113,8 +126,8 @@ private struct CourseRow: View {
   let course: ScheduledCourse
   var body: some View {
     VStack(alignment: .leading, spacing: 3) {
-      Text(course.code).font(.headline)
-      Text(course.title).font(.subheadline)
+      Text(course.title).font(.headline)
+      Text(course.code).font(.subheadline)
       Text(meetingText).font(.subheadline).foregroundStyle(.secondary)
       Text([course.roomText, course.instructorName].filter { !$0.isEmpty }.joined(separator: " · "))
         .font(.subheadline).foregroundStyle(.secondary)

@@ -34,7 +34,7 @@ struct HousingView: View {
         if hasChapel {
           Section("Chapel") {
             if !housing.chapelSeat.isEmpty {
-              LabeledContent("Seat", value: housing.chapelSeat)
+              LabeledContent("Seat", value: housing.chapelSeatText)
             }
             LabeledContent {
               Text("\(housing.chapelAbsences)")
@@ -59,5 +59,13 @@ struct HousingView: View {
     }
     .navigationTitle("Housing and chapel")
     .navigationBarTitleDisplayMode(.inline)
+  }
+}
+
+extension Housing {
+  /// "Row M, Seat 142" from INFO's "Row: M Seat: 142".
+  var chapelSeatText: String {
+    guard let m = chapelSeat.wholeMatch(of: /(?i)\s*row:?\s*(\S+?),?\s+seat:?\s*(\S+)\s*/) else { return chapelSeat }
+    return "Row \(m.1), Seat \(m.2)"
   }
 }

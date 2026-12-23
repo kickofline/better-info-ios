@@ -5,16 +5,19 @@ extension InfoParser {
   public static func account(_ html: String) throws -> AccountSummary {
     let doc = try page(html, "Account") { $0.content.firstMatch(of: /(?i)Current Account Balance|Statement History|Student Financial Information/) != nil }
     var result = AccountSummary(currentBalance: 0, housingDeposit: 0, statements: [])
+    var foundBalance = false
     for row in doc.all("tr") where row.one("table") == nil {
       let c = row.values
       guard c.count >= 2 else { continue }
       if c[0].localizedCaseInsensitiveContains("Current Account Balance") {
         // The statements on this page mark money owed to the student with the word "Credit".
+        foundBalance = c.dropFirst().contains { $0.firstMatch(of: /\d/) != nil }
         let amount = c[1].money, isCredit = c.dropFirst().contains { $0.localizedCaseInsensitiveContains("credit") }
         result.currentBalance = isCredit && amount > 0 ? -amount : amount
       }
       if c[0].localizedCaseInsensitiveContains("Housing Deposit Paid") { result.housingDeposit = c[1].money }
     }
+    try require(foundBalance, "Account balance")
     let history = doc.all("table").last { $0.content.contains("Statement History") }
     for row in history?.rows ?? [] {
       let c = row.values

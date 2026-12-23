@@ -156,6 +156,7 @@ nonisolated enum CourseFiltering {
 
       if filters.savedOnly && !savedIDs.contains(offering.id) { continue }
       if filters.openSeatsOnly && (offering.isFull || (offering.maxSeats > 0 && offering.openSeats <= 0)) { continue }
+      if filters.fitsSchedule && !offering.meeting.isKnownToFit { continue }
       if filters.fitsSchedule && scheduledCourses.contains(where: { ScheduleLogic.conflicts(offering.meeting, $0.meeting) }) { continue }
       if !filters.days.isEmpty {
         let meetingDays = Set(offering.meeting.days)
@@ -228,6 +229,8 @@ struct CourseFiltersSheet: View {
             Text(semesterLabel.isEmpty
                  ? "No enrolled classes found for this semester to check conflicts."
                  : "No enrolled classes found for \(semesterLabel) to check conflicts.")
+          } else if filters.fitsSchedule {
+            Text("Hides sections that don't have a time yet.")
           }
         }
 
@@ -316,4 +319,9 @@ struct CourseFiltersSheet: View {
       }
     }
   }
+}
+
+private extension Meeting {
+  /// False when INFO hasn't set a time yet, so the section could still clash. Online sections have no meeting to clash.
+  nonisolated var isKnownToFit: Bool { (startMinute != nil && !days.isEmpty) || daysText.localizedCaseInsensitiveContains("online") }
 }

@@ -60,6 +60,20 @@ import XCTest
     target.tap()
   }
 
+  func openLog() { tap("Log Hours"); XCTAssertTrue(app.navigationBars["Log Hours"].waitForExistence(timeout: 6)) }
+  func answerSystem(_ name: String, _ seconds: TimeInterval = 4) {
+    let hit = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons[name].firstMatch
+    if hit.waitForExistence(timeout: seconds) { hit.tap(); pause(0.6) }
+  }
+
+  func signOut() {
+    tab("More"); tap("Settings")
+    tap("Sign Out")
+    see("Sign out of INFO?")
+    app.buttons.matching(identifier: "Sign Out").allElementsBoundByIndex.max { $0.frame.minY < $1.frame.minY }?.tap()
+    XCTAssertTrue(app.secureTextFields["Password"].waitForExistence(timeout: 8))
+  }
+
   func tab(_ name: String) { app.tabBars.buttons[name].firstMatch.tap() }
   func back() { app.navigationBars.buttons.element(boundBy: 0).tap() }
 }
@@ -89,17 +103,9 @@ import XCTest
     tab("More"); tap("Settings")
     see("Keep me signed in")
     shot("90-settings")
-    app.buttons["Sign Out"].firstMatch.tap()
+    tap("Sign Out")
     see("Sign out of INFO?")
     shot("91-sign-out")
-    app.buttons.matching(identifier: "Sign Out").allElementsBoundByIndex.max { $0.frame.minY < $1.frame.minY }?.tap()
-    XCTAssertTrue(app.secureTextFields["Password"].waitForExistence(timeout: 8))
-  }
-
-  private func signOut() {
-    tab("More"); tap("Settings")
-    app.buttons["Sign Out"].firstMatch.tap()
-    see("Sign out of INFO?")
     app.buttons.matching(identifier: "Sign Out").allElementsBoundByIndex.max { $0.frame.minY < $1.frame.minY }?.tap()
     XCTAssertTrue(app.secureTextFields["Password"].waitForExistence(timeout: 8))
   }
@@ -115,8 +121,7 @@ import XCTest
     allowFaceID()
     match()
     XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 8))
-    tab("Hours"); tap("Log Hours")
-    see("Estimated pay")
+    tab("Hours"); openLog()
     XCUIDevice.shared.press(.home)
     pause(1)
     app.activate()
@@ -141,10 +146,20 @@ import XCTest
     start(now: "2026-12-10-10-10")
     see("Unpaid hours")
     shot("10-today")
-    app.swipeUp()
-    for name in ["Show combination", "Show Wi-Fi password"] { tap(name) }
+    tap("Show combination")
     shot("11-today-revealed")
     tab("Schedule")
+    see("free")
+    shot("19-schedule-day", settle: 1)
+    tap("Options"); tap("Mark Days Off")
+    see("Mark as Off"); tap("Mark as Off")
+    shot("24-days-off")
+    tap("Done")
+    see("Put Classes Back")
+    shot("25-day-off")
+    tap("Put Classes Back")
+    see("free")
+    app.segmentedControls.buttons["Week"].tap()
     see("credit hours")
     shot("20-schedule-week", settle: 1)
     app.segmentedControls.buttons["List"].tap()
@@ -152,8 +167,7 @@ import XCTest
     app.cells.firstMatch.tap()
     shot("22-class")
     back()
-    app.segmentedControls.buttons["Week"].tap()
-    tap("Share calendar file")
+    tap("Options"); tap("Share Calendar File")
     shot("23-share-calendar", settle: 2)
   }
 
@@ -161,6 +175,61 @@ import XCTest
     start()
     see("Unpaid hours")
     shot("12-today-no-classes")
+  }
+
+  func testDining() async throws {
+    start()
+    tab("More"); tap("Dining")
+    see("Flex Bucks and meals")
+    shot("13-connect-dining")
+    tap("Connect Dining")
+    XCTAssertTrue(app.tabBars.buttons["Dining"].waitForExistence(timeout: 12))
+    app.tabBars.buttons["Dining"].tap()
+    see("212.40"); see("Any 10 Meal Plan")
+    shot("14-dining", settle: 1)
+    tab("Today"); see("Flex Bucks")
+    app.swipeUp()
+    shot("15-today-with-flex")
+    // The connection survives a relaunch.
+    app.terminate(); start()
+    XCTAssertTrue(app.tabBars.buttons["Dining"].waitForExistence(timeout: 5))
+    app.tabBars.buttons["Dining"].tap()
+    tap("Options"); tap("Disconnect Dining")
+    app.buttons["Disconnect"].firstMatch.tap()
+    XCTAssertTrue(app.tabBars.buttons["Courses"].waitForExistence(timeout: 5))
+  }
+
+  /// After finals Flex Bucks takes the plan away. That's a message, not an empty screen.
+  func testDiningBetweenSemesters() async throws {
+    try await control(#"{"dining":"none"}"#)
+    start()
+    tab("More"); tap("Dining"); tap("Connect Dining")
+    XCTAssertTrue(app.tabBars.buttons["Dining"].waitForExistence(timeout: 12))
+    app.tabBars.buttons["Dining"].tap()
+    see("No dining plan right now")
+    shot("19-dining-no-plan")
+    try await control(#"{"dining":"ended"}"#)
+    app.terminate(); start()
+    XCTAssertTrue(app.tabBars.buttons["Dining"].waitForExistence(timeout: 5))
+    app.tabBars.buttons["Dining"].tap()
+    app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.25)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.95)))
+    see("Fall 2026, as of Nov 24")
+    shot("19-dining-ended", settle: 1)
+    tab("Today"); see("Fall 2026, as of Nov 24")
+    shot("19-today-ended")
+  }
+
+  func testDiningGuest() async throws {
+    try await control(#"{"dining":"guest"}"#)
+    start()
+    tab("More"); tap("Dining"); tap("Connect Dining")
+    see("Tap ADD at the bottom", 15)
+    let field = app.webViews.textFields.element(boundBy: 1)
+    XCTAssertTrue(field.waitForExistence(timeout: 5))
+    XCTAssertEqual(field.value as? String, "k3m9x2p7q4w8t5r6n1vb@stu.exposed")
+    shot("16-flex-guest")
+    try await control(#"{"dining":"arrived"}"#)
+    XCTAssertTrue(app.tabBars.buttons["Dining"].waitForExistence(timeout: 15))
   }
 }
 
@@ -170,11 +239,9 @@ import XCTest
     tab("Hours")
     see("left in your award")
     shot("30-hours")
-    tap("Log Hours")
-    see("Estimated pay")
+    openLog()
     shot("31-log-hours")
-    tap("Today")
-    app.segmentedControls.buttons["Total Hours"].tap()
+    tap("Enter Total Hours Instead")
     let field = app.textFields["Hours"]
     XCTAssertTrue(field.waitForExistence(timeout: 3))
     clear(field); field.typeText("2.75")
@@ -185,7 +252,7 @@ import XCTest
     pause(1)
     shot("34-hours-with-new-entry")
 
-    tap("Log Hours")
+    openLog()
     see("You already have")
     shot("35-duplicate-warning")
     tap("Cancel")
@@ -212,9 +279,7 @@ import XCTest
     XCTAssertTrue(changed.waitForNonExistence(timeout: 10))
 
     // INFO refuses the change.
-    tap("Log Hours")
-    see("Estimated pay")
-    if !field.exists { app.segmentedControls.buttons["Total Hours"].tap() }
+    openLog()
     clear(field); field.typeText("26")
     see("Enter between 0.01 and 25 hours")
     clear(field); field.typeText("1.5")
@@ -231,9 +296,50 @@ import XCTest
     try await control(#"{"fail":""}"#)
     see("Added 1.5 hours", 15)
     XCTAssertTrue(app.navigationBars["Hours"].waitForExistence(timeout: 6))
-    tap("Hours by pay date")
-    see("Unpaid")
+    tap("Pay dates")
+    see("Paid so far")
     shot("40-hours-by-pay-date")
+  }
+
+  func testShift() async throws {
+    start()
+    tap("Start Shift"); answerSystem("Allow")
+    see("On shift since")
+    shot("42-on-shift", settle: 1.5)
+    XCUIDevice.shared.press(.home)
+    shot("43-dynamic-island", settle: 4)
+    app.activate()
+    tap("End Shift")
+    XCTAssertTrue(app.navigationBars["Log Hours"].waitForExistence(timeout: 6))
+    see("From the shift you timed")
+    shot("44-shift-hours")
+    tap("Cancel")
+    see("Shift not added yet")
+    shot("45-shift-not-added")
+    tap("Add Hours")
+    XCTAssertTrue(app.navigationBars["Log Hours"].waitForExistence(timeout: 6))
+    tap("Add 0.25 hours")
+    see("Added 0.25 hours", 10)
+    see("Start Shift", 6)
+  }
+
+  /// INFO accepts the hours and goes down before it answers.
+  func testUnconfirmedSave() async throws {
+    start()
+    tab("Hours"); openLog()
+    try await control(#"{"fail":"submit-lost"}"#)
+    app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Add ' AND label CONTAINS ' for '")).firstMatch.tap()
+    see("Check before trying again", 15)
+    shot("46-unconfirmed")
+    tap("Check My Hours")
+    see("may not be saved")
+    app.terminate(); start()
+    tab("Hours")
+    let card = see("may not be saved")
+    shot("47-unverified", settle: 1)
+    try await control(#"{"fail":""}"#)
+    tap("Check INFO")
+    XCTAssertTrue(card.waitForNonExistence(timeout: 10))
   }
 
   private func clear(_ field: XCUIElement) {
@@ -279,6 +385,9 @@ import XCTest
     start()
     tab("More")
     shot("60-more")
+    XCUIDevice.shared.system.open(URL(string: "betterinfo://schedule")!); answerSystem("Open", 2)
+    XCTAssertTrue(app.segmentedControls.buttons["Week"].waitForExistence(timeout: 6))
+    tab("More")
     tap("PO box"); see("Copy Combination"); shot("61-po-box")
     let show = button("Show combination")
     XCTAssertTrue(show.waitForExistence(timeout: 3))
@@ -302,7 +411,7 @@ import XCTest
     tap("Transcript"); shot("73-transcript", settle: 1); back()
     tap("Degree plan"); shot("74-degree-plans", settle: 1)
     app.cells.firstMatch.tap(); shot("75-degree-plan", settle: 1.2); app.swipeUp(); shot("76-degree-plan-more"); back(); back()
-    tap("Arts and honors"); shot("77-arts-and-honors", settle: 1); back()
+    tap("Arts engagement"); shot("77-arts", settle: 1); back()
     tap("Course substitutions"); shot("78-substitutions", settle: 1); back()
   }
 
@@ -320,5 +429,184 @@ import XCTest
     let close = app.buttons["Close"].exists ? app.buttons["Close"] : app.buttons["Cancel"]
     if close.exists { close.firstMatch.tap() }
     tap("Account balance"); tap("Pay or see recent transactions"); shot("86-info-web-page", settle: 2.5)
+  }
+}
+
+@MainActor final class ExtrasWalkthrough: Walkthrough {
+  /// Off until it's turned on, then on the Lock Screen and in the Dynamic Island before and during class.
+  func testCountdown() async throws {
+    let offer = ["-alerts.offered", "NO"]
+    start(now: "2026-12-10-10-50", extra: offer)
+    see("Count down to class?")
+    shot("26-countdown-offer")
+    lockScreen("no-countdown", keep: false) { XCTAssertFalse(self.sees("Starts in")) }
+    app.activate()
+    tap("Turn On"); answerSystem("Allow")
+    lockScreen("27-countdown-before") { XCTAssertTrue(self.sees("Starts in")) }
+    app.activate()
+    XCUIDevice.shared.press(.home)
+    shot("28-countdown-island", settle: 3)
+    app.terminate(); start(now: "2026-12-10-11-20", extra: offer)
+    pause(2)
+    lockScreen("29-countdown-during") { XCTAssertTrue(self.sees("Ends in")) }
+    app.activate()
+    tab("More"); tap("Settings")
+    app.switches["Class countdown"].firstMatch.switches.firstMatch.tap()
+    pause(2)
+    lockScreen("no-countdown", keep: false) { XCTAssertFalse(self.sees("Ends in")) }
+    app.activate()
+  }
+
+  /// Scheduled ahead: it opens by itself 15 minutes before class, with the app closed.
+  func testCountdownOpensByItself() async throws {
+    start(now: "2026-12-10-10-44", extra: ["-alerts.offered", "NO"])
+    tap("Turn On"); answerSystem("Allow")
+    pause(1)
+    XCUIDevice.shared.press(.home)
+    app.terminate()
+    let alert = board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'in 15 minutes' OR label CONTAINS 'Starts in'")).firstMatch
+    XCTAssertTrue(alert.waitForExistence(timeout: 75))
+    shot("17-countdown-opens", settle: 0.5)
+    pause(6)
+    lockScreen("17-countdown-opened") { XCTAssertTrue(self.sees("Starts in")) }
+  }
+
+  /// Nothing runs when class begins, but the countdown has to turn over to the end.
+  /// iOS won't redraw it sooner than two minutes after it starts, so this begins three minutes ahead.
+  func testCountdownTurnsOver() async throws {
+    start(now: "2026-12-10-10-57", extra: ["-alerts.offered", "NO"])
+    tap("Turn On"); answerSystem("Allow")
+    pause(1)
+    XCUIDevice.shared.press(.home)
+    app.terminate()
+    pause(185)
+    lockScreen("18-countdown-turned-over") { XCTAssertTrue(self.sees("Ends in")) }
+  }
+
+  func testFinals() async throws {
+    start(now: "2027-04-28-13-55")
+    see("Finals start in 5 days")
+    shot("93-finals-soon")
+    tap("Finals start")
+    see("No set exam time")
+    shot("94-finals")
+    app.terminate(); start(now: "2027-05-03-07-50")
+    see("Final: University Physics I")
+    shot("95-finals-day")
+    tab("Schedule")
+    app.segmentedControls.buttons["Day"].tap()
+    see("Final: University Physics I")
+    shot("96-finals-schedule")
+  }
+
+  func testWithoutWorkStudy() async throws {
+    try await control(#"{"employed":false}"#)
+    start()
+    XCTAssertTrue(app.tabBars.buttons["Grades"].waitForExistence(timeout: 10))
+    XCTAssertFalse(app.tabBars.buttons["Hours"].exists)
+    XCTAssertFalse(app.buttons["Log Hours"].exists)
+    see("Row M, Seat 142")
+    shot("97-no-work-study")
+    tab("More"); tap("Tab bar")
+    shot("98-tab-bar")
+    tap("Remove Courses")
+    pause(1)
+    tap("Add PO Box")
+    XCTAssertTrue(app.tabBars.buttons["PO Box"].waitForExistence(timeout: 4))
+    shot("99-tab-bar-changed")
+    app.tabBars.buttons["PO Box"].tap()
+    see("Copy Combination")
+    app.terminate(); start()
+    XCTAssertTrue(app.tabBars.buttons["PO Box"].waitForExistence(timeout: 5))
+    tab("More"); tap("Tab bar"); tap("Use the Usual Tabs")
+    XCTAssertTrue(app.tabBars.buttons["Grades"].waitForExistence(timeout: 4))
+  }
+
+  func testGradeAlert() async throws {
+    start()
+    tab("More"); tap("Grades")
+    tap("Notify Me About Final Grades"); answerSystem("Allow")
+    try await control(#"{"posted":1}"#)
+    app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.25)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.95)))
+    let banner = board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Final grade posted'")).firstMatch
+    XCTAssertTrue(banner.waitForExistence(timeout: 8))
+    shot("79-grade-alert", settle: 0.3)
+  }
+
+  /// INFO moves a page's columns around. That page says so, and the others carry on.
+  func testChangedPage() async throws {
+    start()
+    signOut()  // so there's no saved copy to fall back on
+    app.terminate()
+    try await control(#"{"changed":"stusched"}"#)
+    start()
+    see("Couldn't load your classes")
+    see("Open on INFO")
+    see("Row M, Seat 142")
+    shot("87-changed-today")
+    tab("Schedule")
+    see("INFO changed this page")
+    shot("88-changed-schedule")
+    try await control(#"{"changed":""}"#)
+    tap("Try Again")
+    XCTAssertTrue(app.segmentedControls.buttons["Day"].waitForExistence(timeout: 8))
+  }
+
+  private func sees(_ text: String) -> Bool {
+    let hit = board.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch
+    if hit.waitForExistence(timeout: 3) { return true }
+    return false
+  }
+
+  private var board: XCUIApplication { XCUIApplication(bundleIdentifier: "com.apple.springboard") }
+
+  private func lockScreen(_ name: String, keep: Bool = true, check: () -> Void) {
+    let lock = NSSelectorFromString("pressLockButton")
+    XCUIDevice.shared.perform(lock)
+    pause(1.5)
+    XCUIDevice.shared.perform(lock)
+    if keep { shot(name, settle: 2) } else { pause(2) }
+    check()
+    // Unlock again.
+    XCUIDevice.shared.press(.home)
+    pause(1)
+  }
+}
+
+/// Puts each widget on the Home Screen and photographs it with real data from the app.
+@MainActor final class WidgetWalkthrough: Walkthrough {
+  func testWidgets() async throws {
+    start()
+    tab("More"); tap("Dining")
+    if button("Connect Dining").waitForExistence(timeout: 3) { tap("Connect Dining") }
+    XCTAssertTrue(app.tabBars.buttons["Dining"].waitForExistence(timeout: 12))
+    tab("Hours"); see("left in your award")
+    XCUIDevice.shared.press(.home)
+    pause(1)
+    XCUIDevice.shared.press(.home)
+    let board = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    for page in 0..<5 { addWidget(board, page: page) }
+    let done = board.buttons["Done"].firstMatch
+    if done.waitForExistence(timeout: 3) { done.tap() }
+    shot("48-widgets", settle: 4)
+  }
+
+  private func addWidget(_ board: XCUIApplication, page: Int) {
+    if !board.buttons["Edit"].firstMatch.exists { board.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.72)).press(forDuration: 2) }
+    guard board.buttons["Edit"].firstMatch.waitForExistence(timeout: 4) else { return XCTFail("No Edit button") }
+    board.buttons["Edit"].firstMatch.tap()
+    board.buttons["Add Widget"].firstMatch.tap()
+    let search = board.searchFields.firstMatch
+    guard search.waitForExistence(timeout: 6) else { return XCTFail("No widget search") }
+    search.tap(); search.typeText("Better INFO")
+    let hit = board.descendants(matching: .any).matching(NSPredicate(format: "label == 'Better INFO' AND NOT elementType == 49")).allElementsBoundByIndex.last { $0.isHittable && $0.frame.minY < 500 }
+    pause(1)
+    hit?.tap()
+    pause(1.5)
+    for _ in 0..<page { board.swipeLeft(); pause(0.6) }
+    shot("49-gallery-\(page)")
+    let add = board.buttons.matching(NSPredicate(format: "label CONTAINS 'Add Widget'")).allElementsBoundByIndex.last { $0.isHittable }
+    add?.tap()
+    pause(1.5)
   }
 }

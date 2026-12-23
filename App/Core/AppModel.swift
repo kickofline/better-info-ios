@@ -13,6 +13,8 @@ import Observation
   /// True while INFO's own browser check needs to be on screen.
   private(set) var showsBrowserCheck = false
   private(set) var username: String
+  /// Started while the phone was locked, so nothing saved could be read. The app replaces this model once it can.
+  let isAsleep: Bool
 
   @ObservationIgnored let client: PortalClient
   @ObservationIgnored private let store: CredentialStore
@@ -40,22 +42,24 @@ import Observation
   let account: Loadable<AccountSummary>
   let preBill: Loadable<PreBill>
   let jobs: Loadable<[JobPosting]>
+  let dining: DiningStore
   private var planDetails: [String: Loadable<DegreePlan>] = [:]
 
   init(client: PortalClient, store: CredentialStore = .init(), cache: PageCache = .init(), defaults: UserDefaults = .standard) {
     self.client = client; self.store = store; self.cache = cache; self.defaults = defaults
     let saved = store.load()
     credentials = saved
+    isAsleep = store.isLocked || cache.isLocked
     username = saved?.username ?? defaults.string(forKey: "username") ?? ""
     phase = saved == nil ? .signedOut : .ready
 
     let link = SessionLink()
     func page<T: Codable>(_ key: String, _ path: String, _ parse: @escaping (String) throws -> T) -> Loadable<T> {
-      Loadable(key, cache: cache) { try parse(try await link.read(path)) }
+      Loadable(key, cache: cache) { try link.parse(key, try await link.read(path), parse) }
     }
     menu = page("menu", "P4LMENU.php", InfoParser.menu)
-    schedule = page("schedule", "STUSCHED.php?P3PROG=STU_STUSCHED", InfoParser.schedule)
-    grades = page("grades", "GRADES.php?P3PROG=GRADES", InfoParser.grades)
+    schedule = Loadable("schedule", cache: cache) { await Catalog.withFullTitles(try link.parse("schedule", try await link.read("STUSCHED.php?P3PROG=STU_STUSCHED"), InfoParser.schedule)) }
+    grades = Loadable("grades", cache: cache) { await Catalog.withFullTitles(try link.parse("grades", try await link.read("GRADES.php?P3PROG=GRADES"), InfoParser.grades)) }
     transcript = page("transcript", "STTRANS.php?P3PROG=STU_STTRANS", InfoParser.transcript)
     academics = page("academics", "GENACADEMIC.php?P3PROG=GENACADEMIC", InfoParser.academicStatus)
     substitutions = page("substitutions", "SUBSHEET.php?P3PROG=SUBSHEET", InfoParser.substitutions)
@@ -67,7 +71,7 @@ import Observation
     preBill = page("prebill", "REGBILL.php?type=REGBILL&P3PROG=STU_PREBILL", InfoParser.preBill)
     jobs = Loadable("jobs", cache: cache) {
       var html = try await link.read("JOBBOARD.php?P3PROG=JOBBOARD"), number = 1
-      var all = try InfoParser.jobs(html)
+      var all = try link.parse("jobs", html, InfoParser.jobs)
       while let next = InfoParser.jobsNextPage(html), next > number, next <= 10 {
         html = try await link.read("JOBBOARD.php?page=\(next)")
         let more = try InfoParser.jobs(html)
@@ -79,17 +83,28 @@ import Observation
     }
     workStudy = WorkStudyStore(cache: cache, link: link)
     courses = CourseStore(cache: cache, link: link)
+    dining = DiningStore(defaults: defaults)
+    Reports.shared.base = dining.base
     link.model = self
+    grades.onFresh = { [weak self] in if let page = self?.grades.value { Task { await Alerts.shared.note(page) } } }
     client.onBrowserCheck = { [weak self] in self?.showsBrowserCheck = $0 }
   }
 
   func plan(_ id: String) -> Loadable<DegreePlan> {
     if let hit = planDetails[id] { return hit }
     let fresh = Loadable<DegreePlan>("plan-\(id.filter(\.isLetterOrNumber))", cache: cache) { [unowned self] in
-      try InfoParser.degreePlan(try await read("DPLAN.php?SMTRCK=\(id)"), id: id)
+      try Reports.shared.watch("plan", try await read("DPLAN.php?SMTRCK=\(id)")) { try InfoParser.degreePlan($0, id: id) }
     }
     planDetails[id] = fresh
     return fresh
+  }
+
+  var isPostingGrades: Bool { GradeLogic.isPosting(grades.value, schedules: schedule.value ?? [], on: Campus.day(Campus.clock())) }
+
+  /// Looks for new final grades, only when the student wants to hear about them and INFO is due to post some.
+  func checkGrades(maxAge: TimeInterval = 900) async {
+    guard phase == .ready, Alerts.shared.tellsGrades, isPostingGrades else { return }
+    await grades.load(maxAge: maxAge)
   }
 
   // MARK: Signing in and out
@@ -105,7 +120,10 @@ import Observation
     await cleanup?.value
     do {
       try await client.signIn(username: name, password: password)
-      if !self.username.isEmpty, self.username.lowercased() != name.lowercased() { clearData() }
+      // The Keychain outlives a deleted app, so what's in it can belong to someone else even when no name is remembered.
+      let owner = SharedStore.load(.owner, as: String.self) ?? self.username
+      if owner.lowercased() != name.lowercased() { clearData(); _ = dining.forget() }
+      SharedStore.save(name, .owner)
       self.username = name
       defaults.set(name, forKey: "username")
       credentials = entered
@@ -113,6 +131,7 @@ import Observation
       epoch += 1
       phase = .ready
     } catch {
+      if error as? PortalError == .unreadable || error as? PortalError == .signInUnfinished { Reports.shared.send("signin", "Sign in page changed", layout: "") }
       signInMessage = (error as? PortalError ?? .offline).localizedDescription
     }
   }
@@ -137,11 +156,13 @@ import Observation
     signInMessage = nil
     phase = .signedOut
     clearData()
+    let leaving = dining.forget()
     let earlier = cleanup
     let task = Task {
       await earlier?.value
       _ = try? await renewing?.value
       await client.signOut()
+      await leaving.value
     }
     cleanup = task
     await task.value
@@ -151,7 +172,11 @@ import Observation
     // A page still loading keeps its own reference, so each one has to be told to drop its result.
     planDetails.values.forEach { $0.reset() }
     planDetails = [:]
-    ["logHours.mode", "logHours.start", "logHours.end"].forEach(defaults.removeObject)
+    ["logHours.mode", "logHours.start", "logHours.end", RecentShift.key].forEach(defaults.removeObject)
+    DaysOff.shared.clear()
+    SharedStore.delete(.snapshot)
+    Alerts.shared.forget()
+    Task { await ShiftClock.shared.clear() }
     [menu.reset, schedule.reset, grades.reset, transcript.reset, academics.reset, substitutions.reset, plans.reset, housing.reset,
       postOffice.reset, profile.reset, account.reset, preBill.reset, jobs.reset, workStudy.reset, courses.reset].forEach { $0() }
     cache.clear()
@@ -188,6 +213,16 @@ import Observation
     if let renewal { try await renewal.value }
     try client.check(session)
     return try await counted { try await self.client.submitWorkStudy(action: action, fields: fields).html }
+  }
+
+  /// Signs in to INFO again and returns the username it accepted, for `use` to act on straight away.
+  /// Refuses when something between the phone and INFO could have answered in its place.
+  func withFreshSignIn<T>(_ use: (String) async throws -> T) async throws -> T {
+    if let renewal { try await renewal.value }
+    guard phase == .ready, let credentials else { throw PortalError.signedOut }
+    try await renew(from: epoch)
+    guard await PublicRoots.vouch(for: client.webView.serverTrust) || client.base != PortalClient.liveBase else { throw PortalError.blocked }
+    return try await use(credentials.username)
   }
 
   /// Makes sure the session is live, for the web pages the app shows directly.
@@ -234,6 +269,8 @@ final class SessionLink {
     guard let model else { throw PortalError.signedOut }
     return try await model.read(path)
   }
+  /// Reads a page, and reports it when INFO has changed it.
+  func parse<T>(_ page: String, _ html: String, _ parser: (String) throws -> T) throws -> T { try Reports.shared.watch(page, html, parser) }
 }
 
 private extension Character { var isLetterOrNumber: Bool { isLetter || isNumber } }

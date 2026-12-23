@@ -5,6 +5,8 @@ struct PostOfficeView: View {
   @Environment(AppModel.self) private var model
   @Environment(\.scenePhase) private var scenePhase
   @Environment(\.dynamicTypeSize) private var typeSize
+  @Environment(Navigator.self) private var navigator
+  @Environment(AppLock.self) private var lock
   @State private var isRevealed = false
 
   var body: some View {
@@ -38,6 +40,13 @@ struct PostOfficeView: View {
       if scenePhase != .active { isRevealed = false }
     }
     .onDisappear { isRevealed = false }
+    .task(id: [navigator.revealsCombination, lock.isLocked, scenePhase == .active]) {
+      guard navigator.revealsCombination, !lock.isLocked, scenePhase == .active else { return }
+      navigator.revealsCombination = false
+      // The app lock already asked.
+      let ok = if lock.isEnabled { true } else { await lock.confirm("Show your PO box combination") }
+      if ok { withAnimation { isRevealed = true } }
+    }
   }
 
   @ViewBuilder

@@ -79,6 +79,7 @@ extension InfoParser {
         studentSignoff: c[3], supervisorSignoff: c[4], dateProcessed: c[5],
         locked: actions.isEmpty && (locked || (!c[3].isEmpty && !c[4].isEmpty)), actions: actions))
     }
+    try require(!entries.isEmpty || !hasRecords(doc.one("table#listtable")?.rows ?? [], isDate), "Work study entries")
     return .init(totals: totals(doc), entries: entries, form: doc.one("form#changeform").map(changeForm),
       previousPage: pageNumber(doc, previous: true), nextPage: pageNumber(doc, previous: false), message: doc.validation)
   }

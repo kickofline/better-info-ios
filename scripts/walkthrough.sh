@@ -1,12 +1,18 @@
 #!/bin/bash
 # Taps through the whole app on the mock server, five simulators at a time, and saves every screenshot.
-# usage: scripts/walkthrough.sh [light|dark] [output folder] [lane numbers, like "1 3"]
+# usage: [LONG=1] scripts/walkthrough.sh [light|dark] [output folder] [lane numbers, like "1 3"]
 set -euo pipefail
 cd "$(dirname "$0")/.."
-look=${1:-light}; out=${2:-build/shots/$look}; dd=build/dd-walk; run=${3:-0 1 2 3 4}
-lanes=(SignInWalkthrough DayWalkthrough,CoursesWalkthrough HoursWalkthrough MoreWalkthrough/testCampus,MoreWalkthrough/testRecords MoreWalkthrough/testMoneyJobsAndPages)
+look=${1:-light}; out=${2:-build/shots/$look}; dd=build/dd-walk; run=${3:-0 1 2 3 4}; [[ -z "${LONG:-}" ]] || run=${3:-0 1}
+lanes=(ExtrasWalkthrough/testChangedPage,SignInWalkthrough,DayWalkthrough/testDiningGuest,DayWalkthrough/testDiningBetweenSemesters
+  DayWalkthrough/testTodayAndSchedule,DayWalkthrough/testTodayWithoutClasses,DayWalkthrough/testDining,ExtrasWalkthrough/testFinals
+  CoursesWalkthrough,HoursWalkthrough/testShift,HoursWalkthrough/testUnconfirmedSave,ExtrasWalkthrough/testGradeAlert
+  HoursWalkthrough/testHours,MoreWalkthrough/testRecords,ExtrasWalkthrough/testCountdown
+  MoreWalkthrough/testCampus,MoreWalkthrough/testMoneyJobsAndPages,ExtrasWalkthrough/testWithoutWorkStudy)
+# Slow: these wait for a class to come around. Run them with LONG=1.
+[[ -z "${LONG:-}" ]] || lanes=(ExtrasWalkthrough/testCountdownOpensByItself ExtrasWalkthrough/testCountdownTurnsOver)
 xcodebuild build-for-testing -quiet -project BetterINFO.xcodeproj -scheme Walkthrough -destination "generic/platform=iOS Simulator" -derivedDataPath $dd >build/walk-build.log 2>&1 || { grep -E "error:" build/walk-build.log | sort -u | cut -c1-240; exit 1; }
-[[ -n "${3:-}" ]] || rm -rf "$out"
+[[ -n "${3:-}${LONG:-}" ]] || rm -rf "$out"
 rm -rf build/walk-$look-*; mkdir -p "$out"
 jobs=(); pids=()
 trap 'kill "${pids[@]}" 2>/dev/null || true' EXIT
@@ -23,6 +29,7 @@ for i in $run; do
       xcrun simctl ui "$id" appearance "$look"; xcrun simctl shutdown "$id"; xcrun simctl bootstatus "$id" -b >/dev/null
     fi
     xcrun simctl uninstall "$id" com.drewdettmer.betterinfo || true
+    xcrun simctl keychain "$id" reset  # outlives the app
     xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
     TEST_RUNNER_MOCK=http://127.0.0.1:$port xcodebuild test-without-building -project BetterINFO.xcodeproj -scheme Walkthrough \
       -destination "id=$id" -derivedDataPath $dd -resultBundlePath "build/walk-$look-$i.xcresult" "${only[@]}" >"build/walk-$look-$i.log" 2>&1

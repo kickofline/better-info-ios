@@ -15,6 +15,12 @@ struct PageCache {
     return try? JSONDecoder().decode(Stamped<T>.self, from: data)
   }
 
+  /// Pages are saved but can't be opened because the phone is locked.
+  var isLocked: Bool {
+    guard let saved = try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil).first else { return false }
+    return (try? Data(contentsOf: saved)) == nil
+  }
+
   func save<T: Codable>(_ value: T, key: String) {
     guard let data = try? JSONEncoder().encode(Stamped(savedAt: .now, value: value)) else { return }
     var dir = folder

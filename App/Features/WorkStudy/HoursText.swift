@@ -15,14 +15,14 @@ extension CalendarDay {
     return date(calendar: .info).formatted(year == CalendarDay.today.year ? style : style.year())
   }
 
+  /// "Dec 21"
+  var monthDayText: String { date(calendar: .info).formatted(Date.FormatStyle(calendar: .info).month(.abbreviated).day()) }
+
   /// "Dec 21, 2026"
   var mediumText: String { date(calendar: .info).formatted(Date.FormatStyle(calendar: .info).month(.abbreviated).day().year()) }
 }
 
 extension Double {
-  /// "2.75 hours", "1 hour"
-  var hoursPhrase: String { "\(hoursText) \(abs(self - 1) < 0.005 ? "hour" : "hours")" }
-
   func payText(rate: Double) -> String { Decimal((self * rate * 100).rounded() / 100).moneyText }
 }
 
@@ -50,6 +50,16 @@ extension WorkStudyEntry.Status {
     case .awaitingSupervisor: "Waiting for supervisor"
     case .awaitingPayroll: "Waiting for payroll"
     case .paid: "Paid"
+    }
+  }
+}
+
+extension WorkStudyEntry.Status {
+  var color: Color {
+    switch self {
+    case .needsSignoff: .orange
+    case .awaitingSupervisor: .brand.opacity(0.4)
+    case .awaitingPayroll, .paid: .brand
     }
   }
 }

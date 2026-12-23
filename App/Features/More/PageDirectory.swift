@@ -87,7 +87,7 @@ struct PageInfo {
     "grades.php": .init("Grades", "Midterm and final grades.", native: .route(.grades)),
     "sttrans.php": .init("Transcript", "Unofficial transcript and GPA.", native: .route(.transcript)),
     "dplist.php": .init("Degree plan", "Requirements finished and still to go.", native: .route(.plans)),
-    "genacademic.php": .init("Arts and honors", "Classification, arts events and honors.", native: .route(.academics)),
+    "genacademic.php": .init("Arts engagement", "Arts events, classification and degrees.", native: .route(.academics)),
     "subsheet.php": .init("Course substitutions", "Substitutions approved for your degree.", native: .route(.substitutions)),
     "fininfo.php": .init("Account balance", "Balance, deposit and statements.", native: .route(.account)),
     "regbill.php": .init("Pre-bill", "Expected charges and aid for next semester.", native: .route(.preBill)),
@@ -133,7 +133,7 @@ struct DestinationRow<Content: View>: View {
   var body: some View {
     switch destination {
     case .route(let route): NavigationLink(value: route) { label }
-    case .tab(let tab): Button { navigator.tab = tab } label: { label.frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect) }.buttonStyle(.plain)
+    case .tab(let tab): Button { navigator.show(tab) } label: { label.frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect) }.buttonStyle(.plain)
     }
   }
 }

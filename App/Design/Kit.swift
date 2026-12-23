@@ -4,9 +4,6 @@ import SwiftUI
 // Shared look: system type and grouped lists, one purple accent, gold only for "now".
 
 extension Color {
-  static let brand = Color("AccentColor")
-  /// OBU gold. Marks what is happening right now, nothing else.
-  static let now = Color(red: 1, green: 0.773, blue: 0.153)
   /// Stable, readable colors for telling courses apart. Same course code, same color everywhere.
   static func course(_ code: String) -> Color { coursePalette[courseIndex(code)] }
 
@@ -28,11 +25,6 @@ extension Color {
   }
 }
 
-extension ShapeStyle where Self == Color {
-  static var brand: Color { Color.brand }
-  static var now: Color { Color.now }
-}
-
 /// Standard screen for one page of INFO data: loads on appear, pulls to refresh, keeps showing the saved copy when offline.
 /// `content` supplies List sections.
 struct LoadableList<Value: Codable, Content: View>: View {
@@ -44,7 +36,7 @@ struct LoadableList<Value: Codable, Content: View>: View {
   var body: some View {
     List {
       if let value = source.value {
-        if source.error != nil { StaleNotice(updatedAt: source.updatedAt, error: source.error) }
+        if source.error != nil { StaleNotice(updatedAt: source.updatedAt, error: source.error, path: fallbackPath) }
         content(value)
       }
     }
@@ -63,8 +55,8 @@ struct LoadingOrError: View {
   var body: some View {
     if let error, !isLoading {
       ContentUnavailableView {
-        Label(error == .offline ? "No connection" : "Couldn't load this page", systemImage: error == .offline ? "wifi.slash" : "exclamationmark.triangle")
-      } description: { Text(error.localizedDescription) } actions: {
+        Label(error == .offline ? "No connection" : error == .unreadable ? "INFO changed this page" : "Couldn't load this page", systemImage: error == .offline ? "wifi.slash" : "exclamationmark.triangle")
+      } description: { Text(error == .unreadable ? "The app can't read it yet. You can still open it on INFO." : error.localizedDescription) } actions: {
         Button("Try Again") { Task { await retry() } }.buttonStyle(.brandProminent)
         if let fallbackPath, error == .unreadable { NavigationLink("Open on INFO", value: Route.web(title: "INFO", path: fallbackPath)) }
       }
@@ -76,11 +68,14 @@ struct LoadingOrError: View {
 struct StaleNotice: View {
   let updatedAt: Date?
   let error: PortalError?
+  /// INFO path to open when the page can't be read any more.
+  var path: String?
   var body: some View {
     Label {
       VStack(alignment: .leading, spacing: 2) {
         if let updatedAt { Text("Saved copy from \(updatedAt, format: .relative(presentation: .named))") }
         if let error { Text(error.localizedDescription).foregroundStyle(.secondary) }
+        if let path, error == .unreadable { NavigationLink("Open on INFO", value: Route.web(title: "INFO", path: path)).foregroundStyle(.brand) }
       }.font(.footnote)
     } icon: { Image(systemName: error == .offline ? "wifi.slash" : "exclamationmark.triangle").foregroundStyle(.secondary) }
   }
@@ -119,23 +114,18 @@ extension PrimitiveButtonStyle where Self == BrandProminentButtonStyle { static 
 struct CopyButton: View {
   let value: String
   var label = "Copy"
+  var isWide = false
   @State private var copied = false
   var body: some View {
-    Button(copied ? "Copied" : label, systemImage: copied ? "checkmark" : "doc.on.doc") {
+    Button {
       // Private values leave the clipboard after two minutes and stay on this device.
       UIPasteboard.general.setItems([["public.utf8-plain-text": value]], options: [.localOnly: true, .expirationDate: Date.now.addingTimeInterval(120)])
       copied = true
       Task { try? await Task.sleep(for: .seconds(2)); copied = false }
-    }
+    } label: { Label(copied ? "Copied" : label, systemImage: copied ? "checkmark" : "doc.on.doc").frame(maxWidth: isWide ? .infinity : nil, minHeight: isWide ? 22 : nil) }
     .sensoryFeedback(.success, trigger: copied) { _, new in new }
   }
 }
-
-extension Double {
-  /// "2.5", "0.68", "12"
-  var hoursText: String { formatted(.number.precision(.fractionLength(0...2))) }
-}
-extension Decimal { var moneyText: String { formatted(.currency(code: "USD")) } }
 
 extension Meeting {
   /// "10:00 AM to 10:50 AM", or nil when TBA.

@@ -20,6 +20,7 @@ struct GradesView: View {
         )
         .listRowBackground(Color.clear)
       } else {
+        offer
         projectionSection(rows: grades.rows)
 
         Section {
@@ -47,6 +48,15 @@ struct GradesView: View {
       }
     }
     .task { await model.transcript.load() }
+  }
+
+  /// While finals are still coming in, and only until it's turned on.
+  @ViewBuilder private var offer: some View {
+    if model.isPostingGrades, model.grades.value != nil, !Alerts.shared.tellsGrades {
+      Section {
+        Button("Notify Me About Final Grades", systemImage: "bell") { Task { await Alerts.shared.setTellsGrades(true) } }
+      } footer: { Text("You'll hear when a grade posts, not what it is.") }
+    }
   }
 
   @ViewBuilder
@@ -121,14 +131,8 @@ struct GradesView: View {
     let selected = picked[row.id]
     VStack(alignment: .leading, spacing: 6) {
       HStack(alignment: .firstTextBaseline, spacing: 8) {
-        Text(row.code)
+        Text(row.title.isEmpty ? row.code : row.title)
           .font(.headline)
-        if row.credits > 0 {
-          Text("\(row.credits.hoursText) cr")
-            .font(.footnote)
-            .foregroundStyle(.secondary)
-            .monospacedDigit()
-        }
         Spacer()
         if row.credits > 0 {
           whatIfMenu(for: row, selected: selected)
@@ -136,8 +140,9 @@ struct GradesView: View {
       }
 
       if !row.title.isEmpty {
-        Text(row.title)
+        Text(row.credits > 0 ? "\(row.code) · \(row.credits.hoursText) cr" : row.code)
           .font(.subheadline)
+          .foregroundStyle(.secondary)
       }
 
       HStack(spacing: 16) {

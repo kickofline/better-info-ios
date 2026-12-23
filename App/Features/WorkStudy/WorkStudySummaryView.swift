@@ -8,7 +8,13 @@ struct WorkStudySummaryView: View {
     let store = model.workStudy
     LoadableList(source: store.summary, fallbackPath: "ws_stuhrssummary.php") { summary in
       let totals = summary.totals
-      Section("Paid") {
+      Section("Pay dates") {
+        if summary.rows.isEmpty { Text("No pay dates yet.").foregroundStyle(.secondary) }
+        ForEach(Array(summary.rows.enumerated()), id: \.offset) { _, row in
+          LabeledContent(readableDate(row.label), value: row.hours.hoursText)
+        }
+      }
+      Section("Paid so far") {
         LabeledContent("Hours", value: totals.hoursPaid.hoursText)
         LabeledContent("Amount") { Text(Decimal(totals.amountPaid).moneyText).privacySensitive() }
       }
@@ -23,15 +29,9 @@ struct WorkStudySummaryView: View {
         LabeledContent("Amount") { Text(Decimal(totals.availableAmount).moneyText).privacySensitive() }
         LabeledContent("Hours left to work", value: totals.hoursLeft.hoursText)
       } header: { Text("Award") } footer: { Text("The unpaid portion includes hours you've logged that haven't been paid yet.") }
-      Section("Hours by pay date") {
-        if summary.rows.isEmpty { Text("Nothing here yet.").foregroundStyle(.secondary) }
-        ForEach(Array(summary.rows.enumerated()), id: \.offset) { _, row in
-          LabeledContent(readableDate(row.label), value: row.hours.hoursText)
-        }
-      }
     }
     .monospacedDigit()
-    .navigationTitle("Hours Summary")
+    .navigationTitle("Pay Dates")
     .navigationBarTitleDisplayMode(.inline)
     .task {
       // Hours logged since this page was read would be missing from it.

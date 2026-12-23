@@ -22,6 +22,9 @@ struct ScheduledCourseView: View {
             if let next = nextMeeting(Campus.clock(context.date)) { LabeledContent(next.label, value: next.text) }
           }
         }
+        if let schedule = model.schedule.value?.first(where: { $0.semester == semester }), let exam = ExamSchedule.covering(schedule)?.exam(for: course) {
+          LabeledContent("Final", value: "\(Campus.shortDayText(exam.day)), \(ScheduleLogic.timeText(exam.start)) to \(ScheduleLogic.timeText(exam.end))")
+        }
         LabeledContent("Days", value: course.meeting.dayNamesText ?? "TBA")
         LabeledContent("Time", value: course.meeting.timeRangeText ?? "TBA")
         LabeledContent("Room", value: course.room.isEmpty ? "TBA" : course.room)

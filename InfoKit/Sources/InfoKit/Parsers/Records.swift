@@ -15,6 +15,7 @@ extension InfoParser {
       result.rows.append(.init(seq: c[0], dept: c[1], number: c[2].number, title: c[3],
                                midterm: c[4], final: c[5], instructor: c[6], credits: c[2].credits))
     }
+    try require(!result.rows.isEmpty || !hasRecords(doc.all("table").flatMap(\.rows), isCourseNumber), "Grades rows")
     return result
   }
 
@@ -57,6 +58,7 @@ extension InfoParser {
           grade: c[6], attempted: c[4].numeric, earned: c[5].numeric, qualityPoints: c[7].numeric))
       }
     }
+    try require(!terms.flatMap(\.courses).isEmpty || !hasRecords(doc.all("table").flatMap(\.rows), isCourseNumber), "Transcript courses")
     return terms
   }
 

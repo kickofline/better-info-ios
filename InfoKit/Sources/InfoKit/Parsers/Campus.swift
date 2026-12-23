@@ -70,6 +70,8 @@ extension InfoParser {
     box.steps = (doc.body()?.lines ?? []).compactMap { line in
       line.firstMatch(of: /^\d+[.)]\s*(.+)/).map { String($0.1) }
     }
+    // Half a combination is worse than none.
+    try require([0, 3].contains(box.combination.count), "PO box combination")
     return box
   }
 
@@ -137,6 +139,7 @@ extension InfoParser {
       jobs.append(.init(id: id ?? "\(c[3])|\(c[2])|\(jobs.count)", endDate: c[1], title: c[2], employer: c[3],
         jobType: c[4], preferredClass: c[5], website: website, contactName: c[8], contactEmail: c[9]))
     }
+    try require(!jobs.isEmpty || !hasRecords(doc.all("table").flatMap(\.rows), isDate), "Job rows")
     return jobs
   }
 }

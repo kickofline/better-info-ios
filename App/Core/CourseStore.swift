@@ -56,7 +56,7 @@ import Observation
 
   private func fetchAll(semester: String?, program: String?, named: String?) async throws -> Listing {
     guard let model = link.model else { throw PortalError.signedOut }
-    var page = try InfoParser.courseListing(try await link.read("CLASSSCHED.php?P3PROG=STU_CLASSSCHED"))
+    var page = try link.parse("courses", try await link.read("CLASSSCHED.php?P3PROG=STU_CLASSSCHED"), InfoParser.courseListing)
     let wantedSemester = semester.flatMap { s in page.semesters.first { $0.value == s }?.value }
       ?? named.flatMap { name in page.semesters.first { $0.label == name }?.value } ?? page.semesters.first(where: \.selected)?.value ?? ""
     let wantedProgram = program ?? page.programs.first(where: \.selected)?.value ?? ""
@@ -73,7 +73,7 @@ import Observation
         }
       }
       let html = try await model.withSession { try await model.client.searchCourses(fields: fields).html }
-      page = try InfoParser.courseListing(html)
+      page = try link.parse("courses", html, InfoParser.courseListing)
       guard matches(page) else { throw PortalError.unreadable }
     }
     var all = page.offerings
@@ -82,7 +82,7 @@ import Observation
     if total > 1 {
       for n in 2...total {
         try Task.checkCancellation()
-        let next = try InfoParser.courseListing(try await link.read("CLASSSCHED.php?fromfile=&page=\(n)"))
+        let next = try link.parse("courses", try await link.read("CLASSSCHED.php?fromfile=&page=\(n)"), InfoParser.courseListing)
         guard matches(next), next.currentPage == n else { throw PortalError.unreadable }
         all += next.offerings
         progress = Double(n) / Double(total)

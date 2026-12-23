@@ -29,7 +29,7 @@ extension InfoParser {
           table.rows.contains { $0.cells.count >= 9 })
       }
     }
-    return doc.all("table#listtable").compactMap { table in
+    let terms = doc.all("table#listtable").compactMap { table -> SemesterSchedule? in
       let rows = table.rows
       guard let semester = rows.first?.values.first?.nonempty else { return nil }
       var result = SemesterSchedule(semester: semester, termLabel: "", dateRangeText: "",
@@ -53,6 +53,12 @@ extension InfoParser {
       }
       return result
     }
+    let rows = doc.all("table").flatMap(\.rows)
+    try require(!terms.flatMap(\.courses).isEmpty || !hasRecords(rows, isCourseNumber), "Schedule courses")
+    // Without times every class would drop off the day view without a word.
+    let timed = terms.flatMap(\.courses).filter { $0.meeting.timeText.firstMatch(of: /[1-9]/) != nil }
+    try require(timed.isEmpty || timed.contains { $0.meeting.startMinute != nil }, "Schedule times")
+    return terms
   }
 
   private static func options(_ select: Element?) -> [SelectOption] {
@@ -95,6 +101,7 @@ extension InfoParser {
         timeSlot: c[8], term: c[9], room: c[12], instructor: c.count > 13 ? c[13] : "",
         school: school, departmentName: department, meeting: Meeting(c[10], c[11]), notes: [], credits: c[3].credits))
     }
+    try require(!offerings.isEmpty || doc.all(".cs-row").filter { !$0.hasClass("cs-head") }.isEmpty, "Course listing rows")
     return .init(semesters: options(doc.one("select[name=SEM_filt]")), programs: options(doc.one("select[name=MLLOC_filt]")),
       currentPage: p.flatMap { Int($0.1) } ?? 1, totalPages: p.flatMap { Int($0.2) } ?? 1,
       offerings: offerings, filterFields: fields)

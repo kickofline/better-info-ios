@@ -17,20 +17,24 @@ private struct IndexGroup: Identifiable {
 
 struct MoreView: View {
   @Environment(AppModel.self) private var model
+  @Environment(Navigator.self) private var navigator
   @State private var query = ""
 
   private static let groups: [IndexGroup] = [
     .init(title: "Campus", entries: [
       .init(title: "PO box", icon: "envelope", destination: .route(.postOffice), keywords: "mail post office combination package"),
       .init(title: "Wi-Fi", icon: "wifi", destination: .route(.wifi), keywords: "wireless internet network password wifi"),
+      .init(title: "Dining", icon: "fork.knife", destination: .route(.dining), keywords: "flex bucks meals caf food balance stu.exposed"),
       .init(title: "Housing and chapel", icon: "bed.double", destination: .route(.housing), keywords: "room dorm residence hall roommate seat absences credits"),
       .init(title: "Profile", icon: "person.crop.circle", destination: .route(.profile), keywords: "address phone email emergency contacts"),
     ]),
     .init(title: "Academics", entries: [
+      .init(title: "Finals", icon: "pencil.and.list.clipboard", destination: .route(.finals), keywords: "exam exams schedule test times"),
+      .init(title: "Course listing", icon: "books.vertical", destination: .route(.courses), keywords: "courses class search seats sections register"),
       .init(title: "Grades", icon: "checkmark.seal", destination: .route(.grades), keywords: "midterm final"),
       .init(title: "Transcript", icon: "doc.text", destination: .route(.transcript), keywords: "gpa unofficial"),
       .init(title: "Degree plan", icon: "list.bullet.clipboard", destination: .route(.plans), keywords: "major minor requirements graduation audit"),
-      .init(title: "Arts and honors", icon: "theatermasks", destination: .route(.academics), keywords: "arts engagement series classification dean's list general academic"),
+      .init(title: "Arts engagement", icon: "theatermasks", destination: .route(.academics), keywords: "honors events arts engagement series classification dean's list general academic"),
       .init(title: "Course substitutions", icon: "arrow.left.arrow.right", destination: .route(.substitutions), keywords: "subsheet"),
     ]),
     .init(title: "Money", entries: [
@@ -43,23 +47,34 @@ struct MoreView: View {
     ]),
     .init(title: "INFO and app", entries: [
       .init(title: "All INFO pages", icon: "square.grid.2x2", destination: .route(.allPages), keywords: "menu forms website"),
+      .init(title: "Tab bar", icon: "dock.rectangle", destination: .route(.tabs), keywords: "customize tabs bottom rearrange"),
       .init(title: "Settings", icon: "gearshape", destination: .route(.settings), keywords: "sign out face id lock password about version"),
     ]),
   ]
 
-  /// Screens that have their own tab. Listed only when searching.
+  /// Screens that usually have their own tab. Listed when searching, or when their tab is gone.
   private static let tabs: [IndexEntry] = [
     .init(title: "Schedule", icon: "calendar", destination: .tab(.schedule), keywords: "classes class timetable"),
     .init(title: "Work-study hours", icon: "clock", destination: .tab(.hours), keywords: "log time timesheet"),
-    .init(title: "Courses", icon: "books.vertical", destination: .tab(.courses), keywords: "course listing class search seats register"),
   ]
+
+  /// The schedule and hours, when the student took them out of the tab bar.
+  private var moved: [IndexEntry] {
+    Self.tabs.filter { entry in
+      guard case .tab(let tab) = entry.destination, !navigator.chosen.contains(tab) else { return false }
+      return tab != .hours || model.workStudy.isOffered
+    }
+  }
+  /// Leaves work study out for students without it. Searching still finds it.
+  private func suits(_ entry: IndexEntry) -> Bool { entry.destination != .route(.workStudySummary) || model.workStudy.isOffered }
 
   private var trimmed: String { query.trimmingCharacters(in: .whitespaces) }
 
   var body: some View {
     List {
       if trimmed.isEmpty {
-        ForEach(Self.groups) { group in Section(group.title) { ForEach(group.entries) { row($0) } } }
+        if !moved.isEmpty { Section { ForEach(moved) { row($0) } } }
+        ForEach(Self.groups) { group in Section(group.title) { ForEach(group.entries.filter(suits)) { row($0) } } }
       } else { results }
     }
     .navigationTitle("More")

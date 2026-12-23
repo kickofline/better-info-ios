@@ -14,7 +14,7 @@ struct AcademicsView: View {
         ContentUnavailableView(
           "No Academic Status",
           systemImage: "building.columns",
-          description: Text("No academic standing, arts engagement, or honors details are listed on INFO.")
+          description: Text("INFO doesn't list any arts events or class standing for you.")
         )
         .listRowBackground(Color.clear)
       } else {
@@ -87,7 +87,7 @@ struct AcademicsView: View {
         }
       }
     }
-    .navigationTitle("Arts and honors")
+    .navigationTitle("Arts engagement")
     .navigationBarTitleDisplayMode(.inline)
   }
 

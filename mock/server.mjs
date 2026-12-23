@@ -1,9 +1,13 @@
 // node mock/server.mjs (optional PORT). POST JSON to /__mock:
 // {"latencyMs":150,"fail":"500"} or fail "login", "garbage", "submit-timeout"
-// (accept the hours, then drop the connection), "login-500" (sign-in crashes), "check" (browser check), "login-elsewhere"
+// (accept the hours, then drop the connection), "submit-lost" (the same, and INFO stays down after), "login-500" (sign-in crashes), "check" (browser check), "login-elsewhere"
 // (the sign-in form points at another origin). Clear with {"latencyMs":0,"fail":""}.
 // {"expireAfterForm":true} expires one session upon serving its next hours form.
 // {"expire":true} expires all sessions. {"reset":true} restores data and counters.
+// {"dining":"linked"} (default: stu.exposed already has this student's guest login), "guest" (setup is needed), "ended" (last semester's numbers), "none" (no plan),
+// "arrived" (the guest invite came in), "busy" or "disconnected".
+// {"posted":2} puts final grades on the first two classes. {"employed":false} is a student without a work-study job.
+// {"changed":"stusched"} drops the first columns from that page, as if INFO had changed it. "" puts it back.
 // GET /__mock returns counters without logging credentials or request bodies.
 import http from 'node:http'
 import { readFileSync, readdirSync } from 'node:fs'
@@ -17,12 +21,18 @@ const fixtures = new Map(readdirSync(dir).filter(f => f.endsWith('.html')).map(f
     .replace(/\s+src\s*=\s*["'][^"']*["']/gi, '')]))
 
 const sessions = new Map()
-let latencyMs, fail, expireAfterForm, counts, entries, nextID
+let dining, devices, posted, employed, latencyMs, fail, changed, reports, expireAfterForm, counts, entries, nextID
 function reset() {
   sessions.clear()
   expireAfterForm = false
   latencyMs = 0
+  dining = 'linked'
+  posted = 0
+  employed = true
+  devices = new Set()
   fail = ''
+  changed = ''
+  reports = []
   counts = { logins: 0, submissions: 0, coursePages: 0, landings: 0 }
   entries = Array.from({length: 45}, (_, i) => ({
     id: 45-i, date: date(-2*i-1), hours: 1 + i%5 / 4,
@@ -47,6 +57,47 @@ function login(error = '') {
     <input type="submit" value="Sign in"></form>`
 }
 
+// Stands in for stu.exposed. The real one checks an App Attest statement, which simulators can't make.
+function stuExposed(req, res, route, body) {
+  const send = (status, value) => res.writeHead(status, {'Content-Type': 'application/json'}).end(JSON.stringify(value))
+  const token = req.headers.authorization?.slice(7), email = 'k3m9x2p7q4w8t5r6n1vb@stu.exposed'
+  if (route === 'reports') { reports.push(body); return res.writeHead(204).end() }
+  if (route === 'challenge') return send(200, {challenge: 'mock-challenge'})
+  if (req.method === 'DELETE') { devices.delete(token); return send(200, {}) }
+  if (req.method === 'POST') {
+    if (route === 'connect') {
+      const claim = JSON.parse(body.client_data)
+      if (body.attestation !== 'debug' || claim.challenge !== 'mock-challenge' || !claim.username) return send(403, {})
+    }
+    const made = randomUUID()
+    devices.add(made)
+    return send(201, {token: made, guest_email: dining === 'guest' || route === 'devices' ? email : null})
+  }
+  if (!devices.has(token)) return send(401, {})
+  if (dining === 'guest') return send(200, {status: 'waiting', error: null, updated: null, guest_email: email, dining: null})
+  const day = (n, time) => { const d = new Date(); d.setDate(d.getDate() - n); return `${d.toLocaleDateString('en-CA')}T${time}` }
+  const ended = dining === 'ended'
+  if (dining === 'none') return send(200, {status: 'ready', error: null, updated: Date.now() / 1000 - 60, guest_email: null, dining: {flex: null, meals: [], recent: [], semester: 'Fall 2026', ended: true}})
+  send(200, {
+    status: dining === 'busy' ? 'error' : dining === 'disconnected' ? 'disconnected' : 'ready',
+    error: dining === 'busy' ? 'busy' : dining === 'disconnected' ? 'login_failed' : null,
+    updated: ended ? Date.parse('2026-11-24T18:00:00Z') / 1000 : Date.now() / 1000 - 60, guest_email: null,
+    dining: {
+      flex: {balance: 212.4, started_with: 400, spent: 187.6, end: 'May 7', days_left: 135, per_week: 11, pace_per_week: 18, projected_left: null, runs_out: 'Mar 16', ran_out: null, week_budget: 18, week_spent: 10.7,
+        ...ended && {balance: 23.15, spent: 376.85, end: null, days_left: null, per_week: null, pace_per_week: null, runs_out: null, week_budget: null, week_spent: null}},
+      semester: ended ? 'Fall 2026' : 'Spring 2027', ended,
+      meals: ended ? [] : [{name: 'Any 10 Meal Plan', left: 6, weekly: true}],
+      recent: [
+        {at: day(0, '08:12'), place: "Dr. Jack's", amount: 6.45, items: ['Latte', 'Blueberry muffin']},
+        {at: day(0, '07:40'), place: 'the Caf', amount: null, items: []},
+        {at: day(1, '12:20'), place: 'Chick-fil-A', amount: 9.87, items: ['Spicy sandwich', 'Waffle fries']},
+        {at: day(1, '18:05'), place: 'the Caf', amount: null, items: []},
+        {at: day(3, '21:30'), place: 'Tiger Express', amount: 4.25, items: ['Energy drink']}
+      ]
+    }
+  })
+}
+
 async function handle(req, res) {
   const url = new URL(req.url, 'http://127.0.0.1')
   let route = url.pathname.split('/').pop().toLowerCase()
@@ -64,11 +115,19 @@ async function handle(req, res) {
     expireAfterForm = c.expireAfterForm ?? expireAfterForm
     latencyMs = c.latencyMs ?? latencyMs
     fail = c.fail ?? fail
+    changed = c.changed ?? changed
+    dining = c.dining ?? dining
+    posted = c.posted ?? posted
+    employed = c.employed ?? employed
     res.setHeader('Content-Type', 'application/json')
-    return res.end(JSON.stringify(counts))
+    return res.end(JSON.stringify({...counts, reports}))
   }
+  if (url.pathname.startsWith('/api/app/')) return stuExposed(req, res, route, post && raw ? JSON.parse(raw) : {})
   res.setHeader('Content-Type', 'text/html; charset=utf-8')
   if (latencyMs) await delay(latencyMs)
+  // Stands in for Flex Bucks' guest page, already signed in.
+  if (route === 'guestaccess.php') return res.end(`<!doctype html><meta name="viewport" content="width=device-width"><title>Friend/Relative Access</title>
+    <h1>Friend/Relative Access</h1>${p.add ? '<form><p><label>Name <input name="gname"></label><p><label>Email address <input name="gemail"></label><p><button>ADD</button></form>' : '<a href="guestaccess.php?add=1">ADD</a>'}`)
   // Stands in for the browser check: requests are refused, and the page reloads itself until it clears.
   if (fail === 'check') {
     return res.writeHead(403, {'cf-mitigated':'challenge'}).end('<title>Just a moment...</title><meta http-equiv="refresh" content="1"><h1>Checking your connection</h1>')
@@ -92,6 +151,7 @@ async function handle(req, res) {
     sessions.set(key, {semester:'727', program:'RES'})
     return res.writeHead(302, {'Set-Cookie':`PHPSESSID=${key}; Path=/; HttpOnly; SameSite=Lax`, Location:'P4LMENU.php'}).end()
   }
+  if (session && changed && route.startsWith(changed)) return res.end(fixtures.get(route).replace(/<td\b[^>]*>\s*(&nbsp;)?\s*<\/td>/g, '').replace(/(<tr[^>]*>)\s*<td\b[\s\S]*?<\/td>\s*<td\b[\s\S]*?<\/td>/g, '$1'))
   const submit = route === 'ws_stuhours.php' && post && p.task === 'endmanage'
   if (submit) counts.submissions++
   if (!session || fail === 'login') {
@@ -106,6 +166,7 @@ async function handle(req, res) {
     }
   }
   const page = Math.max(1, parseInt(p.page, 10) || 1)
+  if (route.startsWith('ws_stuh') && !employed) return res.end('<h1>Work Study</h1><p>You have no work study assignment.</p>')
   if (route === 'ws_stuhrssummary.php') return res.end(summary())
   if (route === 'ws_stuhours.php') {
     if (expireAfterForm && p.task === 'beginmanage') {
@@ -114,6 +175,7 @@ async function handle(req, res) {
     }
     const html = workStudy(p, page, submit)
     if (submit && fail === 'submit-timeout') return res.destroy()
+    if (submit && fail === 'submit-lost') { fail = '500'; return res.destroy() }
     return res.end(html)
   }
   if (route === 'classsched.php') {
@@ -133,6 +195,14 @@ async function handle(req, res) {
   }
   if (route === 'jobboard.php' && page > 1) {
     return res.end(fixtures.get(route).replace('if (50 == 50)', 'if (17 == 50)').replaceAll('Baptist Church', 'Community Church'))
+  }
+  if (route === 'grades.php') {
+    let row = 0
+    return res.end(fixtures.get(route).replace('12/22/2026', date(-1)).replace(/<tr\b(?:(?!<tr\b)[\s\S])*?<\/tr>/g, tr => {
+      const cells = tr.match(/<td\b[\s\S]*?<\/td>/g) ?? []
+      if (cells.length !== 7 || cells[1].includes('CHAP') || ++row > posted) return tr
+      return tr.replace(cells[5], '<td>A</td>')
+    }))
   }
   if (!route) route = 'p4lmenu.php'
   if (route === 'dplan.php') route = p.SMTRCK === '20261012145524099001' ? 'dplan_secondary.php' : 'dplan_primary.php'

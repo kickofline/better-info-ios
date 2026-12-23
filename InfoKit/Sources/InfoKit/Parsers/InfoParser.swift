@@ -1,7 +1,12 @@
 import Foundation
 import SwiftSoup
 
-public enum ParseError: Error, Sendable, Equatable { case unexpectedPage(String) }
+public enum ParseError: Error, Sendable, Equatable {
+  /// Not the page that was asked for.
+  case unexpectedPage(String)
+  /// The right page, but something on it moved.
+  case unreadable(String)
+}
 
 extension String {
   var clean: String { split(whereSeparator: \.isWhitespace).joined(separator: " ") }

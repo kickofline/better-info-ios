@@ -19,7 +19,7 @@ enum PortalError: LocalizedError, Equatable {
     case .needsBrowserCheck: "INFO wants to check your connection first."
     case .badCredentials(let text): text ?? "INFO didn't accept that username and password."
     case .server(let code): "INFO had a problem (error \(code)). Try again later."
-    case .unreadable: "This page didn't look the way the app expects. Open it on INFO instead."
+    case .unreadable: "INFO changed this page and the app can't read it yet. You can still open it on INFO."
     case .signInUnfinished: "INFO didn't finish signing you in. Try again in a moment."
     }
   }
