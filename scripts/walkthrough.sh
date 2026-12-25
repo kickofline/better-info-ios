@@ -14,12 +14,17 @@ lanes=(ExtrasWalkthrough/testChangedPage,SignInWalkthrough,DayWalkthrough/testDi
 xcodebuild build-for-testing -quiet -project BetterINFO.xcodeproj -scheme Walkthrough -destination "generic/platform=iOS Simulator" -derivedDataPath $dd >build/walk-build.log 2>&1 || { grep -E "error:" build/walk-build.log | sort -u | cut -c1-240; exit 1; }
 [[ -n "${3:-}${LONG:-}" ]] || rm -rf "$out"
 rm -rf build/walk-$look-*; mkdir -p "$out"
-jobs=(); pids=()
-trap 'kill "${pids[@]}" 2>/dev/null || true' EXIT
+jobs=(); pids=(); ids=()
+finish() {
+  kill ${pids[@]+"${pids[@]}"} 2>/dev/null || true
+  # Each one is 300 processes that would otherwise run until the next reboot.
+  printf '%s\n' ${ids[@]+"${ids[@]}"} | xargs -n1 -P5 xcrun simctl shutdown 2>/dev/null || true
+}
+trap finish EXIT
 for i in $run; do
   name="BetterINFO Walk $i"; port=$((14191 + i))
   id=$(xcrun simctl list devices available -j | python3 -c 'import json,sys;print(next((d["udid"] for v in json.load(sys.stdin)["devices"].values() for d in v if d["name"]==sys.argv[1]),""))' "$name")
-  [[ -n "$id" ]] || id=$(xcrun simctl create "$name" "iPhone 18 Pro" 2>/dev/null)
+  [[ -n "$id" ]] || id=$(xcrun simctl create "$name" "iPhone 18 Pro" 2>/dev/null); ids+=("$id")
   PORT=$port node mock/server.mjs & pids+=($!)
   only=(); IFS=, read -ra suites <<<"${lanes[$i]}"
   for s in "${suites[@]}"; do only+=("-only-testing:BetterINFOUITests/$s"); done
